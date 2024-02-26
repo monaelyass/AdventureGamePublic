@@ -1,0 +1,50 @@
+def main_menu():
+    menu = True
+    while menu:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                menu = False
+                pygame.QUIT
+                sys.exit()
+            
+            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                mouse_pos = pygame.mouse.get_pos
+                if play_button.is_clicked(mouse_pos):
+                    menu = False    
+                if quit_button.is_clicked(mouse_pos):
+                    pygame.QUIT
+                    sys.exit()  
+                if options_button.is_clicked(mouse_pos):
+                    menu = False
+                    options = True
+                    while options:
+                        display.blit(pygame.image.load("Newtons Fractal Pfp.png"), (-550, -440))
+                        
+                        
+                        back_button = Button("back_button.png", 80, 450, 100, 50)
+                        back_button.draw(display)
+                        
+                        for event in pygame.event.get():
+                            if event.type == pygame.QUIT:
+                                pygame.QUIT
+                                sys.exit()
+                            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                                if back_button.is_clicked(mouse_pos):
+                                    options = False
+                                    menu = True
+                            
+                        
+                        pygame.display.flip()
+        #display.fill((100, 100, 100))
+        display.blit(pygame.image.load("Newtons Fractal Pfp.png"), (-400, -440))
+        # Draw buttons
+        play_button = Button("play_button.png", 80, 250, 100, 50)
+        play_button.draw(display)
+
+        options_button = Button("options_button.png", 80, 350, 100, 50)
+        options_button.draw(display)
+
+        quit_button = Button("quit_button.png", 80, 450, 100, 50)
+        quit_button.draw(display)
+        pygame.display.flip()
+main_menu()
