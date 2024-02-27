@@ -1,0 +1,53 @@
+from settings import *
+
+
+class Player(pygame.sprite.Sprite):
+    def __init__(self, pos):
+        super().__init__()
+        self.image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Characters', 'blueguy no bg with scythe.png')).convert_alpha()
+        self.rect = self.image.get_rect(topleft=pos)
+        self.direction = pygame.math.Vector2()
+        self.speed = 45
+        self.speedx = self.speed * 0.8
+        self.diagonal = math.sqrt((self.speedx**2)/2)
+        self.orientation = ''
+
+    def input(self, dt):
+        key = pygame.key.get_pressed()
+        if key[pygame.K_w]:
+            self.direction.y = -1
+            self.rect.y -= self.speed * dt
+        elif key[pygame.K_s]:
+            self.direction.y = 1
+            self.rect.y += self.speedx * dt
+        else:
+            self.direction.y = 0
+        if key[pygame.K_d]:
+            self.direction.x = 1
+            self.rect.x += self.speedx * dt
+        elif key[pygame.K_a]:
+            self.direction.x = -1
+            self.rect.x -= self.speed * dt
+        else:
+            self.direction.x = 0
+    def move(self, dt):
+        if self.direction.magnitude() != 0:
+            self.direction = self.direction.normalize()
+
+            self.rect.x += self.direction.x * self.diagonal * dt
+            self.rect.y += self.direction.y * self.diagonal * dt
+      #what the flip
+        # debug(self.direction.x * self.speed * dt)
+
+    def get_player_direction(self):
+        facing = ''
+        if self.direction == [-1, 0]:
+            self.orientation = 'left'
+        elif self.direction == [1, 0]:
+            self.orientation = 'right'
+        else:
+            self.orientation = ''
+
+    def update(self, dt):
+        self.input(dt)
+        self.move(dt)
