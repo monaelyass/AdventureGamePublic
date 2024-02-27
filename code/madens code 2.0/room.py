@@ -1,0 +1,96 @@
+from sprites import *
+
+""" This class will be dedicated to the spawning of rooms. It will mostly handle the logic of the rooms and how to
+figure out which room to use and the placement of doors and the like. This will be based off the layout of the
+labyrinth. The big question is if there can be almost any layout for how the doors can be in the rooms
+how do we efficiently make the rooms and their pngs.
+My best bet it to make the doors and rooms separately and then they can be combined into a single image that
+can be used and made efficiently instead of "hard coding" like 60 room designs. 
+Once each labyrinth is fully made then the rooms can get their images, this cannot be done earlier because
+we need to know how many exits there are and where they are.
+Need to create a function to get proper door based on where they lead to and their position in the room"""
+
+
+class Rooms(pygame.sprite.Sprite):
+    def __init__(self, level, room_type):
+        super().__init__()
+        self.room_area = {}
+        self.level = level
+        self.room_type = room_type
+        self.symbols = {"testing_room": "⬜",
+                        "trophy_room": "🟨",
+                        "boss_room": "🟪",
+                        "starting_room": "🟩"}
+        self.location = {}
+        self.room_exit = []
+
+    def room_setup(self, labyrinth):
+        sprites = [[room_sprites[self.room_type], [0, 0]]]
+        for exits in self.room_exit:
+            if exits == 'right':
+                self.right_door_rect = right_door_sprites[labyrinth[self.location[0] + 1, self.location[1]].room_type].get_rect(topright=(1024, 266))
+                sprites.append([right_door_sprites[labyrinth[self.location[0] + 1, self.location[1]].room_type], self.right_door_rect])
+                if self.room_type == "boss_room":
+                    self.exit_rect = left_door_sprites['next_room'].get_rect(topleft=(0, 266))
+                    sprites.append([left_door_sprites['next_room'], self.exit_rect])
+            elif exits == 'left':
+                self.left_door_rect = left_door_sprites[labyrinth[self.location[0] - 1, self.location[1]].room_type].get_rect(topleft=(0, 266))
+                sprites.append([left_door_sprites[labyrinth[self.location[0] - 1, self.location[1]].room_type], self.left_door_rect])
+                if self.room_type == "boss_room":
+                    self.exit_rect = right_door_sprites['next_room'].get_rect(topright=(1024, 266))
+                    sprites.append([right_door_sprites['next_room'], self.exit_rect])
+            elif exits == 'up':
+                self.up_door_rect = up_door_sprites[labyrinth[self.location[0], self.location[1] - 1].room_type].get_rect(midtop=(512, 0))
+                sprites.append([up_door_sprites[labyrinth[self.location[0], self.location[1] - 1].room_type], self.up_door_rect])
+                if self.room_type == "boss_room":
+                    self.exit_rect = down_door_sprites['next_room'].get_rect(midbottom=(512, 576))
+                    sprites.append([down_door_sprites['next_room'], self.exit_rect])
+            elif exits == 'down':
+                self.down_door_rect = down_door_sprites[labyrinth[self.location[0], self.location[1] + 1].room_type].get_rect(midbottom=(512, 576))
+                sprites.append([down_door_sprites[labyrinth[self.location[0], self.location[1] + 1].room_type], self.down_door_rect])
+                if self.room_type == "boss_room":
+                    self.exit_rect = up_door_sprites['next_room'].get_rect(midtop=(512, 0))
+                    sprites.append([up_door_sprites['next_room'], self.exit_rect])
+            self.background = sprites
+            collision_rects.append(room_borders[1].get_rect(midleft=(47.5, 39)))
+            collision_rects.append(room_borders[1].get_rect(midleft=(47.5, 537)))
+            collision_rects.append(room_borders[0].get_rect(midtop=(47.5, 39)))
+            collision_rects.append(room_borders[0].get_rect(midtop=(976.5, 39)))
+        return sprites
+
+    # def get_sprites(self):
+    #     return self.room_setup()
+
+    def get_symbol(self):
+        return self.symbols[self.room_type]
+
+    def set_location(self, location):
+        self.location = location
+
+    def get_location(self):
+        return self.location
+
+    def set_room_exit(self, exits):
+        self.room_exit.append(exits)
+
+    def get_room_exit(self):  # this function should become obsolete
+        return self.room_exit
+
+    def check_exiting(self, player):
+        # will be a function that checks collision with doors
+        if 'right' in self.room_exit:
+            if self.right_door_rect.colliderect(player):
+                return [[1, 0], [160, 266]]
+        if 'left' in self.room_exit:
+            if self.left_door_rect.colliderect(player):
+                return [[-1, 0], [864, 266]]
+        if 'up' in self.room_exit:
+            if self.up_door_rect.colliderect(player):
+                return [[0, -1], [512, 416]]
+        if 'down' in self.room_exit:
+            if self.down_door_rect.colliderect(player):
+                return [[0, 1], [512, 160]]
+        if self.room_type == 'boss_room':
+            if self.exit_rect.colliderect(player):
+                return 1
+        return 0
