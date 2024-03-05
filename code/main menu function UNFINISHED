@@ -1,3 +1,19 @@
+class Button:
+    def __init__(self, b_pic, x_pos, y_pos, width, height):
+        self.b_pic = b_pic
+        self.x_pos = x_pos
+        self.y_pos = y_pos
+        self.width = width
+        self.height = height
+
+    def draw(self, display):
+        b_pic = pygame.image.load(self.b_pic)
+        display.blit(b_pic, (self.x_pos, self.y_pos))
+
+    def is_clicked(self, mouse_pos) -> bool:
+        x, y = mouse_pos()
+        return self.x_pos <= x <= self.x_pos + self.width and self.y_pos <= y <= self.y_pos + self.height
+
 mouse_pos = pygame.mouse.get_pos
 
 def main_menu():
