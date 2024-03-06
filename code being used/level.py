@@ -20,10 +20,12 @@ class Level:
         return self.labyrinth.current_room.room_setup(self.labyrinth.labyrinth_area)
 
     def update(self, dt):
+        print(self.labyrinth.current_room.enemy_list)
         for i in range(len(self.labyrinth.current_room.enemy_list)):
             self.labyrinth.current_room.enemies[i].update(dt)
             if self.labyrinth.current_room.enemies[i].dead == True:
-                del(self.labyrinth.current_room.enemies[i])
+                self.labyrinth.current_room.enemy_list.pop(0)
+                # self.labyrinth.current_room.enemies.pop(i)
         if self.labyrinth.navigate_labyrinth() == True:
             self.next_labyrinth = True
         if self.next_labyrinth:

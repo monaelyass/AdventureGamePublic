@@ -140,6 +140,8 @@ class Game:
                 if event.type == pygame.QUIT:
                     pygame.quit()
                     sys.exit()
+                if pygame.key.get_pressed()[pygame.K_ESCAPE]:
+                    main_menu()
             for sprites in self.player.displayables:
                 display.blit(sprites[0], sprites[1])
             self.player.update(self.dt)

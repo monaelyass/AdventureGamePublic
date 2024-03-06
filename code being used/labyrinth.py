@@ -88,7 +88,7 @@ class Labyrinth:
                 if (tuple(x + y for x, y in
                           zip(self.room[attached_room].get_location(), new_location[0]))) in self.labyrinth_area:
                     if self.labyrinth_area[self.room[attached_room].get_location()[0] + new_location[0][0],
-                    asself.room[attached_room].get_location()[1] + new_location[0][1]] == "":
+                    self.room[attached_room].get_location()[1] + new_location[0][1]] == "":
                         self.room[100] = Rooms(self.level, "trophy_room")
                         self.labyrinth_area[self.room[attached_room].get_location()[0] + new_location[0][0],
                                             self.room[attached_room].get_location()[1] + new_location[0][1]] = \
