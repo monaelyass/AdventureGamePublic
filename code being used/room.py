@@ -49,10 +49,10 @@ class Rooms(pygame.sprite.Sprite):
         if self.times_entered == 0:
             self.enemy_spawn()
             self.times_entered = 1
-        for i in range(len(self.enemy_list)):
-            print(self.enemies[i].previous_pos)
-            self.enemies[i].rect.x = self.enemies[i].previous_pos[0]
-            self.enemies[i].rect.y = self.enemies[i].previous_pos[1]
+        for enemy in self.enemies:
+            print(self.enemies[enemy].previous_pos)
+            self.enemies[enemy].rect.x = self.enemies[enemy].previous_pos[0]
+            self.enemies[enemy].rect.y = self.enemies[enemy].previous_pos[1]
 
     def room_setup(self, labyrinth):
         sprites = [[room_sprites[self.room_type], [0, 0]]]
@@ -86,8 +86,10 @@ class Rooms(pygame.sprite.Sprite):
         collision_rects.append(room_borders[1].get_rect(midleft=(47.5, 537)))
         collision_rects.append(room_borders[0].get_rect(midtop=(47.5, 39)))
         collision_rects.append(room_borders[0].get_rect(midtop=(976.5, 39)))
-        for i in range(len(self.enemies)):
-            sprites.append([self.enemies[i].image, self.enemies[i].rect])
+        for enemy in self.enemies:
+            print(self.enemies[enemy])
+            print("what", enemy)
+            sprites.append([self.enemies[enemy].image, self.enemies[enemy].rect])
 
         return sprites
 

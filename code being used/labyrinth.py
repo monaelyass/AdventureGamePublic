@@ -109,11 +109,11 @@ class Labyrinth:
 
         elif self.current_room.check_exiting(self.player.rect) != 0:
             new_room = self.current_room.check_exiting(self.player.rect)
-            for i in range(len(self.current_room.enemy_list)):
-                self.current_room.enemies[i].previous_pos = [self.current_room.enemies[i].rect.x,
-                                                             self.current_room.enemies[i].rect.y]
-                self.current_room.enemies[i].rect.x = 2000
-                self.current_room.enemies[i].rect.y = 2000
+            for enemy in self.current_room.enemies:
+                self.current_room.enemies[enemy].previous_pos = [self.current_room.enemies[enemy].rect.x,
+                                                             self.current_room.enemies[enemy].rect.y]
+                self.current_room.enemies[enemy].rect.x = 2000
+                self.current_room.enemies[enemy].rect.y = 2000
             self.player.rect.x = new_room[1][0]
             self.player.rect.y = new_room[1][1]
             self.current_room = self.labyrinth_area[
