@@ -12,6 +12,7 @@ Once each labyrinth is fully made then the rooms can get their images, this cann
 we need to know how many exits there are and where they are.
 Need to create a function to get proper door based on where they lead to and their position in the room"""
 
+# test test test
 
 # functions to get random x and y's inside of borders for enemy spawning
 
