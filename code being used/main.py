@@ -43,6 +43,8 @@ def main_menu():
             if event.type == pygame.QUIT:
                 pygame.QUIT
                 sys.exit()
+            if pygame.key.get_pressed()[pygame.K_ESCAPE]:
+                menu = False
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if play_button.is_clicked(mouse_pos):
                     menu = False

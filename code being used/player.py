@@ -1,6 +1,11 @@
 from settings import *
 from weapons import Weapon
 
+class bullet(pygame.sprite.Sprite):
+    def __init__(self, x, y, theta):
+        super().__init__()
+        self.image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'circle bullet1.png')).convert_alpha()
+        
 
 class Player(pygame.sprite.Sprite):
     def __init__(self, pos):
@@ -19,6 +24,8 @@ class Player(pygame.sprite.Sprite):
         self.attacking = False
         self.displayables = [[self.image, self.rect]]
         self.displayables_clone = self.displayables
+        self.shoot = False
+        self.cooldown = 0
 
     def input(self):
         self.direction.update(0, 0)
@@ -32,6 +39,17 @@ class Player(pygame.sprite.Sprite):
             self.direction.x += 1
         if key[pygame.K_a]:
             self.direction.x -= 1
+        
+        if pygame.mouse.get_pressed() == (1, 0, 0) or key[pygame.K_SPACE]:
+            self.shoot = True
+            self.is_shooting()
+
+        else:
+            self.shoot = False
+            
+    def is_shooting(self):
+        if self.cooldown == 0:
+            self.cooldown == 20
 
     def move(self, dt):
         if self.direction.length_squared() > 0:
@@ -83,3 +101,6 @@ class Player(pygame.sprite.Sprite):
     def update(self, dt):
         self.input()
         self.move(dt)
+
+        if self.cooldown > 0:
+            self.cooldown - 1
