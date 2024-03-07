@@ -17,11 +17,11 @@ Need to create a function to get proper door based on where they lead to and the
 # functions to get random x and y's inside of borders for enemy spawning
 
 def get_random_x():
-    return random.randint(75, 950)
+    return random.randint(100, 925)
 
 
 def get_random_y():
-    return random.randint(75, 500)
+    return random.randint(100, 475)
 
 
 class Rooms(pygame.sprite.Sprite):
@@ -50,7 +50,6 @@ class Rooms(pygame.sprite.Sprite):
             self.enemy_spawn()
             self.times_entered = 1
         for enemy in self.enemies:
-            print(self.enemies[enemy].previous_pos)
             self.enemies[enemy].rect.x = self.enemies[enemy].previous_pos[0]
             self.enemies[enemy].rect.y = self.enemies[enemy].previous_pos[1]
 
@@ -87,8 +86,6 @@ class Rooms(pygame.sprite.Sprite):
         collision_rects.append(room_borders[0].get_rect(midtop=(47.5, 39)))
         collision_rects.append(room_borders[0].get_rect(midtop=(976.5, 39)))
         for enemy in self.enemies:
-            print(self.enemies[enemy])
-            print("what", enemy)
             sprites.append([self.enemies[enemy].image, self.enemies[enemy].rect])
 
         return sprites
@@ -112,6 +109,8 @@ class Rooms(pygame.sprite.Sprite):
         return self.room_exit
 
     def check_exiting(self, player):
+        if len(self.enemies) != 0:
+            return 0
         # will be a function that checks collision with doors
         exit_info = 0
         if 'right' in self.room_exit:
