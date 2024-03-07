@@ -34,7 +34,11 @@ def main_menu():
         b_img = pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'main menu draft.png')), (1024, 576))
 
         display.blit(b_img, (0, 0))
+<<<<<<< Updated upstream
 
+=======
+        
+>>>>>>> Stashed changes
         # Draw buttons
         play_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'play button.png'), 28, 170,
                              225, 102)
