@@ -34,11 +34,6 @@ def main_menu():
         b_img = pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'main menu draft.png')), (1024, 576))
 
         display.blit(b_img, (0, 0))
-<<<<<<< Updated upstream
-
-=======
-        
->>>>>>> Stashed changes
         # Draw buttons
         play_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'play button.png'), 28, 170,
                              225, 102)
@@ -50,7 +45,6 @@ def main_menu():
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                pygame.QUIT
                 sys.exit()
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if play_button.is_clicked(mouse_pos):
@@ -83,7 +77,6 @@ def play_menu():
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                pygame.QUIT
                 sys.exit()
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if play2_button.is_clicked(mouse_pos):
@@ -110,7 +103,6 @@ def gem_shop():
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                pygame.QUIT
                 sys.exit()
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if back_button.is_clicked(mouse_pos):
