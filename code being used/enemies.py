@@ -10,7 +10,7 @@ which_enemies = {'starting_room': [],
                  'trophy_room': []
                  }
 
-
+# enemy class that manages, well, the enemies
 class Enemies(pygame.sprite.Sprite):
     def __init__(self, enemy_type, pos):
         super().__init__()

@@ -23,7 +23,7 @@ def get_random_x():
 def get_random_y():
     return random.randint(100, 475)
 
-
+# class for managing the rooms themselves and what spawn within them
 class Rooms(pygame.sprite.Sprite):
     def __init__(self, level, room_type):
         super().__init__()
