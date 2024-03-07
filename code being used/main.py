@@ -14,22 +14,27 @@ class Button:
 
     def draw(self, display):
         b_pic = pygame.image.load(self.b_pic)
+        # Using the button picture it puts it on the surface b_pic and loads it on the position given, x_pos and y_pos
         display.blit(b_pic, (self.x_pos, self.y_pos))
 
     def is_clicked(self, mouse_pos) -> bool:
         x, y = mouse_pos()
+        # Creates the rectangle where you have to click for the button to work. Has to be within the domain and range
         return self.x_pos <= x <= self.x_pos + self.width and self.y_pos <= y <= self.y_pos + self.height
 
 
 mouse_pos = pygame.mouse.get_pos
 
+# Menu loop to check while its true, opens a new menu loop and ends this one if the next menu button is clicked
 
 def main_menu():
     menu = True
     while menu:
-        display.blit(
-            pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'main menu draft.png')),
-            (0, 0))
+        # defines and calls all the buttons in this menu
+        b_img = pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'main menu draft.png')), (1024, 576))
+
+        display.blit(b_img, (0, 0))
+
         # Draw buttons
         play_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'play button.png'), 28, 170,
                              225, 102)
@@ -43,8 +48,6 @@ def main_menu():
             if event.type == pygame.QUIT:
                 pygame.QUIT
                 sys.exit()
-            if pygame.key.get_pressed()[pygame.K_ESCAPE]:
-                menu = False
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if play_button.is_clicked(mouse_pos):
                     menu = False
