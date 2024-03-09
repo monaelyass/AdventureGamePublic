@@ -48,6 +48,7 @@ class Player(pygame.sprite.Sprite):
             self.shoot = False
             
     def is_shooting(self):
+        # this needs to be modular based on the weapon class and the weapon picked
         if self.cooldown == 0:
             self.cooldown == 20
 
