@@ -10,9 +10,10 @@ which_enemies = {'starting_room': [],
                  'trophy_room': []
                  }
 
+
 # enemy class that manages, well, the enemies
 class Enemies(pygame.sprite.Sprite):
-    def __init__(self, enemy_type, pos):
+    def __init__(self, enemy_type, pos, player):
         super().__init__()
         self.pos = pos
         self.previous_pos = pos
@@ -20,12 +21,41 @@ class Enemies(pygame.sprite.Sprite):
         self.image = enemy_sprites[self.enemy_type]
         self.rect = self.image.get_rect(topleft=self.pos)
         self.direction = pygame.math.Vector2()
-        self.speed = 80
-        self.direction.x = -1
+        self.speed = 65
         self.loot = []
         self.dead = False
+        self.player = player
+
+    # this function will find the player and get the distance from the player
+    # and then how the enemy moves will have to be based on which weapon they have... this shtuff hawrd.
+    def find_player(self):
+        x_diff = self.rect.center[0] - self.player.rect.center[0]
+        y_diff = self.rect.center[1] - self.player.rect.center[1]
+        distance_to_player = math.sqrt(x_diff**2 + y_diff**2)
+        return [[x_diff, y_diff], distance_to_player]
+
+    # this too will need to be made modular. I think based on weapon info these nums will change.
+    # behaviour will also need to change and idk how to do that.
+    # since it has to be based weapon it should be in weapon??
+    def input(self):
+        debug(self.find_player())
+        if self.find_player()[0][0] < -100:
+            self.direction.x = 1
+        elif self.find_player()[0][0] > 100:
+            self.direction.x = -1
+        else:
+            self.direction.x = 0
+        if self.find_player()[0][1] < -100:
+            self.direction.y = 1
+        elif self.find_player()[0][1] > 100:
+            self.direction.y = -1
+        else:
+            self.direction.y = 0
+
 
     def move(self, dt):
+        self.find_player()
+
         if self.direction.length_squared() > 0:
             self.direction.normalize_ip()
 
@@ -59,7 +89,10 @@ class Enemies(pygame.sprite.Sprite):
 
     def die(self):
         self.dead = True
+        self.rect.x = 2000
+        self.rect.y = 2000
 
     def update(self, dt):
+        self.input()
         self.move(dt)
         display.blit(enemy_sprites[self.enemy_type], self.rect)

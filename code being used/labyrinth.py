@@ -37,14 +37,14 @@ class Labyrinth:
         # previous_location = {}
         for i in range(self.size):
             if i == 0:
-                self.room[i] = Rooms(self.level, "starting_room")
+                self.room[i] = Rooms(self.level, "starting_room", self.player)
                 self.labyrinth_area[4, 8] = self.room[i]
                 self.room[i].set_location([4, 8])
             else:
                 if i == self.size - 1:
-                    self.room[i] = Rooms(self.level, "boss_room")
+                    self.room[i] = Rooms(self.level, "boss_room", self.player)
                 else:
-                    self.room[i] = Rooms(self.level, "testing_room")
+                    self.room[i] = Rooms(self.level, "testing_room", self.player)
                 while True:
                     new_location = random.choice(adjacents)
                     # print(tuple(x + y for x, y in zip(self.room[i-1].get_location(), new_location)))
@@ -89,7 +89,7 @@ class Labyrinth:
                           zip(self.room[attached_room].get_location(), new_location[0]))) in self.labyrinth_area:
                     if self.labyrinth_area[self.room[attached_room].get_location()[0] + new_location[0][0],
                     self.room[attached_room].get_location()[1] + new_location[0][1]] == "":
-                        self.room[100] = Rooms(self.level, "trophy_room")
+                        self.room[100] = Rooms(self.level, "trophy_room", self.player)
                         self.labyrinth_area[self.room[attached_room].get_location()[0] + new_location[0][0],
                                             self.room[attached_room].get_location()[1] + new_location[0][1]] = \
                             self.room[100]
@@ -111,7 +111,7 @@ class Labyrinth:
             new_room = self.current_room.check_exiting(self.player.rect)
             for enemy in self.current_room.enemies:
                 self.current_room.enemies[enemy].previous_pos = [self.current_room.enemies[enemy].rect.x,
-                                                             self.current_room.enemies[enemy].rect.y]
+                                                                 self.current_room.enemies[enemy].rect.y]
                 self.current_room.enemies[enemy].rect.x = 2000
                 self.current_room.enemies[enemy].rect.y = 2000
             self.player.rect.x = new_room[1][0]

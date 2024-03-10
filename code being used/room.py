@@ -25,7 +25,7 @@ def get_random_y():
 
 # class for managing the rooms themselves and what spawn within them
 class Rooms(pygame.sprite.Sprite):
-    def __init__(self, level, room_type):
+    def __init__(self, level, room_type, player):
         super().__init__()
         self.room_area = {}
         self.level = level
@@ -39,10 +39,11 @@ class Rooms(pygame.sprite.Sprite):
         self.enemy_list = which_enemies[self.room_type]
         self.enemies = {}
         self.times_entered = 0
+        self.player = player
 
     def enemy_spawn(self):
         for i in range(len(self.enemy_list)):
-            self.enemies[i] = Enemies(self.enemy_list[i], [get_random_x(), get_random_y()])
+            self.enemies[i] = Enemies(self.enemy_list[i], [get_random_x(), get_random_y()], self.player)
             attackable_rects.append(self.enemies[i])
 
     def enter(self):
