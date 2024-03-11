@@ -42,8 +42,17 @@ class Rooms(pygame.sprite.Sprite):
         self.player = player
 
     def enemy_spawn(self):
+        spawn_location = [WIDTH/2, HEIGHT/2]
+        if self.room_exit[0] == 'right':
+            spawn_location = [100, HEIGHT/2]
+        elif self.room_exit[0] == 'left':
+            spawn_location = [924, HEIGHT/2]
+        elif self.room_exit[0] == 'up':
+            spawn_location = [WIDTH/2, 526]
+        elif self.room_exit[0] == 'down':
+            spawn_location = [WIDTH/2, 50]
         for i in range(len(self.enemy_list)):
-            self.enemies[i] = Enemies(self.enemy_list[i], [get_random_x(), get_random_y()], self.player)
+            self.enemies[i] = Enemies(self.enemy_list[i], spawn_location, self.player)
             attackable_rects.append(self.enemies[i])
 
     def enter(self):
