@@ -16,6 +16,7 @@ enemy_behaviour = {'testing_enemy': [[100, 150]]}
 # which attack they use will be based on enemy type and weapon ig, but type and weapon are directly the same
 
 # I need to make the enemy attack once in ideal range.
+# Need to figure out how to end attack state! Multiple ways to end it? When to start it? Fuck?
 
 # enemy class that manages, well, the enemies
 class Enemies(pygame.sprite.Sprite):
