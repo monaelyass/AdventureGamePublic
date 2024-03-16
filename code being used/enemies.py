@@ -10,6 +10,13 @@ which_enemies = {'starting_room': [],
                  'trophy_room': []
                  }
 
+# this will be based on enemy type and tell the enemy important information for how to behave
+# order of info: ideal_dist_from_player, weapon, other stuff when i tink of it
+enemy_behaviour = {'testing_enemy': [[100, 150]]}
+# which attack they use will be based on enemy type and weapon ig, but type and weapon are directly the same
+
+# I need to make the enemy attack once in ideal range.
+# Need to figure out how to end attack state! Multiple ways to end it? When to start it? Fuck?
 
 # enemy class that manages, well, the enemies
 class Enemies(pygame.sprite.Sprite):
@@ -25,6 +32,28 @@ class Enemies(pygame.sprite.Sprite):
         self.loot = []
         self.dead = False
         self.player = player
+        self.behaviour = enemy_behaviour[self.enemy_type]
+        self.attacking = False
+        self.health = 2
+        self.loss_health_cooldown = 0
+        self.changed_stats = []
+        # need a cooldown so enemy cant automatically re-enter attack phase (based on new stat or weapons?)
+        # need a way for attack to end when the enemy attacks
+        # need a way to get the enemy to move towards the player while they are attacking
+
+    # this function will be a big boy of behaviour... how idk yet, but we'll figure it out!
+    # it will also be heavily based on weapons, BUT MICHAEL HASN'T HECKING DONE THOSE YET!!!! >>>>:((((((
+    def attack(self):
+        self.attacking = True
+        attack_goal = self.player.rect
+        # this is just for test, will completely change and get rid of this when i have WEAPONS!!!!! >:(
+        if self.enemy_type == 'testing_enemy':
+            self.speed = self.speed*2
+            self.changed_stats = [[self.speed, 0]]
+
+    def end_attack(self):
+        for change_back in self.changed_stats:
+            change_back[0] = change_back[1]
 
     # this function will find the player and get the distance from the player
     # and then how the enemy moves will have to be based on which weapon they have... this shtuff hawrd.
@@ -38,19 +67,39 @@ class Enemies(pygame.sprite.Sprite):
     # behaviour will also need to change and idk how to do that.
     # since it has to be based weapon it should be in weapon??
     def input(self):
-        debug(self.find_player())
-        if self.find_player()[0][0] < -100:
-            self.direction.x = 1
-        elif self.find_player()[0][0] > 100:
-            self.direction.x = -1
-        else:
+        if self.attacking:
+            return
+        if abs(self.find_player()[1]) >= self.behaviour[0][0] and abs(self.find_player()[1]) <= self.behaviour[0][1]:
             self.direction.x = 0
-        if self.find_player()[0][1] < -100:
-            self.direction.y = 1
-        elif self.find_player()[0][1] > 100:
-            self.direction.y = -1
-        else:
             self.direction.y = 0
+            self.attack()
+            print("HERES DADDDYYYYYYYY")
+        elif abs(self.find_player()[1]) > self.behaviour[0][1]:
+            if self.find_player()[0][0] < -1:
+                self.direction.x = 1
+            elif self.find_player()[0][0] > 1:
+                self.direction.x = -1
+            else:
+                self.direction.x = 0
+            if self.find_player()[0][1] < -1:
+                self.direction.y = 1
+            elif self.find_player()[0][1] > 1:
+                self.direction.y = -1
+            else:
+                self.direction.y = 0
+        elif abs(self.find_player()[1]) < self.behaviour[0][0]:
+            if self.find_player()[0][0] < 0:
+                self.direction.x = -1
+            elif self.find_player()[0][0] > 0:
+                self.direction.x = 1
+            else:
+                self.direction.x = 0
+            if self.find_player()[0][1] < 0:
+                self.direction.y = -1
+            elif self.find_player()[0][1] > 0:
+                self.direction.y = 1
+            else:
+                self.direction.y = 0
 
 
     def move(self, dt):
@@ -84,8 +133,16 @@ class Enemies(pygame.sprite.Sprite):
                     if rects.colliderect(self.rect):
                         self.rect.bottom = rects.top
 
+    def lose_health(self):
+        if self.loss_health_cooldown == 0:
+            self.loss_health_cooldown = int(FPS * 0.05)
+            self.health -= 1
+            if self.health == 0:
+                self.die()
+
     def hit(self):
-        self.die()
+        self.end_attack()
+        self.lose_health()
 
     def die(self):
         self.dead = True
@@ -93,6 +150,9 @@ class Enemies(pygame.sprite.Sprite):
         self.rect.y = 2000
 
     def update(self, dt):
+        debug(self.speed)
         self.input()
         self.move(dt)
+        if self.loss_health_cooldown > 0:
+            self.loss_health_cooldown -= 1
         display.blit(enemy_sprites[self.enemy_type], self.rect)
