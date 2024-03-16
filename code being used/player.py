@@ -1,12 +1,8 @@
 from settings import *
-from weapons import Weapon
+from weapons import Bullet
 
-
-class Bullet(pygame.sprite.Sprite):
-    def __init__(self, x, y, theta):
-        super().__init__()
-        self.image = pygame.image.load(
-            os.path.join(current_directory, 'Graphics', 'Weapons', 'circle bullet1.png')).convert_alpha()
+mouse_pos = pygame.mouse.get_pos()
+center_pos = (WIDTH // 2, HEIGHT // 2)
 
 
 class Player(pygame.sprite.Sprite):
@@ -22,7 +18,6 @@ class Player(pygame.sprite.Sprite):
         # the getting of the weapon is all wrong it should be done through the weapon class
         self.weapon_list = ['wooden_sword']
         self.current_weapon = 'wooden_sword'
-        self.weapon = Weapon(self.current_weapon)
         self.attacking = False
         self.displayables = [[self.image, self.rect]]
         self.displayables_clone = self.displayables
@@ -33,6 +28,8 @@ class Player(pygame.sprite.Sprite):
         self.heart_image = pygame.image.load(
             os.path.join(current_directory, 'Graphics', 'Sprites', 'Testing Heart.png')).convert_alpha()
         self.armour = False
+        self.bullets = pygame.sprite.Group()
+
 
     def hit(self):
         self.loss_health()
@@ -53,27 +50,46 @@ class Player(pygame.sprite.Sprite):
     def input(self):
         self.direction.update(0, 0)
         key = pygame.key.get_pressed()
-
-        if key[pygame.K_w]:
+        if key[pygame.K_w] or key[pygame.K_UP]:
             self.direction.y -= 1
-        if key[pygame.K_s]:
+        if key[pygame.K_s] or key[pygame.K_DOWN]:
             self.direction.y += 1
-        if key[pygame.K_d]:
+        if key[pygame.K_d] or key[pygame.K_RIGHT]:
             self.direction.x += 1
-        if key[pygame.K_a]:
+        if key[pygame.K_a] or key[pygame.K_LEFT]:
             self.direction.x -= 1
 
+    def clicking(self):
+        key = pygame.key.get_pressed()
         if pygame.mouse.get_pressed() == (1, 0, 0) or key[pygame.K_SPACE]:
             self.shoot = True
             self.is_shooting()
-
         else:
             self.shoot = False
 
     def is_shooting(self):
-        # this needs to be modular based on the weapon class and the weapon picked
-        if self.cooldown == 0:
-            self.cooldown = 20
+        if self.shoot == True and self.cooldown == 0:
+            mouse_pos = pygame.mouse.get_pos()
+            angle = math.atan2(mouse_pos[1] - self.rect.centery, mouse_pos[0] - self.rect.centerx) #gets the angle of the mouse
+            bullet = Bullet(self.rect.centerx, self.rect.centery) 
+            bullet.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle)) #movement that bullet will follow after being shot
+            self.bullets.add(bullet) #easily updates bullet
+            self.cooldown = 100
+    
+    def bullet_hit_wall(self):
+        for bullet in self.bullets:
+                bullet_rect = bullet.rect
+                if bullet_rect.x < 35 or bullet_rect.x > 969 or bullet_rect.y > 523 or bullet_rect.y < 35:
+                    bullet.kill()
+            
+    def bullet_kill(self):
+        for bullet in self.bullets:
+            bullet_rect = bullet.rect
+            for objects in attackable_rects:
+                object_rect = objects.rect
+                if bullet_rect.colliderect(object_rect):
+                    bullet.kill()
+                    objects.hit()
 
     def move(self, dt):
         if self.direction.length_squared() > 0:
@@ -124,6 +140,12 @@ class Player(pygame.sprite.Sprite):
     def update(self, dt):
         self.input()
         self.move(dt)
+        self.is_shooting()
+        self.clicking()
+        self.bullets.update()
+        self.bullets.draw(display)
+        self.bullet_kill()
+        self.bullet_hit_wall()
 
         for i in range(self.health):
             display.blit(self.heart_image, [5 + (i * 35), 5])
@@ -133,3 +155,6 @@ class Player(pygame.sprite.Sprite):
 
         if self.loss_health_cooldown > 0:
             self.loss_health_cooldown -= 1
+        
+        if self.cooldown > 0:
+                self.cooldown -= 1

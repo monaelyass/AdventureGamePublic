@@ -3,7 +3,6 @@ import sys
 from player import Player
 from level import Level
 
-
 class Button:
     def __init__(self, b_pic, x_pos, y_pos, width, height):
         self.b_pic = b_pic
