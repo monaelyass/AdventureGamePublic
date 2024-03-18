@@ -48,12 +48,13 @@ class Enemies(pygame.sprite.Sprite):
         attack_goal = self.player.rect
         # this is just for test, will completely change and get rid of this when i have WEAPONS!!!!! >:(
         if self.enemy_type == 'testing_enemy':
+            self.changed_stats = [['speed', self.speed]]
             self.speed = self.speed*2
-            self.changed_stats = [[self.speed, 0]]
 
     def end_attack(self):
+        self.attacking = False
         for change_back in self.changed_stats:
-            change_back[0] = change_back[1]
+            setattr(self, change_back[0], change_back[1])
 
     # this function will find the player and get the distance from the player
     # and then how the enemy moves will have to be based on which weapon they have... this shtuff hawrd.
@@ -146,8 +147,6 @@ class Enemies(pygame.sprite.Sprite):
 
     def die(self):
         self.dead = True
-        self.rect.x = 2000
-        self.rect.y = 2000
 
     def update(self, dt):
         debug(self.speed)

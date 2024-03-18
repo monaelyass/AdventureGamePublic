@@ -58,9 +58,6 @@ class Player(pygame.sprite.Sprite):
             self.direction.x += 1
         if key[pygame.K_a] or key[pygame.K_LEFT]:
             self.direction.x -= 1
-
-    def clicking(self):
-        key = pygame.key.get_pressed()
         if pygame.mouse.get_pressed() == (1, 0, 0) or key[pygame.K_SPACE]:
             self.shoot = True
             self.is_shooting()
@@ -141,7 +138,6 @@ class Player(pygame.sprite.Sprite):
         self.input()
         self.move(dt)
         self.is_shooting()
-        self.clicking()
         self.bullets.update()
         self.bullets.draw(display)
         self.bullet_kill()
@@ -157,4 +153,4 @@ class Player(pygame.sprite.Sprite):
             self.loss_health_cooldown -= 1
         
         if self.cooldown > 0:
-                self.cooldown -= 1
+            self.cooldown -= 1
