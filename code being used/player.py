@@ -29,7 +29,6 @@ class Player(pygame.sprite.Sprite):
             os.path.join(current_directory, 'Graphics', 'Sprites', 'Testing Heart.png')).convert_alpha()
         self.armour = False
         self.bullets = pygame.sprite.Group()
-        self.inventory_choice_1 = False
 
 
     def hit(self):
@@ -53,7 +52,6 @@ class Player(pygame.sprite.Sprite):
         key = pygame.key.get_pressed()
         if key[pygame.K_w] or key[pygame.K_UP]:
             self.direction.y -= 1
-            print(self.inventory_choice_1)
         if key[pygame.K_s] or key[pygame.K_DOWN]:
             self.direction.y += 1
         if key[pygame.K_d] or key[pygame.K_RIGHT]:
@@ -68,10 +66,14 @@ class Player(pygame.sprite.Sprite):
 
 
     def is_shooting(self):
-        if self.shoot == True and self.cooldown == 0 and self.inventory_choice_1 == True:
+        if self.shoot == True and self.cooldown == 0:
             mouse_pos = pygame.mouse.get_pos()
+            # x_diff = self.rect.centerx - mouse_pos[0]
+            # y_diff = self.rect.centery - mouse_pos[1]
+            # rise_over_run = x_diff/y_diff
             angle = math.atan2(mouse_pos[1] - self.rect.centery, mouse_pos[0] - self.rect.centerx) #gets the angle of the mouse
-            bullet = Bullet(self.rect.centerx, self.rect.centery) 
+            bullet = Bullet(self.rect.centerx, self.rect.centery)
+            # bullet.direction = pygame.math.Vector2(-rise_over_run, -1 / rise_over_run)
             bullet.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle)) #movement that bullet will follow after being shot
             self.bullets.add(bullet) #easily updates bullet
             self.cooldown = COOL_DOWN
@@ -145,7 +147,6 @@ class Player(pygame.sprite.Sprite):
         self.bullets.draw(display)
         self.bullet_kill()
         self.bullet_hit_wall()
-        self.inventory_choice()
 
         for i in range(self.health):
             display.blit(self.heart_image, [5 + (i * 35), 5])
