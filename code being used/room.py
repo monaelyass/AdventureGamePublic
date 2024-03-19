@@ -124,18 +124,28 @@ class Rooms(pygame.sprite.Sprite):
         # will be a function that checks collision with doors
         exit_info = 0
         if 'right' in self.room_exit:
-            if self.right_door_rect.colliderect(player):
+            if self.right_door_rect.colliderect(player.rect):
                 exit_info = [[1, 0], [160, 266]]
+                for bullet in player.bullets:
+                    bullet.kill()
         if 'left' in self.room_exit:
-            if self.left_door_rect.colliderect(player):
+            if self.left_door_rect.colliderect(player.rect):
                 exit_info = [[-1, 0], [864, 266]]
+                for bullet in player.bullets:
+                    bullet.kill()
         if 'up' in self.room_exit:
-            if self.up_door_rect.colliderect(player):
+            if self.up_door_rect.colliderect(player.rect):
                 exit_info = [[0, -1], [512, 416]]
+                for bullet in player.bullets:
+                    bullet.kill()
         if 'down' in self.room_exit:
-            if self.down_door_rect.colliderect(player):
+            if self.down_door_rect.colliderect(player.rect):
                 exit_info = [[0, 1], [512, 160]]
+                for bullet in player.bullets:
+                    bullet.kill()
         if self.room_type == 'boss_room':
-            if self.exit_rect.colliderect(player):
+            if self.exit_rect.colliderect(player.rect):
                 exit_info = 1
+                for bullet in player.bullets:
+                    bullet.kill()
         return exit_info

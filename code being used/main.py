@@ -2,6 +2,7 @@ from settings import *
 import sys
 from player import Player
 from level import Level
+from inventory import Inventory
 
 class Button:
     def __init__(self, b_pic, x_pos, y_pos, width, height):
