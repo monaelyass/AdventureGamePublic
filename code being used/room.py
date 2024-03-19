@@ -37,7 +37,7 @@ class Rooms(pygame.sprite.Sprite):
         self.location = {}
         self.room_exit = []
         self.enemy_list = which_enemies[self.room_type]
-        self.enemies = {}
+        self.enemies = pygame.sprite.Group()
         self.times_entered = 0
         self.player = player
 
@@ -52,16 +52,17 @@ class Rooms(pygame.sprite.Sprite):
         elif self.room_exit[0] == 'down':
             spawn_location = [WIDTH/2, 50]
         for i in range(len(self.enemy_list)):
-            self.enemies[i] = Enemies(self.enemy_list[i], spawn_location, self.player)
-            attackable_rects.append(self.enemies[i])
+            beefy_boy = Enemies(self.enemy_list[i], spawn_location, self.player)
+            self.enemies.add(beefy_boy)
+            attackable_rects.append(beefy_boy)
 
     def enter(self):
         if self.times_entered == 0:
             self.enemy_spawn()
             self.times_entered = 1
         for enemy in self.enemies:
-            self.enemies[enemy].rect.x = self.enemies[enemy].previous_pos[0]
-            self.enemies[enemy].rect.y = self.enemies[enemy].previous_pos[1]
+            enemy.rect.x = enemy.previous_pos[0]
+            enemy.rect.y = enemy.previous_pos[1]
 
     def room_setup(self, labyrinth):
         sprites = [[room_sprites[self.room_type], [0, 0]]]
@@ -96,7 +97,7 @@ class Rooms(pygame.sprite.Sprite):
         collision_rects.append(room_borders[0].get_rect(midtop=(47.5, 39)))
         collision_rects.append(room_borders[0].get_rect(midtop=(976.5, 39)))
         for enemy in self.enemies:
-            sprites.append([self.enemies[enemy].image, self.enemies[enemy].rect])
+            sprites.append([enemy.image, enemy.rect])
 
         return sprites
 

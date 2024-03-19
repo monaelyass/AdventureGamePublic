@@ -22,13 +22,11 @@ class Level:
     def update(self, dt):
         dead_enemies = []
         for enemy in self.labyrinth.current_room.enemies:
-            self.labyrinth.current_room.enemies[enemy].update(dt)
-            if self.labyrinth.current_room.enemies[enemy].dead:
-                dead_enemies.append(enemy)
+            enemy.update(dt)
+            if enemy.dead:
+                enemy.kill()
                 # self.labyrinth.current_room.enemies.pop(enemy)
                 # self.labyrinth.current_room.enemies.pop(i)
-        for enemy in dead_enemies:
-            self.labyrinth.current_room.enemies.pop(enemy)
         if self.labyrinth.navigate_labyrinth() == True:
             self.next_labyrinth = True
         if self.next_labyrinth:
