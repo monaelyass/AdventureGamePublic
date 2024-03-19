@@ -6,13 +6,13 @@ from sprites import *
 
 which_enemies = {'starting_room': [],
                  'boss_room': [],
-                 'testing_room': ['testing_enemy', 'testing_enemy'],
+                 'testing_room': ['testing_enemy'],
                  'trophy_room': []
                  }
 
 # this will be based on enemy type and tell the enemy important information for how to behave
-# order of info: ideal_dist_from_player, weapon, other stuff when i tink of it
-enemy_behaviour = {'testing_enemy': [[100, 150]]}
+# order of info: ideal_dist_from_player, weapon, cool_down, other stuff when i tink of it
+enemy_behaviour = {'testing_enemy': [[100, 150], 'weapon place holder', 300]}
 # which attack they use will be based on enemy type and weapon ig, but type and weapon are directly the same
 
 # I need to make the enemy attack once in ideal range.
@@ -37,23 +37,30 @@ class Enemies(pygame.sprite.Sprite):
         self.health = 2
         self.loss_health_cooldown = 0
         self.changed_stats = []
+        self.charge_up = 0
         # need a cooldown so enemy cant automatically re-enter attack phase (based on new stat or weapons?)
         # need a way for attack to end when the enemy attacks
         # need a way to get the enemy to move towards the player while they are attacking
 
     # this function will be a big boy of behaviour... how idk yet, but we'll figure it out!
     # it will also be heavily based on weapons, BUT MICHAEL HASN'T HECKING DONE THOSE YET!!!! >>>>:((((((
-    def attack(self):
-        self.attacking = True
-        attack_goal = self.player.rect
+    def attack(self, dt):
+        if self.charge_up > 0:
+            self.charge_up -= 1
+        if self.charge_up <= 0:
+            attack_goal = self.player.rect.center
+            angle = math.atan2(attack_goal[1] - self.rect.centery, attack_goal[0] - self.rect.centerx)
+            if self.enemy_type == 'testing_enemy':
+                self.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle))
+                self.changed_stats = [['speed', self.speed]]
+                self.rect.move_ip(self.direction * self.speed * dt * 0.707)
+                print(self.direction)
         # this is just for test, will completely change and get rid of this when i have WEAPONS!!!!! >:(
-        if self.enemy_type == 'testing_enemy':
-            self.speed = self.speed*2
-            self.changed_stats = [[self.speed, 0]]
 
     def end_attack(self):
+        self.attacking = False
         for change_back in self.changed_stats:
-            change_back[0] = change_back[1]
+            setattr(self, change_back[0], change_back[1])
 
     # this function will find the player and get the distance from the player
     # and then how the enemy moves will have to be based on which weapon they have... this shtuff hawrd.
@@ -66,14 +73,13 @@ class Enemies(pygame.sprite.Sprite):
     # this too will need to be made modular. I think based on weapon info these nums will change.
     # behaviour will also need to change and idk how to do that.
     # since it has to be based weapon it should be in weapon??
-    def input(self):
-        if self.attacking:
-            return
+    def input(self, dt):
         if abs(self.find_player()[1]) >= self.behaviour[0][0] and abs(self.find_player()[1]) <= self.behaviour[0][1]:
             self.direction.x = 0
             self.direction.y = 0
-            self.attack()
             print("HERES DADDDYYYYYYYY")
+            self.attacking = True
+            self.charge_up = self.behaviour[2]*dt
         elif abs(self.find_player()[1]) > self.behaviour[0][1]:
             if self.find_player()[0][0] < -1:
                 self.direction.x = 1
@@ -146,12 +152,13 @@ class Enemies(pygame.sprite.Sprite):
 
     def die(self):
         self.dead = True
-        self.rect.x = 2000
-        self.rect.y = 2000
 
     def update(self, dt):
-        debug(self.speed)
-        self.input()
+
+        if not self.attacking:
+            self.input(dt)
+        else:
+            self.attack(dt)
         self.move(dt)
         if self.loss_health_cooldown > 0:
             self.loss_health_cooldown -= 1

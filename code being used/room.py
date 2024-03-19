@@ -37,7 +37,7 @@ class Rooms(pygame.sprite.Sprite):
         self.location = {}
         self.room_exit = []
         self.enemy_list = which_enemies[self.room_type]
-        self.enemies = {}
+        self.enemies = pygame.sprite.Group()
         self.times_entered = 0
         self.player = player
 
@@ -48,20 +48,21 @@ class Rooms(pygame.sprite.Sprite):
         elif self.room_exit[0] == 'left':
             spawn_location = [924, HEIGHT/2]
         elif self.room_exit[0] == 'up':
-            spawn_location = [WIDTH/2, 526]
+            spawn_location = [WIDTH/2, 500]
         elif self.room_exit[0] == 'down':
             spawn_location = [WIDTH/2, 50]
         for i in range(len(self.enemy_list)):
-            self.enemies[i] = Enemies(self.enemy_list[i], spawn_location, self.player)
-            attackable_rects.append(self.enemies[i])
+            beefy_boy = Enemies(self.enemy_list[i], spawn_location, self.player)
+            self.enemies.add(beefy_boy)
+            attackable_rects.append(beefy_boy)
 
     def enter(self):
         if self.times_entered == 0:
             self.enemy_spawn()
             self.times_entered = 1
         for enemy in self.enemies:
-            self.enemies[enemy].rect.x = self.enemies[enemy].previous_pos[0]
-            self.enemies[enemy].rect.y = self.enemies[enemy].previous_pos[1]
+            enemy.rect.x = enemy.previous_pos[0]
+            enemy.rect.y = enemy.previous_pos[1]
 
     def room_setup(self, labyrinth):
         sprites = [[room_sprites[self.room_type], [0, 0]]]
@@ -96,7 +97,7 @@ class Rooms(pygame.sprite.Sprite):
         collision_rects.append(room_borders[0].get_rect(midtop=(47.5, 39)))
         collision_rects.append(room_borders[0].get_rect(midtop=(976.5, 39)))
         for enemy in self.enemies:
-            sprites.append([self.enemies[enemy].image, self.enemies[enemy].rect])
+            sprites.append([enemy.image, enemy.rect])
 
         return sprites
 
@@ -124,18 +125,28 @@ class Rooms(pygame.sprite.Sprite):
         # will be a function that checks collision with doors
         exit_info = 0
         if 'right' in self.room_exit:
-            if self.right_door_rect.colliderect(player):
+            if self.right_door_rect.colliderect(player.rect):
                 exit_info = [[1, 0], [160, 266]]
+                for bullet in player.bullets:
+                    bullet.kill()
         if 'left' in self.room_exit:
-            if self.left_door_rect.colliderect(player):
+            if self.left_door_rect.colliderect(player.rect):
                 exit_info = [[-1, 0], [864, 266]]
+                for bullet in player.bullets:
+                    bullet.kill()
         if 'up' in self.room_exit:
-            if self.up_door_rect.colliderect(player):
+            if self.up_door_rect.colliderect(player.rect):
                 exit_info = [[0, -1], [512, 416]]
+                for bullet in player.bullets:
+                    bullet.kill()
         if 'down' in self.room_exit:
-            if self.down_door_rect.colliderect(player):
+            if self.down_door_rect.colliderect(player.rect):
                 exit_info = [[0, 1], [512, 160]]
+                for bullet in player.bullets:
+                    bullet.kill()
         if self.room_type == 'boss_room':
-            if self.exit_rect.colliderect(player):
+            if self.exit_rect.colliderect(player.rect):
                 exit_info = 1
+                for bullet in player.bullets:
+                    bullet.kill()
         return exit_info

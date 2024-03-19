@@ -102,13 +102,13 @@ class Labyrinth:
     def navigate_labyrinth(self):
         # debug(self.current_room.get_location())
 
-        if self.current_room.check_exiting(self.player.rect) == 1:
+        if self.current_room.check_exiting(self.player) == 1:
             self.player.rect.x = WIDTH / 2
             self.player.rect.y = HEIGHT / 2
             return True
 
-        elif self.current_room.check_exiting(self.player.rect) != 0:
-            new_room = self.current_room.check_exiting(self.player.rect)
+        elif self.current_room.check_exiting(self.player) != 0:
+            new_room = self.current_room.check_exiting(self.player)
             for enemy in self.current_room.enemies:
                 self.current_room.enemies[enemy].previous_pos = [self.current_room.enemies[enemy].rect.x,
                                                                  self.current_room.enemies[enemy].rect.y]
