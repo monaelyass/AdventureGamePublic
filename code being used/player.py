@@ -73,7 +73,6 @@ class Player(pygame.sprite.Sprite):
             # rise_over_run = x_diff/y_diff
             angle = math.atan2(mouse_pos[1] - self.rect.centery, mouse_pos[0] - self.rect.centerx) #gets the angle of the mouse
             bullet = Bullet(self.rect.centerx, self.rect.centery)
-            # bullet.direction = pygame.math.Vector2(-rise_over_run, -1 / rise_over_run)
             bullet.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle)) #movement that bullet will follow after being shot
             self.bullets.add(bullet) #easily updates bullet
             self.cooldown = COOL_DOWN

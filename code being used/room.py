@@ -17,11 +17,11 @@ Need to create a function to get proper door based on where they lead to and the
 # functions to get random x and y's inside of borders for enemy spawning
 
 def get_random_x():
-    return random.randint(100, 925)
+    return random.randint(-400, 400)
 
 
 def get_random_y():
-    return random.randint(100, 475)
+    return random.randint(-200, 200)
 
 # class for managing the rooms themselves and what spawn within them
 class Rooms(pygame.sprite.Sprite):
@@ -41,18 +41,21 @@ class Rooms(pygame.sprite.Sprite):
         self.times_entered = 0
         self.player = player
 
-    def enemy_spawn(self):
+    def get_enemy_spawn_location(self):
         spawn_location = [WIDTH/2, HEIGHT/2]
         if self.room_exit[0] == 'right':
-            spawn_location = [100, HEIGHT/2]
+            spawn_location = [100, HEIGHT/2 + get_random_y()]
         elif self.room_exit[0] == 'left':
-            spawn_location = [924, HEIGHT/2]
+            spawn_location = [924, HEIGHT/2 + get_random_y()]
         elif self.room_exit[0] == 'up':
-            spawn_location = [WIDTH/2, 500]
+            spawn_location = [WIDTH/2 + get_random_x(), 495]
         elif self.room_exit[0] == 'down':
-            spawn_location = [WIDTH/2, 50]
+            spawn_location = [WIDTH/2 + get_random_x(), 50]
+        return spawn_location
+
+    def enemy_spawn(self):
         for i in range(len(self.enemy_list)):
-            beefy_boy = Enemies(self.enemy_list[i], spawn_location, self.player)
+            beefy_boy = Enemies(self.enemy_list[i], self.get_enemy_spawn_location(), self.player)
             self.enemies.add(beefy_boy)
             attackable_rects.append(beefy_boy)
 
