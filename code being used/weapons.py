@@ -19,10 +19,11 @@ class Bullet(pygame.sprite.Sprite):
         self.image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'circle bullet1.png')).convert_alpha()
         self.image = pygame.transform.scale(self.image, (17, 17))
         self.rect = self.image.get_rect()
-        self.rect.center = (x, y)
+        self.rect = self.image.get_rect(center=(x, y))
         self.speed = 5
         self.direction = pygame.math.Vector2()
 
     #moves bullet
     def update(self):
+        self.direction.normalize()
         self.rect.move_ip(self.direction * self.speed)
