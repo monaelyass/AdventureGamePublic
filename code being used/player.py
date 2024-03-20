@@ -68,7 +68,7 @@ class Player(pygame.sprite.Sprite):
 
 
     def is_shooting(self):
-        if self.shoot == True and self.cooldown == 0 and self.inventory_choice_1 == True:
+        if self.shoot == True and self.cooldown == 0:
             mouse_pos = pygame.mouse.get_pos()
             angle = math.atan2(mouse_pos[1] - self.rect.centery, mouse_pos[0] - self.rect.centerx) #gets the angle of the mouse
             bullet = Bullet(self.rect.centerx, self.rect.centery) 
@@ -145,7 +145,6 @@ class Player(pygame.sprite.Sprite):
         self.bullets.draw(display)
         self.bullet_kill()
         self.bullet_hit_wall()
-        self.inventory_choice()
 
         for i in range(self.health):
             display.blit(self.heart_image, [5 + (i * 35), 5])
