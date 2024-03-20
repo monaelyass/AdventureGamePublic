@@ -25,7 +25,6 @@ class Level:
             enemy.update(dt)
             if enemy.dead:
                 enemy.kill()
-                print(enemy.rect)
                 attackable_rects.remove(enemy)
                 # self.labyrinth.current_room.enemies.pop(enemy)
                 # self.labyrinth.current_room.enemies.pop(i)
