@@ -6,7 +6,7 @@ from sprites import *
 
 which_enemies = {'starting_room': [],
                  'boss_room': [],
-                 'testing_room': ['testing_enemy', 'testing_enemy'],
+                 'testing_room': ['testing_enemy', 'testing_enemy', 'testing_enemy', 'testing_enemy', 'testing_enemy'],
                  'trophy_room': []
                  }
 
@@ -28,7 +28,7 @@ class Enemies(pygame.sprite.Sprite):
         self.image = enemy_sprites[self.enemy_type]
         self.rect = self.image.get_rect(topleft=self.pos)
         self.direction = pygame.math.Vector2()
-        self.speed = 65
+        self.speed = 55
         self.loot = []
         self.dead = False
         self.player = player
@@ -54,7 +54,6 @@ class Enemies(pygame.sprite.Sprite):
                 self.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle))
                 self.changed_stats = [['speed', self.speed]]
                 self.rect.move_ip(self.direction * self.speed * dt * 0.707)
-                print(self.direction)
         # this is just for test, will completely change and get rid of this when i have WEAPONS!!!!! >:(
 
     def end_attack(self):

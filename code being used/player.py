@@ -10,7 +10,8 @@ class Player(pygame.sprite.Sprite):
         super().__init__()
         self.pos = pos
         self.image = pygame.image.load(
-            os.path.join(current_directory, 'Graphics', 'Characters', 'blueguy no bg with scythe.png')).convert_alpha()
+            os.path.join(current_directory, 'Graphics', 'Characters', 'main front.png')).convert_alpha()
+        self.image = pygame.transform.scale_by(self.image, 3)
         self.rect = self.image.get_rect(topleft=self.pos)
         self.direction = pygame.math.Vector2()
         self.speed = 80
@@ -42,7 +43,7 @@ class Player(pygame.sprite.Sprite):
             self.loss_health_cooldown = int(FPS * 0.05)
             return
         self.health -= 1
-        self.loss_health_cooldown = int(FPS * 0.05)
+        self.loss_health_cooldown = int(FPS * 0.05)         
 
     def break_armour(self):
         self.armour = False

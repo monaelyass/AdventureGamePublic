@@ -7,6 +7,8 @@ from menus import main_menu
 
 main_menu()
 
+def reset_game():
+    pass
 
 class Game:
     def __init__(self):
