@@ -14,15 +14,20 @@ class Weapon(pygame.sprite.Sprite):
         self.rect = self.weapon_info[0].get_rect(topleft=(0, 0))
 
 class Bullet(pygame.sprite.Sprite):
-    def __init__(self, x, y):
+    def __init__(self, x, y, target_pos):
         super().__init__()
         self.image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'circle bullet1.png')).convert_alpha()
         self.image = pygame.transform.scale(self.image, (17, 17))
         self.rect = self.image.get_rect()
+        self.target_pos = target_pos
         self.rect.center = (x, y)
-        self.speed = 50
-        self.direction = pygame.math.Vector2()
+        self.speed = 5
+        self.direction = pygame.math.Vector2(self.target_pos) - pygame.math.Vector2(self.rect.center)
+        self.distance = self.direction.length()
 
     #moves bullet
     def update(self):
-        self.rect.move_ip(self.direction * self.speed)
+        if self.distance > 0:
+            self.direction.normalize_ip()
+            self.rect.x += self.direction.x * self.speed
+            self.rect.y += self.direction.y * self.speed

@@ -28,6 +28,7 @@ class Enemies(pygame.sprite.Sprite):
         self.image = enemy_sprites[self.enemy_type]
         self.rect = self.image.get_rect(topleft=self.pos)
         self.direction = pygame.math.Vector2()
+        self.distance = 0
         self.speed = 65
         self.loot = []
         self.dead = False
@@ -49,12 +50,14 @@ class Enemies(pygame.sprite.Sprite):
             self.charge_up -= 1
         if self.charge_up <= 0:
             attack_goal = self.player.rect.center
-            angle = math.atan2(attack_goal[1] - self.rect.centery, attack_goal[0] - self.rect.centerx)
             if self.enemy_type == 'testing_enemy':
-                self.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle))
                 self.changed_stats = [['speed', self.speed]]
-                self.rect.move_ip(self.direction * self.speed * dt * 0.707)
-                print(self.direction)
+                self.speed = self.speed * 1.02
+                self.direction.normalize_ip()
+                self.rect.x += self.direction.x * self.speed * dt * 0.707
+                self.collision_check("horizontal")
+                self.rect.y += self.direction.y * self.speed * dt * 0.707
+                self.collision_check("vertical")
         # this is just for test, will completely change and get rid of this when i have WEAPONS!!!!! >:(
 
     def end_attack(self):
@@ -74,25 +77,29 @@ class Enemies(pygame.sprite.Sprite):
     # behaviour will also need to change and idk how to do that.
     # since it has to be based weapon it should be in weapon??
     def input(self, dt):
+        self.direction = pygame.math.Vector2(self.player.rect.center) - pygame.math.Vector2(self.rect.center)
+        self.distance = self.direction.length()
+        if self.attacking == True:
+            return
         if abs(self.find_player()[1]) >= self.behaviour[0][0] and abs(self.find_player()[1]) <= self.behaviour[0][1]:
-            self.direction.x = 0
-            self.direction.y = 0
-            print("HERES DADDDYYYYYYYY")
-            self.attacking = True
-            self.charge_up = self.behaviour[2]*dt
-        elif abs(self.find_player()[1]) > self.behaviour[0][1]:
-            if self.find_player()[0][0] < -1:
-                self.direction.x = 1
-            elif self.find_player()[0][0] > 1:
-                self.direction.x = -1
-            else:
+            if self.attacking == False:
                 self.direction.x = 0
-            if self.find_player()[0][1] < -1:
-                self.direction.y = 1
-            elif self.find_player()[0][1] > 1:
-                self.direction.y = -1
-            else:
                 self.direction.y = 0
+                self.attacking = True
+                self.charge_up = self.behaviour[2]*dt
+        # elif abs(self.find_player()[1]) > self.behaviour[0][1]
+        #     if self.find_player()[0][0] < -1:
+        #         self.direction.x = 1
+        #     elif self.find_player()[0][0] > 1:
+        #         self.direction.x = -1
+        #     else:
+        #         self.direction.x = 0
+        #     if self.find_player()[0][1] < -1:
+        #         self.direction.y = 1
+        #     elif self.find_player()[0][1] > 1:
+        #         self.direction.y = -1
+        #     else:
+        #         self.direction.y = 0
         elif abs(self.find_player()[1]) < self.behaviour[0][0]:
             if self.find_player()[0][0] < 0:
                 self.direction.x = -1
@@ -113,11 +120,12 @@ class Enemies(pygame.sprite.Sprite):
 
         if self.direction.length_squared() > 0:
             self.direction.normalize_ip()
-
-        self.rect.x += self.direction.x * self.speed * dt * 0.707
-        self.collision_check("horizontal")
-        self.rect.y += self.direction.y * self.speed * dt * 0.707
-        self.collision_check("vertical")
+        if self.distance > 0:
+            self.direction.normalize_ip()
+            self.rect.x += self.direction.x * self.speed * dt * 0.707
+            self.collision_check("horizontal")
+            self.rect.y += self.direction.y * self.speed * dt * 0.707
+            self.collision_check("vertical")
 
     def collision_check(self, way):
         if way == "horizontal":
@@ -155,11 +163,12 @@ class Enemies(pygame.sprite.Sprite):
 
     def update(self, dt):
 
-        if not self.attacking:
-            self.input(dt)
-        else:
+        self.input(dt)
+
+        if self.attacking:
             self.attack(dt)
-        self.move(dt)
+        else:
+            self.move(dt)
         if self.loss_health_cooldown > 0:
             self.loss_health_cooldown -= 1
         display.blit(enemy_sprites[self.enemy_type], self.rect)
