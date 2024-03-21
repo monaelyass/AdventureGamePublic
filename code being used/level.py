@@ -10,7 +10,7 @@ class Level:
     def __init__(self, level, player):
         self.player = player
         self.level = level
-        self.size = 6
+        self.size = level + 5
         # get the display surface
         self.display_surface = pygame.display.get_surface()
         self.labyrinth = Labyrinth(self.level, self.size, self.player)
@@ -20,7 +20,6 @@ class Level:
         return self.labyrinth.current_room.room_setup(self.labyrinth.labyrinth_area)
 
     def update(self, dt):
-        dead_enemies = []
         for enemy in self.labyrinth.current_room.enemies:
             enemy.update(dt)
             if enemy.dead:
@@ -37,4 +36,5 @@ class Level:
     # will define getting to the next labyrinth later
     def new_labyrinth(self):
         self.level += 1
-        self.labyrinth = Labyrinth(self.level, self.size + self.level - 1, self.player)
+        self.size = self.level + 5
+        self.labyrinth = Labyrinth(self.level, self.size, self.player)
