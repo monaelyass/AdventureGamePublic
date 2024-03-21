@@ -1,7 +1,6 @@
 import pygame
 import math
 import random
-import sys
 from debug import debug
 import os
 
