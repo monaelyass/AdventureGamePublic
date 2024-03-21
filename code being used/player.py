@@ -20,8 +20,6 @@ class Player(pygame.sprite.Sprite):
         self.weapon_list = ['wooden_sword']
         self.current_weapon = 'wooden_sword'
         self.attacking = False
-        self.displayables = [[self.image, self.rect]]
-        self.displayables_clone = self.displayables
         self.shoot = False
         self.cooldown = 0
         self.loss_health_cooldown = 0

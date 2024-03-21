@@ -32,8 +32,7 @@ class Game:
                     sys.exit()
                 if pygame.key.get_pressed()[pygame.K_ESCAPE]:
                     main_menu()
-            for sprites in self.player.displayables:
-                display.blit(sprites[0], sprites[1])
+            display.blit(self.player.image, self.player.rect)
             self.player.update(self.dt)
             self.level.update(self.dt)
             pygame.display.update()
