@@ -50,12 +50,24 @@ class Player(pygame.sprite.Sprite):
         self.direction.update(0, 0)
         key = pygame.key.get_pressed()
         if key[pygame.K_w] or key[pygame.K_UP]:
+            self.image = pygame.image.load(
+            os.path.join(current_directory, 'Graphics', 'Characters', 'main back.png')).convert_alpha()
+            self.image = pygame.transform.scale_by(self.image, 3)
             self.direction.y -= 1
         if key[pygame.K_s] or key[pygame.K_DOWN]:
+            self.image = pygame.image.load(
+            os.path.join(current_directory, 'Graphics', 'Characters', 'main front.png')).convert_alpha()
+            self.image = pygame.transform.scale_by(self.image, 3)
             self.direction.y += 1
         if key[pygame.K_d] or key[pygame.K_RIGHT]:
+            self.image = pygame.image.load(
+            os.path.join(current_directory, 'Graphics', 'Characters', 'main right.png')).convert_alpha()
+            self.image = pygame.transform.scale_by(self.image, 3)
             self.direction.x += 1
         if key[pygame.K_a] or key[pygame.K_LEFT]:
+            self.image = pygame.image.load(
+            os.path.join(current_directory, 'Graphics', 'Characters', 'main left.png')).convert_alpha()
+            self.image = pygame.transform.scale_by(self.image, 3)
             self.direction.x -= 1
         if pygame.mouse.get_pressed() == (1, 0, 0) or key[pygame.K_SPACE]:
             self.shoot = True
@@ -67,12 +79,9 @@ class Player(pygame.sprite.Sprite):
     def is_shooting(self):
         if self.shoot == True and self.cooldown == 0:
             mouse_pos = pygame.mouse.get_pos()
-            # x_diff = self.rect.centerx - mouse_pos[0]
-            # y_diff = self.rect.centery - mouse_pos[1]
-            # rise_over_run = x_diff/y_diff
-            # angle = math.atan2(mouse_pos[1] - self.rect.centery, mouse_pos[0] - self.rect.centerx) #gets the angle of the mouse
-            bullet = Bullet(self.rect.centerx, self.rect.centery, mouse_pos)
-            # bullet.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle)) #movement that bullet will follow after being shot
+            angle = math.atan2(mouse_pos[1] - self.rect.centery, mouse_pos[0] - self.rect.centerx) #gets the angle of the mouse
+            bullet = Bullet(self.rect.centerx, self.rect.centery)
+            bullet.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle)) #movement that bullet will follow after being shot
             self.bullets.add(bullet) #easily updates bullet
             self.cooldown = COOL_DOWN
     
