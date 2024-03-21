@@ -1,5 +1,6 @@
 from settings import *
 from button import Button
+import sys
 
 mouse_pos = pygame.mouse.get_pos
 

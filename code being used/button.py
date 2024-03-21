@@ -13,6 +13,9 @@ class Button:
         # Using the button picture it puts it on the surface b_pic and loads it on the position given, x_pos and y_pos
         display.blit(b_pic, (self.x_pos, self.y_pos))
 
+    def is_hovering(self, mouse_pos) -> bool:
+        pass
+
     def is_clicked(self, mouse_pos) -> bool:
         x, y = mouse_pos()
         # Creates the rectangle where you have to click for the button to work. Has to be within the domain and range
