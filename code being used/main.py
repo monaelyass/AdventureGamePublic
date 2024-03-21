@@ -5,11 +5,11 @@ from inventory import Inventory
 from menus import main_menu
 import sys
 
+
 main_menu()
 class Game:
     def __init__(self):
         pygame.init()
-        # self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
         display.fill("black")
         self.clock = pygame.time.Clock()
         pygame.display.set_caption("Project Labyrinth")
