@@ -1,15 +1,11 @@
 from settings import *
-import sys
 from player import Player
 from level import Level
+from inventory import Inventory
 from menus import main_menu
-
+import sys
 
 main_menu()
-
-def reset_game():
-    pass
-
 class Game:
     def __init__(self):
         pygame.init()

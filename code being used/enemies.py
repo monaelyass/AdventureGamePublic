@@ -1,5 +1,6 @@
 from sprites import *
 
+
 # based on enemy type they will get weapon
 
 # list of what rooms and what levels have what enemies:
@@ -144,6 +145,7 @@ class Enemies(pygame.sprite.Sprite):
             self.health -= 1
             if self.health == 0:
                 self.die()
+
 
     def hit(self):
         self.end_attack()
