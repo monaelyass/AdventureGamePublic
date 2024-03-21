@@ -20,7 +20,7 @@ class Bullet(pygame.sprite.Sprite):
         self.image = pygame.transform.scale(self.image, (17, 17))
         self.rect = self.image.get_rect()
         self.rect.center = (x, y)
-        self.speed = 5
+        self.speed = 12.5
         self.direction = pygame.math.Vector2()
 
     #moves bullet

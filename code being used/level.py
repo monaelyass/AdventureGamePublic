@@ -20,7 +20,6 @@ class Level:
         return self.labyrinth.current_room.room_setup(self.labyrinth.labyrinth_area)
 
     def update(self, dt):
-        dead_enemies = []
         for enemy in self.labyrinth.current_room.enemies:
             enemy.update(dt)
             if enemy.dead:
