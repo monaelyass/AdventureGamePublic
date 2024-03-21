@@ -1,9 +1,9 @@
 from settings import *
 from player import Player
 from level import Level
-import sys
 from inventory import Inventory
 from menus import main_menu
+
 
 main_menu()
 class Game:
@@ -27,7 +27,7 @@ class Game:
                     sys.exit()
                 if pygame.key.get_pressed()[pygame.K_ESCAPE]:
                     main_menu()
-                display.blit(self.player.image, self.player.rect)
+            display.blit(self.player.image, self.player.rect)
             self.player.update(self.dt)
             self.level.update(self.dt)
             pygame.display.update()

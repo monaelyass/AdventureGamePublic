@@ -3,6 +3,7 @@ import math
 import random
 from debug import debug
 import os
+import sys
 
 WIDTH = 1024
 HEIGHT = 576
