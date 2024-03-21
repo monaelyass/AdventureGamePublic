@@ -10,7 +10,8 @@ class Player(pygame.sprite.Sprite):
         super().__init__()
         self.pos = pos
         self.image = pygame.image.load(
-            os.path.join(current_directory, 'Graphics', 'Characters', 'blueguy no bg with scythe.png')).convert_alpha()
+            os.path.join(current_directory, 'Graphics', 'Characters', 'looking front.png')).convert_alpha()
+        self.image = pygame.transform.scale_by(self.image, 2)
         self.rect = self.image.get_rect(topleft=self.pos)
         self.direction = pygame.math.Vector2()
         self.speed = 80
@@ -51,12 +52,24 @@ class Player(pygame.sprite.Sprite):
         self.direction.update(0, 0)
         key = pygame.key.get_pressed()
         if key[pygame.K_w] or key[pygame.K_UP]:
-            self.direction.y -= 1
+                self.image = pygame.image.load(
+                os.path.join(current_directory, 'Graphics', 'Characters', 'looking back.png')).convert_alpha()
+                self.image = pygame.transform.scale_by(self.image, 2)
+                self.direction.y -= 1
         if key[pygame.K_s] or key[pygame.K_DOWN]:
+            self.image = pygame.image.load(
+            os.path.join(current_directory, 'Graphics', 'Characters', 'looking front.png')).convert_alpha()
+            self.image = pygame.transform.scale_by(self.image, 2)
             self.direction.y += 1
         if key[pygame.K_d] or key[pygame.K_RIGHT]:
+            self.image = pygame.image.load(
+            os.path.join(current_directory, 'Graphics', 'Characters', 'looking right.png')).convert_alpha()
+            self.image = pygame.transform.scale_by(self.image, 2)
             self.direction.x += 1
         if key[pygame.K_a] or key[pygame.K_LEFT]:
+            self.image = pygame.image.load(
+            os.path.join(current_directory, 'Graphics', 'Characters', 'looking left.png')).convert_alpha()
+            self.image = pygame.transform.scale_by(self.image, 2)
             self.direction.x -= 1
         if pygame.mouse.get_pressed() == (1, 0, 0) or key[pygame.K_SPACE]:
             self.shoot = True
