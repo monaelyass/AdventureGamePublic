@@ -55,8 +55,11 @@ class Enemies(pygame.sprite.Sprite):
             if self.enemy_type == 'testing_enemy':
                 self.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle))
                 self.changed_stats = [['speed', self.speed]]
-                self.speed = self.speed * 1
-                self.rect.move_ip(self.direction * self.speed * dt * 0.707)
+                self.speed = 95
+                self.rect.x += self.direction.x * self.speed * dt * 0.707
+                self.collision_check("horizontal")
+                self.rect.y += self.direction.y * self.speed * dt * 0.707
+                self.collision_check("vertical")
         # this is just for test, will completely change and get rid of this when i have WEAPONS!!!!! >:(
 
     def end_attack(self):
@@ -103,7 +106,16 @@ class Enemies(pygame.sprite.Sprite):
         elif abs(self.find_player()[1]) < self.behaviour[0][0]:
             if self.find_player()[0][0] < 0:
                 self.direction.x = -1
-
+            elif self.find_player()[0][0] > 1:
+                self.direction.x = 1
+            else:
+                self.direction.x = 0
+            if self.find_player()[0][1] < -1:
+                self.direction.y = -1
+            elif self.find_player()[0][1] > 1:
+                self.direction.y = 1
+            else:
+                self.direction.y = 0
 
     def move(self, dt):
         self.find_player()
@@ -143,19 +155,15 @@ class Enemies(pygame.sprite.Sprite):
             if self.health == 0:
                 self.die()
 
-
     def hit(self):
         self.end_attack()
         self.lose_health()
-        print("I HATE EVERYTHIBG")
 
     def die(self):
         self.dead = True
 
     def update(self, dt):
-
         self.input(dt)
-
         if self.attacking:
             self.attack(dt)
         else:
