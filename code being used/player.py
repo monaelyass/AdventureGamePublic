@@ -28,6 +28,7 @@ class Player(pygame.sprite.Sprite):
             os.path.join(current_directory, 'Graphics', 'Sprites', 'Testing Heart.png')).convert_alpha()
         self.armour = False
         self.bullets = pygame.sprite.Group()
+        self.spawning1 = False
 
 
     def hit(self):
