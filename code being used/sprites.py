@@ -42,3 +42,5 @@ weapon_sprites = {'wooden_sword': pygame.image.load(os.path.join(current_directo
 enemy_sprites = {'testing_enemy': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Characters', 'Enemies', 'shit.png')).convert_alpha()}
 
 drops_sprites = {'heart': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Characters', 'Sprites', 'Testing Heart.png')).convert_alpha()}
+
+inventory_sprites = {'inventory_ui': pygame.image.load(os.path.join(current_directory, 'Graphics', 'inventory', 'inventory no bg.png')).convert_alpha()}
