@@ -1,6 +1,7 @@
 from sprites import *
 from enemies import Enemies
 from enemies import which_enemies
+from items import Drop
 
 """ This class will be dedicated to the spawning of rooms. It will mostly handle the logic of the rooms and how to
 figure out which room to use and the placement of doors and the like. This will be based off the layout of the
@@ -40,6 +41,10 @@ class Rooms(pygame.sprite.Sprite):
         self.enemies = pygame.sprite.Group()
         self.times_entered = 0
         self.player = player
+        self.items = pygame.sprite.Group()
+    
+    def spawn_item(self, item):
+        self.items.add(item)
 
     def get_enemy_spawn_location(self):
         spawn_location = [WIDTH/2, HEIGHT/2]

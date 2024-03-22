@@ -17,12 +17,23 @@ class Level:
         self.next_labyrinth = False
 
     def display(self):
+        holding_list = []
+        final_list = []
+        for drops in self.labyrinth.current_room.items:
+            holding_list.append([drops.image, drops.rect])
+        for sublist in holding_list:
+            print(final_list)
+            final_list = self.labyrinth.current_room.room_setup(self.labyrinth.labyrinth_area).append(sublist)
+            print(final_list)
         return self.labyrinth.current_room.room_setup(self.labyrinth.labyrinth_area)
+
+
 
     def update(self, dt):
         for enemy in self.labyrinth.current_room.enemies:
             enemy.update(dt)
             if enemy.dead:
+                self.labyrinth.current_room.spawn_item(enemy.items[0])
                 enemy.kill()
                 attackable_rects.remove(enemy)
                 # self.labyrinth.current_room.enemies.pop(enemy)
