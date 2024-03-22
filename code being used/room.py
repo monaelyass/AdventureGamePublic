@@ -104,6 +104,8 @@ class Rooms(pygame.sprite.Sprite):
         collision_rects.append(room_borders[1].get_rect(midleft=(47.5, 537)))
         collision_rects.append(room_borders[0].get_rect(midtop=(47.5, 39)))
         collision_rects.append(room_borders[0].get_rect(midtop=(976.5, 39)))
+        for drops in self.items:
+            sprites.append([drops.image, drops.rect])
         for enemy in self.enemies:
             sprites.append([enemy.image, enemy.rect])
 

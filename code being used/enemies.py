@@ -1,5 +1,4 @@
 from sprites import *
-from items import Drop
 
 
 # based on enemy type they will get weapon
@@ -8,7 +7,7 @@ from items import Drop
 
 which_enemies = {'starting_room': [],
                  'boss_room': [],
-                 'testing_room': ['testing_enemy'],
+                 'testing_room': ['testing_enemy', 'testing_enemy', 'testing_enemy', 'testing_enemy'],
                  'trophy_room': []
                  }
 
@@ -41,7 +40,7 @@ class Enemies(pygame.sprite.Sprite):
         self.changed_stats = []
         self.charge_up = 0
         self.distance = 0
-        self.items = [Drop(self.rect.centerx, self.rect.centery, 'heart')]
+        self.items = ['heart']
         # need a cooldown so enemy cant automatically re-enter attack phase (based on new stat or weapons?)
         # need a way for attack to end when the enemy attacks
         # need a way to get the enemy to move towards the player while they are attacking
