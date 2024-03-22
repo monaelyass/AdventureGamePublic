@@ -7,7 +7,7 @@ from sprites import *
 
 which_enemies = {'starting_room': [],
                  'boss_room': [],
-                 'testing_room': ['testing_enemy', 'testing_enemy', 'testing_enemy', 'testing_enemy', 'testing_enemy'],
+                 'testing_room': ['testing_enemy', 'testing_enemy', 'testing_enemy', 'testing_enemy'],
                  'trophy_room': []
                  }
 
@@ -40,6 +40,7 @@ class Enemies(pygame.sprite.Sprite):
         self.changed_stats = []
         self.charge_up = 0
         self.distance = 0
+        self.items = ['heart']
         # need a cooldown so enemy cant automatically re-enter attack phase (based on new stat or weapons?)
         # need a way for attack to end when the enemy attacks
         # need a way to get the enemy to move towards the player while they are attacking
@@ -55,8 +56,11 @@ class Enemies(pygame.sprite.Sprite):
             if self.enemy_type == 'testing_enemy':
                 self.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle))
                 self.changed_stats = [['speed', self.speed]]
-                self.speed = self.speed * 1
-                self.rect.move_ip(self.direction * self.speed * dt * 0.707)
+                self.speed = 95
+                self.rect.x += self.direction.x * self.speed * dt * 0.707
+                self.collision_check("horizontal")
+                self.rect.y += self.direction.y * self.speed * dt * 0.707
+                self.collision_check("vertical")
         # this is just for test, will completely change and get rid of this when i have WEAPONS!!!!! >:(
 
     def end_attack(self):
@@ -103,7 +107,16 @@ class Enemies(pygame.sprite.Sprite):
         elif abs(self.find_player()[1]) < self.behaviour[0][0]:
             if self.find_player()[0][0] < 0:
                 self.direction.x = -1
-
+            elif self.find_player()[0][0] > 1:
+                self.direction.x = 1
+            else:
+                self.direction.x = 0
+            if self.find_player()[0][1] < -1:
+                self.direction.y = -1
+            elif self.find_player()[0][1] > 1:
+                self.direction.y = 1
+            else:
+                self.direction.y = 0
 
     def move(self, dt):
         self.find_player()
@@ -143,19 +156,21 @@ class Enemies(pygame.sprite.Sprite):
             if self.health == 0:
                 self.die()
 
-
     def hit(self):
         self.end_attack()
         self.lose_health()
-        print("I HATE EVERYTHIBG")
 
     def die(self):
         self.dead = True
 
+    # def heart_drop(self):
+    #     heart = Drop(self.rect.centerx, self.rect.centery)
+    #     if self.dead:
+    #         display.blit(heart.image, heart.rect.center)
+
     def update(self, dt):
-
         self.input(dt)
-
+        # self.heart_drop()
         if self.attacking:
             self.attack(dt)
         else:

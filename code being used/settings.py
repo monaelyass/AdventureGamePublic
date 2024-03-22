@@ -7,8 +7,8 @@ import sys
 
 WIDTH = 1024
 HEIGHT = 576
-FPS = 244
-COOL_DOWN = 150
+FPS = 144
+COOL_DOWN = 75
 
 display = pygame.display.set_mode((WIDTH, HEIGHT))
 

@@ -1,5 +1,6 @@
 from settings import *
 from labyrinth import Labyrinth
+from items import Drop
 
 """ The level class is going to be the main class through which the level (meaning the labyrinth layout) is made.
 It will also handle spawning the player and the enemies. So pretty much everything. It is like the main game class
@@ -10,7 +11,7 @@ class Level:
     def __init__(self, level, player):
         self.player = player
         self.level = level
-        self.size = 6
+        self.size = level + 5
         # get the display surface
         self.display_surface = pygame.display.get_surface()
         self.labyrinth = Labyrinth(self.level, self.size, self.player)
@@ -19,10 +20,14 @@ class Level:
     def display(self):
         return self.labyrinth.current_room.room_setup(self.labyrinth.labyrinth_area)
 
+
+
     def update(self, dt):
         for enemy in self.labyrinth.current_room.enemies:
             enemy.update(dt)
             if enemy.dead:
+                for item in enemy.items:
+                    self.labyrinth.current_room.spawn_item(Drop(enemy.rect.centerx, enemy.rect.centery, item))
                 enemy.kill()
                 attackable_rects.remove(enemy)
                 # self.labyrinth.current_room.enemies.pop(enemy)
@@ -36,4 +41,5 @@ class Level:
     # will define getting to the next labyrinth later
     def new_labyrinth(self):
         self.level += 1
-        self.labyrinth = Labyrinth(self.level, self.size + self.level - 1, self.player)
+        self.size = self.level + 5
+        self.labyrinth = Labyrinth(self.level, self.size, self.player)
