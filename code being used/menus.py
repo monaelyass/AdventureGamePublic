@@ -4,6 +4,8 @@ import sys
 
 mouse_pos = pygame.mouse.get_pos
 
+#---------------------------Initiating all the buttons here then drawing them on the specific main menu in the menu's loop.
+
 play_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'play button.png'), 28, 170, 227, 103)
 
 options_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'options button.png'), 29, 317, 350, 103)
@@ -23,12 +25,11 @@ back2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus'
 def main_menu():
     menu = True
     while menu:
-        # defines and calls all the buttons in this menu
-        #b_img = pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'main menu draft.png')), (1024, 576))
+        # calls all the buttons in this menu
 
         display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'main menu draft.png')), (1024, 576)), (0, 0))
+        
         # Draw buttons
-
         play_button.draw(display)
 
         options_button.draw(display)
