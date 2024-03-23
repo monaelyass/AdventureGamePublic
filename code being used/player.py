@@ -25,11 +25,12 @@ class Player(pygame.sprite.Sprite):
         self.loss_health_cooldown = 0
         self.health = 3
         self.heart_image = pygame.image.load(
-            os.path.join(current_directory, 'Graphics', 'Sprites', 'Testing Heart.png')).convert_alpha()
+            os.path.join(current_directory, 'Graphics', 'Sprites', 'testing heart.png')).convert_alpha()
         self.armour = False
         self.bullets = pygame.sprite.Group()
-        self.spawning1 = False
-
+        self.coins = 00000
+        self.gems = 00
+        self.font = pygame.font.Font('ArcadeClassic.ttf', 30)
 
     def hit(self):
         self.loss_health()
@@ -148,6 +149,8 @@ class Player(pygame.sprite.Sprite):
                 self.hit()
 
     def update(self, dt):
+        if self.health > 4:
+            self.health = 4
         self.input()
         self.move(dt)
         self.is_shooting()
@@ -157,7 +160,10 @@ class Player(pygame.sprite.Sprite):
         self.bullet_hit_wall()
 
         for i in range(self.health):
-            display.blit(self.heart_image, [5 + (i * 35), 5])
+            display.blit(self.heart_image, [47 + (i * 35), 5])
+
+        display.blit(self.font.render(f'Coins {'{:05d}'.format(self.coins)}', False, (255, 215, 0)), (805, 0))
+        display.blit(self.font.render(f'Gems {'{:02d}'.format(self.gems)}', False, (15, 82, 186)), (680, 0))
 
         if self.cooldown > 0:
             self.cooldown -= 1

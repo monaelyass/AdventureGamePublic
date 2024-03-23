@@ -12,8 +12,8 @@ which_enemies = {'starting_room': [],
                  }
 
 # this will be based on enemy type and tell the enemy important information for how to behave
-# order of info: ideal_dist_from_player, weapon, cool_down, other stuff when i tink of it
-enemy_behaviour = {'testing_enemy': [[100, 150], 'weapon place holder', 300]}
+# order of info: ideal_dist_from_player, weapon, cool_down, drops, chance per drop in same order, other stuff when i tink of it
+enemy_behaviour = {'testing_enemy': [[100, 150], 'weapon place holder', 300, ['none', 'heart', 'coin', 'gem'], [25, 63, 95, 100]]}
 # which attack they use will be based on enemy type and weapon ig, but type and weapon are directly the same
 
 # I need to make the enemy attack once in ideal range.
@@ -30,7 +30,6 @@ class Enemies(pygame.sprite.Sprite):
         self.rect = self.image.get_rect(topleft=self.pos)
         self.direction = pygame.math.Vector2()
         self.speed = 55
-        self.loot = []
         self.dead = False
         self.player = player
         self.behaviour = enemy_behaviour[self.enemy_type]
@@ -40,10 +39,32 @@ class Enemies(pygame.sprite.Sprite):
         self.changed_stats = []
         self.charge_up = 0
         self.distance = 0
-        self.items = ['heart']
+        self.items = []
+        self.get_enemy_items()
+
+    @staticmethod
+    def odds_of_100():
+        return random.randint(1, 100)
         # need a cooldown so enemy cant automatically re-enter attack phase (based on new stat or weapons?)
         # need a way for attack to end when the enemy attacks
         # need a way to get the enemy to move towards the player while they are attacking
+
+    def get_enemy_items(self):
+        number_of_drops = 1
+        if self.odds_of_100() >= 100:
+            number_of_drops = 3
+        elif self.odds_of_100() >= 90:
+            number_of_drops = 2
+        for i in range(number_of_drops):
+            item_num = self.odds_of_100()
+            chosen_item = ''
+            for j in range(len(self.behaviour[4])):
+                if item_num <= self.behaviour[4][j]:
+                    chosen_item = self.behaviour[3][j]
+                    break
+            if chosen_item == 'none':
+                break
+            self.items.append(chosen_item)
 
     # this function will be a big boy of behaviour... how idk yet, but we'll figure it out!
     # it will also be heavily based on weapons, BUT MICHAEL HASN'T HECKING DONE THOSE YET!!!! >>>>:((((((

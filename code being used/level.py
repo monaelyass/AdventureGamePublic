@@ -20,18 +20,24 @@ class Level:
     def display(self):
         return self.labyrinth.current_room.room_setup(self.labyrinth.labyrinth_area)
 
-
+    @staticmethod
+    def pixel_offset():
+        return random.randint(-25, 25)
 
     def update(self, dt):
         for enemy in self.labyrinth.current_room.enemies:
             enemy.update(dt)
             if enemy.dead:
                 for item in enemy.items:
-                    self.labyrinth.current_room.spawn_item(Drop(enemy.rect.centerx, enemy.rect.centery, item))
+                    self.labyrinth.current_room.spawn_item(Drop(enemy.rect.centerx + self.pixel_offset(), enemy.rect.centery + self.pixel_offset(), item))
                 enemy.kill()
                 attackable_rects.remove(enemy)
                 # self.labyrinth.current_room.enemies.pop(enemy)
                 # self.labyrinth.current_room.enemies.pop(i)
+        for item in self.labyrinth.current_room.items:
+            if item.rect.colliderect(self.player.rect):
+                item.pick_up(self.player)
+                item.kill()
         if self.labyrinth.navigate_labyrinth() == True:
             self.next_labyrinth = True
         if self.next_labyrinth:
