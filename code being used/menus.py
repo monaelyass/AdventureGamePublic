@@ -87,7 +87,7 @@ def gem_shop():
             if event.type == pygame.QUIT:
                 sys.exit()
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                if back_button.is_clicked(mouse_pos):
+                if back2_button.is_clicked(mouse_pos):
                     gshop = False
                     play_menu()
         pygame.display.flip()
