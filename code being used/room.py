@@ -25,9 +25,8 @@ def get_random_y():
     return random.randint(-200, 200)
 
 # class for managing the rooms themselves and what spawn within them
-class Rooms(pygame.sprite.Sprite):
+class Rooms():
     def __init__(self, level, room_type, player):
-        super().__init__()
         self.room_area = {}
         self.level = level
         self.room_type = room_type
@@ -42,9 +41,18 @@ class Rooms(pygame.sprite.Sprite):
         self.times_entered = 0
         self.player = player
         self.items = pygame.sprite.Group()
+        self.special_room_setup()
     
     def spawn_item(self, item):
         self.items.add(item)
+
+    def special_room_setup(self):
+        if self.room_type == "trophy_room":
+            for i in range(6):
+                if i != 5:
+                    self.spawn_item(Drop(WIDTH/2 + get_random_x(), HEIGHT/2 + get_random_y(), 'coin'))
+                else:
+                    self.spawn_item(Drop(WIDTH/2, HEIGHT/2, 'gem'))
 
     def get_enemy_spawn_location(self):
         spawn_location = [WIDTH/2, HEIGHT/2]
@@ -160,3 +168,8 @@ class Rooms(pygame.sprite.Sprite):
                 for bullet in player.bullets:
                     bullet.kill()
         return exit_info
+
+    def delete_room(self):
+        for item in self.items:
+            item.kill()
+            del item
