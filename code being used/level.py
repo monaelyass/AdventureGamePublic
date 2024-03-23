@@ -32,6 +32,7 @@ class Level:
                     self.labyrinth.current_room.spawn_item(Drop(enemy.rect.centerx + self.pixel_offset(), enemy.rect.centery + self.pixel_offset(), item))
                 enemy.kill()
                 attackable_rects.remove(enemy)
+                del enemy
                 # self.labyrinth.current_room.enemies.pop(enemy)
                 # self.labyrinth.current_room.enemies.pop(i)
         for item in self.labyrinth.current_room.items:
@@ -48,4 +49,13 @@ class Level:
     def new_labyrinth(self):
         self.level += 1
         self.size = self.level + 5
+        self.delete_labyrinth()
         self.labyrinth = Labyrinth(self.level, self.size, self.player)
+
+    # This function deletes every single class that was created in the previous labyrinth to eliminate lag
+    def delete_labyrinth(self):
+        for room in self.labyrinth.room:
+            print(self.labyrinth.room[room].level)
+            self.labyrinth.room[room].delete_room()
+            del room
+        del self.labyrinth

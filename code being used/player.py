@@ -92,15 +92,20 @@ class Player(pygame.sprite.Sprite):
                 bullet_rect = bullet.rect
                 if bullet_rect.x < 35 or bullet_rect.x > 969 or bullet_rect.y > 523 or bullet_rect.y < 35:
                     bullet.kill()
+                    del bullet
             
     def bullet_kill(self):
+        dead = False
         for bullet in self.bullets:
-            bullet_rect = bullet.rect
+            dead = False
             for objects in attackable_rects:
                 object_rect = objects.rect
-                if bullet_rect.colliderect(object_rect):
+                if bullet.rect.colliderect(object_rect):
+                    dead = True
                     bullet.kill()
                     objects.hit()
+            if dead:
+                del bullet
 
     def move(self, dt):
         if self.direction.length_squared() > 0:
