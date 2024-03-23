@@ -59,4 +59,3 @@ class Level:
             self.labyrinth.room[room].delete_room()
             del room
         del self.labyrinth
-        
