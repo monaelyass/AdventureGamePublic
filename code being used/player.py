@@ -1,7 +1,5 @@
 from settings import *
 from weapons import Bullet
-from items import Heart
-from enemies import *
 
 mouse_pos = pygame.mouse.get_pos()
 center_pos = (WIDTH // 2, HEIGHT // 2)
@@ -27,12 +25,12 @@ class Player(pygame.sprite.Sprite):
         self.loss_health_cooldown = 0
         self.health = 3
         self.heart_image = pygame.image.load(
-            os.path.join(current_directory, 'Graphics', 'Sprites', 'Testing Heart.png')).convert_alpha()
+            os.path.join(current_directory, 'Graphics', 'Sprites', 'testing heart.png')).convert_alpha()
         self.armour = False
         self.bullets = pygame.sprite.Group()
-        self.hearts = pygame.sprite.Group()
-        self.spawning1 = False
-
+        self.coins = 00000
+        self.gems = 00
+        self.font = pygame.font.Font('ArcadeClassic.ttf', 30)
 
     def hit(self):
         self.loss_health()
@@ -100,13 +98,9 @@ class Player(pygame.sprite.Sprite):
             bullet_rect = bullet.rect
             for objects in attackable_rects:
                 object_rect = objects.rect
-                object_dead = objects.dead
                 if bullet_rect.colliderect(object_rect):
                     bullet.kill()
                     objects.hit()
-                    if object_dead == True:
-                        self.spawning1 = True
-                    
 
     def move(self, dt):
         if self.direction.length_squared() > 0:
@@ -153,20 +147,10 @@ class Player(pygame.sprite.Sprite):
             if objects.rect.colliderect(self.rect):
                 objects.hit()
                 self.hit()
-    
-    def heart_drop(self):
-        for objects in attackable_rects:
-            object_rect = objects.rect
-            object_health = objects.health
-            heart = Heart(250, 250)
-            if self.spawning1 == True:
-                display.blit(heart.image, heart.rect)
-            if self.rect.colliderect(heart.rect):
-                self.spawn1 = False
-                heart.kill()
-                self.health += 1
 
     def update(self, dt):
+        if self.health > 4:
+            self.health = 4
         self.input()
         self.move(dt)
         self.is_shooting()
@@ -174,10 +158,12 @@ class Player(pygame.sprite.Sprite):
         self.bullets.draw(display)
         self.bullet_kill()
         self.bullet_hit_wall()
-        self.heart_drop()
 
         for i in range(self.health):
-            display.blit(self.heart_image, [5 + (i * 35), 5])
+            display.blit(self.heart_image, [47 + (i * 35), 5])
+
+        display.blit(self.font.render(f'Coins {'{:05d}'.format(self.coins)}', False, (255, 215, 0)), (805, 0))
+        display.blit(self.font.render(f'Gems {'{:02d}'.format(self.gems)}', False, (15, 82, 186)), (680, 0))
 
         if self.cooldown > 0:
             self.cooldown -= 1

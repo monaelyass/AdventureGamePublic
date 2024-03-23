@@ -14,8 +14,11 @@ display = pygame.display.set_mode((WIDTH, HEIGHT))
 
 current_directory = os.path.dirname(__file__)
 
-enemy_list = []
-
+# This is used to hold all static rects that can be collided with
 collision_rects = []
 
+# This is used to hold all rects that can be attacked by the player
 attackable_rects = []
+
+# This is used to hold all rects that can picked up (automatically) by the player
+collectables = []
