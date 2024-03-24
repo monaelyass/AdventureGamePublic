@@ -21,7 +21,7 @@ enemy_behaviour = {'testing_enemy': [[100, 150], 'weapon place holder', 300, ['n
 
 # enemy class that manages, well, the enemies
 class Enemies(pygame.sprite.Sprite):
-    def __init__(self, enemy_type, pos, player):
+    def __init__(self, enemy_type, pos, player, room):
         super().__init__()
         self.pos = pos
         self.previous_pos = pos
@@ -41,6 +41,7 @@ class Enemies(pygame.sprite.Sprite):
         self.distance = 0
         self.items = []
         self.get_enemy_items()
+        self.room = room
 
     @staticmethod
     def odds_of_100():
@@ -151,24 +152,49 @@ class Enemies(pygame.sprite.Sprite):
         self.collision_check("vertical")
 
     def collision_check(self, way):
+        self.room.enemies = self.room.enemies
         if way == "horizontal":
             if self.direction.x < 0:
                 for rects in collision_rects:
                     if rects.colliderect(self.rect):
                         self.rect.left = rects.right
+                for enemy in self.room.enemies:
+                    if enemy == self:
+                        pass
+                    else:
+                        if self.rect.colliderect(enemy.rect):
+                            self.rect.left = enemy.rect.right
             elif self.direction.x > 0:
                 for rects in collision_rects:
                     if rects.colliderect(self.rect):
                         self.rect.right = rects.left
+                for enemy in self.room.enemies:
+                    if enemy == self:
+                        pass
+                    else:
+                        if self.rect.colliderect(enemy.rect):
+                            self.rect.right = enemy.rect.left
         elif way == "vertical":
             if self.direction.y < 0:
                 for rects in collision_rects:
                     if rects.colliderect(self.rect):
                         self.rect.top = rects.bottom
+                for enemy in self.room.enemies:
+                    if enemy == self:
+                        pass
+                    else:
+                        if self.rect.colliderect(enemy.rect):
+                            self.rect.top = enemy.rect.bottom
             elif self.direction.y > 0:
                 for rects in collision_rects:
                     if rects.colliderect(self.rect):
                         self.rect.bottom = rects.top
+                for enemy in self.room.enemies:
+                    if enemy == self:
+                        pass
+                    else:
+                        if self.rect.colliderect(enemy.rect):
+                            self.rect.bottom = enemy.rect.top
 
     def lose_health(self):
         if self.loss_health_cooldown == 0:

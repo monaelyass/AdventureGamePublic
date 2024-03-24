@@ -68,7 +68,7 @@ class Rooms():
 
     def enemy_spawn(self):
         for i in range(len(self.enemy_list)):
-            beefy_boy = Enemies(self.enemy_list[i], self.get_enemy_spawn_location(), self.player)
+            beefy_boy = Enemies(self.enemy_list[i], self.get_enemy_spawn_location(), self.player, self)
             self.enemies.add(beefy_boy)
             attackable_rects.append(beefy_boy)
 
