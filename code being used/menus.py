@@ -10,7 +10,7 @@ play_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus',
 
 options_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'options button.png'), 29, 317, 350, 103)
 
-play2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'enter the dungeons button.png'), 31, 23, 538, 198)
+play2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'enter the dungeons button.png'), 29, 23, 538, 198)
 
 gem_shop_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop button.png'), 26, 259, 445, 103)
 
@@ -87,7 +87,7 @@ def gem_shop():
             if event.type == pygame.QUIT:
                 sys.exit()
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                if back_button.is_clicked(mouse_pos):
+                if back2_button.is_clicked(mouse_pos):
                     gshop = False
                     play_menu()
         pygame.display.flip()
