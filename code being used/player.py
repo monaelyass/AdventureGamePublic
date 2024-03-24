@@ -1,5 +1,5 @@
 from settings import *
-from weapons import Bullet
+from weapons import Weapon
 
 mouse_pos = pygame.mouse.get_pos()
 center_pos = (WIDTH // 2, HEIGHT // 2)
@@ -21,7 +21,7 @@ class Player(pygame.sprite.Sprite):
         self.current_weapon = 'wooden_sword'
         self.attacking = False
         self.shoot = False
-        self.cooldown = 0
+        self.cooldown_bullet = 0
         self.loss_health_cooldown = 0
         self.health = 3
         self.heart_image = pygame.image.load(
@@ -31,6 +31,8 @@ class Player(pygame.sprite.Sprite):
         self.coins = 00000
         self.gems = 00
         self.font = pygame.font.Font('ArcadeClassic.ttf', 30)
+        self.melee_hit = False
+        self.melee_cooldown = 0
 
     def hit(self):
         self.loss_health()
@@ -71,21 +73,37 @@ class Player(pygame.sprite.Sprite):
             os.path.join(current_directory, 'Graphics', 'Characters', 'main left.png')).convert_alpha()
             self.image = pygame.transform.scale_by(self.image, 3)
             self.direction.x -= 1
-        if pygame.mouse.get_pressed() == (1, 0, 0) or key[pygame.K_SPACE]:
+        if pygame.mouse.get_pressed() == (1, 0, 0):
             self.shoot = True
             self.is_shooting()
+        if key[pygame.K_SPACE]:
+            self.melee_hit = True
+            self.melee()
         else:
             self.shoot = False
+            self.melee_hit = False
 
-
+    def melee(self):
+        if self.melee_hit == True and self.melee_cooldown == 0:
+            image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'circle bullet1.png')).convert_alpha()
+            melee = Weapon(image, (175, 175), self.rect.centerx, self.rect.centery, "melee")
+            display.blit(melee.image, melee.rect)
+            self.melee_cooldown = COOLDOWN_MELEE
+            for objects in attackable_rects:
+                object_rect = objects.rect
+                if melee.rect.colliderect(object_rect):
+                    objects.hit()
+                    print(objects.health)
+                
     def is_shooting(self):
-        if self.shoot == True and self.cooldown == 0:
+        if self.shoot == True and self.cooldown_bullet == 0:
             mouse_pos = pygame.mouse.get_pos()
             angle = math.atan2(mouse_pos[1] - self.rect.centery, mouse_pos[0] - self.rect.centerx) #gets the angle of the mouse
-            bullet = Bullet(self.rect.centerx, self.rect.centery)
+            bullet_image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'circle bullet1.png')).convert_alpha()
+            bullet = Weapon(bullet_image, (17, 17), self.rect.centerx, self.rect.centery, "standard")
             bullet.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle)) #movement that bullet will follow after being shot
             self.bullets.add(bullet) #easily updates bullet
-            self.cooldown = COOL_DOWN
+            self.cooldown_bullet = COOLDOWN_BULLET
     
     def bullet_hit_wall(self):
         for bullet in self.bullets:
@@ -150,7 +168,6 @@ class Player(pygame.sprite.Sprite):
     def attack(self):
         for objects in attackable_rects:
             if objects.rect.colliderect(self.rect):
-                objects.hit()
                 self.hit()
 
     def update(self, dt):
@@ -163,6 +180,7 @@ class Player(pygame.sprite.Sprite):
         self.bullets.draw(display)
         self.bullet_kill()
         self.bullet_hit_wall()
+        self.melee()
 
         for i in range(self.health):
             display.blit(self.heart_image, [47 + (i * 35), 5])
@@ -170,11 +188,11 @@ class Player(pygame.sprite.Sprite):
         display.blit(self.font.render(f'Coins {self.coins:05d}', False, (255, 215, 0)), (805, 0))
         display.blit(self.font.render(f'Gems {self.gems:02d}', False, (15, 82, 186)), (680, 0))
 
-        if self.cooldown > 0:
-            self.cooldown -= 1
-
         if self.loss_health_cooldown > 0:
             self.loss_health_cooldown -= 1
         
-        if self.cooldown > 0:
-            self.cooldown -= 1
+        if self.cooldown_bullet > 0:
+            self.cooldown_bullet -= 1
+        
+        if self.melee_cooldown > 0:
+            self.melee_cooldown -= 1
