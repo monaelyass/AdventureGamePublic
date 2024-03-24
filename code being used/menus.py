@@ -10,7 +10,7 @@ play_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus',
 
 options_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'options button.png'), 29, 317, 350, 103)
 
-play2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'enter the dungeons button.png'), 31, 23, 538, 198)
+play2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'enter the dungeons button.png'), 29, 23, 538, 198)
 
 gem_shop_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop button.png'), 26, 259, 445, 103)
 
