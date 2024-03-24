@@ -6,17 +6,17 @@ mouse_pos = pygame.mouse.get_pos
 
 #---------------------------Initiating all the buttons here then drawing them on the specific main menu in the menu's loop.
 
-play_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'play button.png'), 28, 170, 227, 103)
+play_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'play button.png'), 29, 170, 227, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover play button.png'))
 
-options_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'options button.png'), 29, 317, 350, 103)
+options_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'options button.png'), 29, 317, 350, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover options button.png'))
 
-play2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'enter the dungeons button.png'), 29, 23, 538, 198)
+play2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'enter the dungeons button.png'), 29, 23, 538, 198, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover enter the dungeons button.png'))
 
-gem_shop_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop button.png'), 26, 259, 445, 103)
+gem_shop_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop button.png'), 29, 259, 445, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover gem shop button.png'))
 
-back_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 476, 475, 98, 83)
+back_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 476, 475, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
 
-back2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 867, 463, 98, 83)
+back2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 867, 463, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
 
 
 
