@@ -154,8 +154,6 @@ class Player(pygame.sprite.Sprite):
                 self.hit()
 
     def update(self, dt):
-        if self.health > 4:
-            self.health = 4
         self.input()
         self.move(dt)
         self.is_shooting()
