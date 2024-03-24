@@ -167,8 +167,8 @@ class Player(pygame.sprite.Sprite):
         for i in range(self.health):
             display.blit(self.heart_image, [47 + (i * 35), 5])
 
-        display.blit(self.font.render(f'Coins {'{:05d}'.format(self.coins)}', False, (255, 215, 0)), (805, 0))
-        display.blit(self.font.render(f'Gems {'{:02d}'.format(self.gems)}', False, (15, 82, 186)), (680, 0))
+        display.blit(self.font.render(f'Coins {self.coins:05d}', False, (255, 215, 0)), (805, 0))
+        display.blit(self.font.render(f'Gems {self.gems:02d}', False, (15, 82, 186)), (680, 0))
 
         if self.cooldown > 0:
             self.cooldown -= 1
