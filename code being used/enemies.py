@@ -83,6 +83,9 @@ class Enemies(pygame.sprite.Sprite):
                 self.collision_check("horizontal")
                 self.rect.y += self.direction.y * self.speed * dt * 0.707
                 self.collision_check("vertical")
+                if self.rect.colliderect(self.player.rect):
+                    self.player.health -= 1
+                    self.end_attack()
         # this is just for test, will completely change and get rid of this when i have WEAPONS!!!!! >:(
 
     def end_attack(self):
