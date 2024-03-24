@@ -55,7 +55,6 @@ class Level:
     # This function deletes every single class that was created in the previous labyrinth to eliminate lag
     def delete_labyrinth(self):
         for room in self.labyrinth.room:
-            print(self.labyrinth.room[room].level)
             self.labyrinth.room[room].delete_room()
             del room
         del self.labyrinth
