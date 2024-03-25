@@ -13,7 +13,7 @@ which_enemies = {'starting_room': [],
 
 # this will be based on enemy type and tell the enemy important information for how to behave
 # order of info: ideal_dist_from_player, weapon, cool_down, drops, chance per drop in same order, other stuff when i tink of it
-enemy_behaviour = {'testing_enemy': [[100, 150], 'weapon place holder', 300, ['none', 'heart', 'coin', 'gem'], [25, 63, 95, 100]]}
+enemy_behaviour = {'testing_enemy': [[100, 150], 'weapon place holder', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100]]}
 # which attack they use will be based on enemy type and weapon ig, but type and weapon are directly the same
 
 # I need to make the enemy attack once in ideal range.
