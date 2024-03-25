@@ -96,23 +96,23 @@ class Player(pygame.sprite.Sprite):
     def melee(self):
         if self.melee_hit == True and self.melee_cooldown == 0:
             image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'melee_radius.png')).convert_alpha()
-            melee = Weapon(image, (175, 175), self.rect.centerx, self.rect.centery, "melee")
+            melee = Weapon(image, (125, 62.5), self.rect.centerx, self.rect.centery, "melee")
             if self.looking_direction == "up":
                 image = pygame.transform.rotate(image, -90)
-                melee = Weapon(image, (150, 75), self.rect.centerx, self.rect.centery + 10, "melee")
+                melee = Weapon(image, (125, 62.5), self.rect.centerx, self.rect.centery - 43, "melee")
                 display.blit(melee.image, melee.rect)
                 print("hi")
             if self.looking_direction == "down":
                 image = pygame.transform.rotate(image, 90)
-                melee = Weapon(image, (175, 175), self.rect.centerx, self.rect.centery, "melee")
+                melee = Weapon(image, (125, 62.5), self.rect.centerx, self.rect.centery + 43, "melee")
                 display.blit(melee.image, melee.rect)
             if self.looking_direction == "left":
                 image = pygame.transform.rotate(image, 0)
-                melee = Weapon(image, (175, 175), self.rect.centerx, self.rect.centery, "melee")
+                melee = Weapon(image, (62.5, 125), self.rect.centerx - 43, self.rect.centery, "melee")
                 display.blit(melee.image, melee.rect)
             if self.looking_direction == "right":
                 image = pygame.transform.rotate(image, 180)
-                melee = Weapon(image, (175, 175), self.rect.centerx, self.rect.centery, "melee")
+                melee = Weapon(image, (62.5, 125), self.rect.centerx + 43, self.rect.centery, "melee")
                 display.blit(melee.image, melee.rect)
             self.melee_cooldown = COOLDOWN_MELEE
             for objects in attackable_rects:
