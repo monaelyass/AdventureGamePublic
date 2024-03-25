@@ -7,13 +7,13 @@ from sprites import *
 
 which_enemies = {'starting_room': [],
                  'boss_room': [],
-                 'testing_room': ['testing_enemy', 'testing_enemy', 'testing_enemy', 'testing_enemy', 'testing_enemy'],
+                 'testing_room': ['testing_enemy', 'testing_enemy', 'testing_enemy', 'testing_enemy'],
                  'trophy_room': []
                  }
 
 # this will be based on enemy type and tell the enemy important information for how to behave
-# order of info: ideal_dist_from_player, weapon, cool_down, other stuff when i tink of it
-enemy_behaviour = {'testing_enemy': [[100, 150], 'weapon place holder', 300]}
+# order of info: ideal_dist_from_player, weapon, cool_down, drops, chance per drop in same order, other stuff when i tink of it
+enemy_behaviour = {'testing_enemy': [[100, 150], 'weapon place holder', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100]]}
 # which attack they use will be based on enemy type and weapon ig, but type and weapon are directly the same
 
 # I need to make the enemy attack once in ideal range.
@@ -21,7 +21,7 @@ enemy_behaviour = {'testing_enemy': [[100, 150], 'weapon place holder', 300]}
 
 # enemy class that manages, well, the enemies
 class Enemies(pygame.sprite.Sprite):
-    def __init__(self, enemy_type, pos, player):
+    def __init__(self, enemy_type, pos, player, room):
         super().__init__()
         self.pos = pos
         self.previous_pos = pos
@@ -30,7 +30,6 @@ class Enemies(pygame.sprite.Sprite):
         self.rect = self.image.get_rect(topleft=self.pos)
         self.direction = pygame.math.Vector2()
         self.speed = 55
-        self.loot = []
         self.dead = False
         self.player = player
         self.behaviour = enemy_behaviour[self.enemy_type]
@@ -40,9 +39,33 @@ class Enemies(pygame.sprite.Sprite):
         self.changed_stats = []
         self.charge_up = 0
         self.distance = 0
+        self.items = []
+        self.get_enemy_items()
+        self.room = room
+
+    @staticmethod
+    def odds_of_100():
+        return random.randint(1, 100)
         # need a cooldown so enemy cant automatically re-enter attack phase (based on new stat or weapons?)
         # need a way for attack to end when the enemy attacks
         # need a way to get the enemy to move towards the player while they are attacking
+
+    def get_enemy_items(self):
+        number_of_drops = 1
+        if self.odds_of_100() >= 100:
+            number_of_drops = 3
+        elif self.odds_of_100() >= 90:
+            number_of_drops = 2
+        for i in range(number_of_drops):
+            item_num = self.odds_of_100()
+            chosen_item = ''
+            for j in range(len(self.behaviour[4])):
+                if item_num <= self.behaviour[4][j]:
+                    chosen_item = self.behaviour[3][j]
+                    break
+            if chosen_item == 'none':
+                break
+            self.items.append(chosen_item)
 
     # this function will be a big boy of behaviour... how idk yet, but we'll figure it out!
     # it will also be heavily based on weapons, BUT MICHAEL HASN'T HECKING DONE THOSE YET!!!! >>>>:((((((
@@ -60,6 +83,9 @@ class Enemies(pygame.sprite.Sprite):
                 self.collision_check("horizontal")
                 self.rect.y += self.direction.y * self.speed * dt * 0.707
                 self.collision_check("vertical")
+                if self.rect.colliderect(self.player.rect):
+                    self.player.health -= 1
+                    self.end_attack()
         # this is just for test, will completely change and get rid of this when i have WEAPONS!!!!! >:(
 
     def end_attack(self):
@@ -129,24 +155,49 @@ class Enemies(pygame.sprite.Sprite):
         self.collision_check("vertical")
 
     def collision_check(self, way):
+        self.room.enemies = self.room.enemies
         if way == "horizontal":
             if self.direction.x < 0:
                 for rects in collision_rects:
                     if rects.colliderect(self.rect):
                         self.rect.left = rects.right
+                for enemy in self.room.enemies:
+                    if enemy == self:
+                        pass
+                    else:
+                        if self.rect.colliderect(enemy.rect):
+                            self.rect.left = enemy.rect.right
             elif self.direction.x > 0:
                 for rects in collision_rects:
                     if rects.colliderect(self.rect):
                         self.rect.right = rects.left
+                for enemy in self.room.enemies:
+                    if enemy == self:
+                        pass
+                    else:
+                        if self.rect.colliderect(enemy.rect):
+                            self.rect.right = enemy.rect.left
         elif way == "vertical":
             if self.direction.y < 0:
                 for rects in collision_rects:
                     if rects.colliderect(self.rect):
                         self.rect.top = rects.bottom
+                for enemy in self.room.enemies:
+                    if enemy == self:
+                        pass
+                    else:
+                        if self.rect.colliderect(enemy.rect):
+                            self.rect.top = enemy.rect.bottom
             elif self.direction.y > 0:
                 for rects in collision_rects:
                     if rects.colliderect(self.rect):
                         self.rect.bottom = rects.top
+                for enemy in self.room.enemies:
+                    if enemy == self:
+                        pass
+                    else:
+                        if self.rect.colliderect(enemy.rect):
+                            self.rect.bottom = enemy.rect.top
 
     def lose_health(self):
         if self.loss_health_cooldown == 0:
@@ -162,8 +213,14 @@ class Enemies(pygame.sprite.Sprite):
     def die(self):
         self.dead = True
 
+    # def heart_drop(self):
+    #     heart = Drop(self.rect.centerx, self.rect.centery)
+    #     if self.dead:
+    #         display.blit(heart.image, heart.rect.center)
+
     def update(self, dt):
         self.input(dt)
+        # self.heart_drop()
         if self.attacking:
             self.attack(dt)
         else:

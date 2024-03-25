@@ -1,5 +1,5 @@
 from settings import *
-from weapons import Bullet
+from weapons import Weapon
 
 mouse_pos = pygame.mouse.get_pos()
 center_pos = (WIDTH // 2, HEIGHT // 2)
@@ -21,14 +21,23 @@ class Player(pygame.sprite.Sprite):
         self.current_weapon = 'wooden_sword'
         self.attacking = False
         self.shoot = False
-        self.cooldown = 0
+        self.cooldown_bullet = 0
         self.loss_health_cooldown = 0
         self.health = 3
         self.heart_image = pygame.image.load(
-            os.path.join(current_directory, 'Graphics', 'Sprites', 'Testing Heart.png')).convert_alpha()
+            os.path.join(current_directory, 'Graphics', 'Sprites', 'testing heart.png')).convert_alpha()
         self.armour = False
         self.bullets = pygame.sprite.Group()
-
+        self.coins = 00000
+        self.gems = 00
+        self.font = pygame.font.Font('ArcadeClassic.ttf', 30)
+        self.melee_hit = False
+        self.melee_cooldown = 0
+        self.standard_ammo = 7
+        self.reloaded = False
+        self.time_reload = 0
+        self.direction_list = ["up", "down", "right", "left"]
+        self.looking_direction = ""
 
     def hit(self):
         self.loss_health()
@@ -54,51 +63,97 @@ class Player(pygame.sprite.Sprite):
             os.path.join(current_directory, 'Graphics', 'Characters', 'main back.png')).convert_alpha()
             self.image = pygame.transform.scale_by(self.image, 3)
             self.direction.y -= 1
+            self.looking_direction = self.direction_list[0]
         if key[pygame.K_s] or key[pygame.K_DOWN]:
             self.image = pygame.image.load(
             os.path.join(current_directory, 'Graphics', 'Characters', 'main front.png')).convert_alpha()
             self.image = pygame.transform.scale_by(self.image, 3)
             self.direction.y += 1
+            self.looking_direction = self.direction_list[1]
         if key[pygame.K_d] or key[pygame.K_RIGHT]:
             self.image = pygame.image.load(
             os.path.join(current_directory, 'Graphics', 'Characters', 'main right.png')).convert_alpha()
             self.image = pygame.transform.scale_by(self.image, 3)
             self.direction.x += 1
+            self.looking_direction = self.direction_list[2]
         if key[pygame.K_a] or key[pygame.K_LEFT]:
             self.image = pygame.image.load(
             os.path.join(current_directory, 'Graphics', 'Characters', 'main left.png')).convert_alpha()
             self.image = pygame.transform.scale_by(self.image, 3)
             self.direction.x -= 1
-        if pygame.mouse.get_pressed() == (1, 0, 0) or key[pygame.K_SPACE]:
+            self.looking_direction = self.direction_list[3]
+        if pygame.mouse.get_pressed() == (1, 0, 0):
             self.shoot = True
             self.is_shooting()
+        if key[pygame.K_SPACE]:
+            self.melee_hit = True
+            self.melee()
         else:
             self.shoot = False
+            self.melee_hit = False
 
 
+    def melee(self):
+        if self.melee_hit == True and self.melee_cooldown == 0:
+            image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'melee_radius.png')).convert_alpha()
+            melee = Weapon(image, (175, 175), self.rect.centerx, self.rect.centery, "melee")
+            if self.looking_direction == "up":
+                image = pygame.transform.rotate(image, -90)
+                melee = Weapon(image, (150, 75), self.rect.centerx, self.rect.centery + 10, "melee")
+                display.blit(melee.image, melee.rect)
+                print("hi")
+            if self.looking_direction == "down":
+                image = pygame.transform.rotate(image, 90)
+                melee = Weapon(image, (175, 175), self.rect.centerx, self.rect.centery, "melee")
+                display.blit(melee.image, melee.rect)
+            if self.looking_direction == "left":
+                image = pygame.transform.rotate(image, 0)
+                melee = Weapon(image, (175, 175), self.rect.centerx, self.rect.centery, "melee")
+                display.blit(melee.image, melee.rect)
+            if self.looking_direction == "right":
+                image = pygame.transform.rotate(image, 180)
+                melee = Weapon(image, (175, 175), self.rect.centerx, self.rect.centery, "melee")
+                display.blit(melee.image, melee.rect)
+            self.melee_cooldown = COOLDOWN_MELEE
+            for objects in attackable_rects:
+                object_rect = objects.rect
+                if melee.rect.colliderect(object_rect):
+                    objects.hit()
+                    print(objects.health)
+                
     def is_shooting(self):
-        if self.shoot == True and self.cooldown == 0:
+        if self.shoot == True and self.cooldown_bullet == 0 and self.standard_ammo > 0 and self.time_reload == 0:
             mouse_pos = pygame.mouse.get_pos()
             angle = math.atan2(mouse_pos[1] - self.rect.centery, mouse_pos[0] - self.rect.centerx) #gets the angle of the mouse
-            bullet = Bullet(self.rect.centerx, self.rect.centery)
+            bullet_image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'circle bullet1.png')).convert_alpha()
+            bullet = Weapon(bullet_image, (17, 17), self.rect.centerx, self.rect.centery, "standard")
             bullet.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle)) #movement that bullet will follow after being shot
             self.bullets.add(bullet) #easily updates bullet
-            self.cooldown = COOL_DOWN
-    
+            self.cooldown_bullet = COOLDOWN_BULLET
+            self.standard_ammo -= 1
+            if self.standard_ammo == 0:
+                self.time_reload = 200
+                print("reloading")
+            
     def bullet_hit_wall(self):
         for bullet in self.bullets:
                 bullet_rect = bullet.rect
                 if bullet_rect.x < 35 or bullet_rect.x > 969 or bullet_rect.y > 523 or bullet_rect.y < 35:
                     bullet.kill()
+                    del bullet
             
     def bullet_kill(self):
+        dead = False
         for bullet in self.bullets:
-            bullet_rect = bullet.rect
+            dead = False
             for objects in attackable_rects:
                 object_rect = objects.rect
-                if bullet_rect.colliderect(object_rect):
+                if bullet.rect.colliderect(object_rect):
+                    dead = True
                     bullet.kill()
                     objects.hit()
+            if dead:
+                del bullet
 
     def move(self, dt):
         if self.direction.length_squared() > 0:
@@ -108,7 +163,6 @@ class Player(pygame.sprite.Sprite):
         self.collision_check("horizontal")
         self.rect.y += self.direction.y * self.speed * dt * 0.707
         self.collision_check("vertical")
-        self.attack()
         # what the flip
 
     def collision_check(self, way):
@@ -141,10 +195,7 @@ class Player(pygame.sprite.Sprite):
             self.orientation = ''
 
     def attack(self):
-        for objects in attackable_rects:
-            if objects.rect.colliderect(self.rect):
-                objects.hit()
-                self.hit()
+        pass
 
     def update(self, dt):
         self.input()
@@ -154,15 +205,25 @@ class Player(pygame.sprite.Sprite):
         self.bullets.draw(display)
         self.bullet_kill()
         self.bullet_hit_wall()
+        self.melee()
 
         for i in range(self.health):
-            display.blit(self.heart_image, [5 + (i * 35), 5])
+            display.blit(self.heart_image, [47 + (i * 35), 5])
 
-        if self.cooldown > 0:
-            self.cooldown -= 1
+        display.blit(self.font.render(f'Coins {self.coins:05d}', False, (255, 215, 0)), (805, 0))
+        display.blit(self.font.render(f'Gems {self.gems:02d}', False, (15, 82, 186)), (680, 0))
 
         if self.loss_health_cooldown > 0:
             self.loss_health_cooldown -= 1
         
-        if self.cooldown > 0:
-            self.cooldown -= 1
+        if self.cooldown_bullet > 0:
+            self.cooldown_bullet -= 1
+        
+        if self.melee_cooldown > 0:
+            self.melee_cooldown -= 1
+        
+        if self.time_reload > 0:
+            self.time_reload -= 1
+            if self.time_reload == 0:
+                self.standard_ammo = 7
+                print("shoot")

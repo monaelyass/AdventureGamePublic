@@ -1,13 +1,37 @@
 from settings import *
 from sprites import drops_sprites
+import random
 
-class Drops(pygame.sprite.Sprite):
-    def __init__(self, x, y, type):
+
+def heart_pickup(player):
+    if player.health < 4:
+        player.health += 1
+    else:
+        player.coins += 10
+
+
+def coin_pickup(player):
+    player.coins += 50
+
+
+def gem_pickup(player):
+    player.gems += 1
+
+
+class Drop(pygame.sprite.Sprite):
+    def __init__(self, x, y, item_type):
         super().__init__()
-        self.image = drops_sprites
+        self.percentage = [True, False]
+        self.spawning = random.choice(self.percentage)
+        self.type = item_type
+        self.image = drops_sprites[item_type]
         self.rect = self.image.get_rect()
         self.rect.center = (x, y)
 
-    def heart(self):
-        self.image = pygame.image.load(
-            os.path.join(current_directory, 'Graphics', 'Sprites', 'testing Heart.png')).convert_alpha()
+    def pick_up(self, player):
+        if self.type == 'heart':
+            heart_pickup(player)
+        elif self.type == 'coin':
+            coin_pickup(player)
+        elif self.type == 'gem':
+            gem_pickup(player)

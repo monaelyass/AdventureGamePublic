@@ -1,6 +1,7 @@
 from sprites import *
 from enemies import Enemies
 from enemies import which_enemies
+from items import Drop
 
 """ This class will be dedicated to the spawning of rooms. It will mostly handle the logic of the rooms and how to
 figure out which room to use and the placement of doors and the like. This will be based off the layout of the
@@ -24,9 +25,8 @@ def get_random_y():
     return random.randint(-200, 200)
 
 # class for managing the rooms themselves and what spawn within them
-class Rooms(pygame.sprite.Sprite):
+class Rooms():
     def __init__(self, level, room_type, player):
-        super().__init__()
         self.room_area = {}
         self.level = level
         self.room_type = room_type
@@ -40,6 +40,19 @@ class Rooms(pygame.sprite.Sprite):
         self.enemies = pygame.sprite.Group()
         self.times_entered = 0
         self.player = player
+        self.items = pygame.sprite.Group()
+        self.special_room_setup()
+    
+    def spawn_item(self, item):
+        self.items.add(item)
+
+    def special_room_setup(self):
+        if self.room_type == "trophy_room":
+            for i in range(6):
+                if i != 5:
+                    self.spawn_item(Drop(WIDTH/2 + get_random_x(), HEIGHT/2 + get_random_y(), 'coin'))
+                else:
+                    self.spawn_item(Drop(WIDTH/2, HEIGHT/2, 'gem'))
 
     def get_enemy_spawn_location(self):
         spawn_location = [WIDTH/2, HEIGHT/2]
@@ -55,7 +68,7 @@ class Rooms(pygame.sprite.Sprite):
 
     def enemy_spawn(self):
         for i in range(len(self.enemy_list)):
-            beefy_boy = Enemies(self.enemy_list[i], self.get_enemy_spawn_location(), self.player)
+            beefy_boy = Enemies(self.enemy_list[i], self.get_enemy_spawn_location(), self.player, self)
             self.enemies.add(beefy_boy)
             attackable_rects.append(beefy_boy)
 
@@ -99,6 +112,8 @@ class Rooms(pygame.sprite.Sprite):
         collision_rects.append(room_borders[1].get_rect(midleft=(47.5, 537)))
         collision_rects.append(room_borders[0].get_rect(midtop=(47.5, 39)))
         collision_rects.append(room_borders[0].get_rect(midtop=(976.5, 39)))
+        for drops in self.items:
+            sprites.append([drops.image, drops.rect])
         for enemy in self.enemies:
             sprites.append([enemy.image, enemy.rect])
 
@@ -153,3 +168,8 @@ class Rooms(pygame.sprite.Sprite):
                 for bullet in player.bullets:
                     bullet.kill()
         return exit_info
+
+    def delete_room(self):
+        for item in self.items:
+            item.kill()
+            del item
