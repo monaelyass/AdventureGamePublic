@@ -33,6 +33,9 @@ class Player(pygame.sprite.Sprite):
         self.font = pygame.font.Font('ArcadeClassic.ttf', 30)
         self.melee_hit = False
         self.melee_cooldown = 0
+        self.standard_ammo = 7
+        self.reloaded = False
+        self.time_reload = 0
 
     def hit(self):
         self.loss_health()
@@ -96,7 +99,7 @@ class Player(pygame.sprite.Sprite):
                     print(objects.health)
                 
     def is_shooting(self):
-        if self.shoot == True and self.cooldown_bullet == 0:
+        if self.shoot == True and self.cooldown_bullet == 0 and self.standard_ammo > 0 and self.time_reload == 0:
             mouse_pos = pygame.mouse.get_pos()
             angle = math.atan2(mouse_pos[1] - self.rect.centery, mouse_pos[0] - self.rect.centerx) #gets the angle of the mouse
             bullet_image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'circle bullet1.png')).convert_alpha()
@@ -104,7 +107,11 @@ class Player(pygame.sprite.Sprite):
             bullet.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle)) #movement that bullet will follow after being shot
             self.bullets.add(bullet) #easily updates bullet
             self.cooldown_bullet = COOLDOWN_BULLET
-    
+            self.standard_ammo -= 1
+            if self.standard_ammo == 0:
+                self.time_reload = 200
+                print("reloading")
+            
     def bullet_hit_wall(self):
         for bullet in self.bullets:
                 bullet_rect = bullet.rect
@@ -191,3 +198,9 @@ class Player(pygame.sprite.Sprite):
         
         if self.melee_cooldown > 0:
             self.melee_cooldown -= 1
+        
+        if self.time_reload > 0:
+            self.time_reload -= 1
+            if self.time_reload == 0:
+                self.standard_ammo = 7
+                print("shoot")
