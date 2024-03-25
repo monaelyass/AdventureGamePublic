@@ -19,16 +19,16 @@ class Button:
             self.hovered = False
         
     def is_clicked(self, mouse_pos):
-        # Creates the rectangle where you have to click for the button to work. Has to be within the domain and range
+#--------Creates the rectangle where you have to click for the button to work. Has to be within the domain and range
          return pygame.Rect.collidepoint(self.rect, mouse_pos())        
 
     def draw(self, surface):
-        # Calling the function here so we don't have to call it every time before drawing the button in menu function
+#-------Calling the function here so we don't have to call it every time before drawing the button in menu function
         self.is_hovering()
         b_pic = pygame.image.load(self.image)
         hov_pic = pygame.image.load(self.hov_img)
         if self.hovered:
-#            # Draw the button with a slight offset when hovered
+#-----------Draw the button with a slight offset when hovered
             surface.blit(hov_pic, (self.rect.x - 6, self.rect.y - 6))
         else:
 #-----------Draw the button back in original position

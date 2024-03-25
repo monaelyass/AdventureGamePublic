@@ -24,7 +24,7 @@ class Weapon(pygame.sprite.Sprite):
         self.direction = pygame.math.Vector2()
         self.type_weapon = type_weapon
 
-    #moves bullet
+    # moves bullet
     def update(self):
         if self.type_weapon == "standard":
             self.rect.move_ip(self.direction * self.speed)
