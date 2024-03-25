@@ -36,6 +36,8 @@ class Player(pygame.sprite.Sprite):
         self.standard_ammo = 7
         self.reloaded = False
         self.time_reload = 0
+        self.direction_list = ["up", "down", "right", "left"]
+        self.looking_direction = ""
 
     def hit(self):
         self.loss_health()
@@ -61,21 +63,25 @@ class Player(pygame.sprite.Sprite):
             os.path.join(current_directory, 'Graphics', 'Characters', 'main back.png')).convert_alpha()
             self.image = pygame.transform.scale_by(self.image, 3)
             self.direction.y -= 1
+            self.looking_direction = self.direction_list[0]
         if key[pygame.K_s] or key[pygame.K_DOWN]:
             self.image = pygame.image.load(
             os.path.join(current_directory, 'Graphics', 'Characters', 'main front.png')).convert_alpha()
             self.image = pygame.transform.scale_by(self.image, 3)
             self.direction.y += 1
+            self.looking_direction = self.direction_list[1]
         if key[pygame.K_d] or key[pygame.K_RIGHT]:
             self.image = pygame.image.load(
             os.path.join(current_directory, 'Graphics', 'Characters', 'main right.png')).convert_alpha()
             self.image = pygame.transform.scale_by(self.image, 3)
             self.direction.x += 1
+            self.looking_direction = self.direction_list[2]
         if key[pygame.K_a] or key[pygame.K_LEFT]:
             self.image = pygame.image.load(
             os.path.join(current_directory, 'Graphics', 'Characters', 'main left.png')).convert_alpha()
             self.image = pygame.transform.scale_by(self.image, 3)
             self.direction.x -= 1
+            self.looking_direction = self.direction_list[3]
         if pygame.mouse.get_pressed() == (1, 0, 0):
             self.shoot = True
             self.is_shooting()
@@ -86,11 +92,28 @@ class Player(pygame.sprite.Sprite):
             self.shoot = False
             self.melee_hit = False
 
+
     def melee(self):
         if self.melee_hit == True and self.melee_cooldown == 0:
-            image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'circle bullet1.png')).convert_alpha()
+            image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'melee_radius.png')).convert_alpha()
             melee = Weapon(image, (175, 175), self.rect.centerx, self.rect.centery, "melee")
-            display.blit(melee.image, melee.rect)
+            if self.looking_direction == "up":
+                image = pygame.transform.rotate(image, -90)
+                melee = Weapon(image, (150, 75), self.rect.centerx, self.rect.centery + 10, "melee")
+                display.blit(melee.image, melee.rect)
+                print("hi")
+            if self.looking_direction == "down":
+                image = pygame.transform.rotate(image, 90)
+                melee = Weapon(image, (175, 175), self.rect.centerx, self.rect.centery, "melee")
+                display.blit(melee.image, melee.rect)
+            if self.looking_direction == "left":
+                image = pygame.transform.rotate(image, 0)
+                melee = Weapon(image, (175, 175), self.rect.centerx, self.rect.centery, "melee")
+                display.blit(melee.image, melee.rect)
+            if self.looking_direction == "right":
+                image = pygame.transform.rotate(image, 180)
+                melee = Weapon(image, (175, 175), self.rect.centerx, self.rect.centery, "melee")
+                display.blit(melee.image, melee.rect)
             self.melee_cooldown = COOLDOWN_MELEE
             for objects in attackable_rects:
                 object_rect = objects.rect

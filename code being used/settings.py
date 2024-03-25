@@ -9,7 +9,7 @@ WIDTH = 1024
 HEIGHT = 576
 FPS = 144
 COOLDOWN_BULLET = 50
-COOLDOWN_MELEE = 35
+COOLDOWN_MELEE = 25
 
 display = pygame.display.set_mode((WIDTH, HEIGHT))
 

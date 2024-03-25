@@ -37,7 +37,8 @@ room_borders = [pygame.image.load(os.path.join(current_directory, 'Graphics', 'B
                 pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'vertical room border.png')).convert_alpha()]
 
 weapon_sprites = {'wooden_sword': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'testing weapon.png')).convert_alpha(),
-                  'bullet': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'circle bullet1.png')).convert_alpha()}
+                  'bullet': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'circle bullet1.png')).convert_alpha(),
+                  'melee radius': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'melee_radius.png')).convert_alpha()}
 
 enemy_sprites = {'testing_enemy': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Characters', 'Enemies', 'shit.png')).convert_alpha()}
 
