@@ -37,7 +37,7 @@ class Player(pygame.sprite.Sprite):
         self.reloaded = False
         self.time_reload = 0
         self.direction_list = ["up", "down", "right", "left"]
-        self.looking_direction = ""
+        self.looking_direction = "down"
 
     def hit(self):
         self.loss_health()
@@ -96,30 +96,28 @@ class Player(pygame.sprite.Sprite):
     def melee(self):
         if self.melee_hit == True and self.melee_cooldown == 0:
             image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'melee_radius.png')).convert_alpha()
-            melee = Weapon(image, (125, 62.5), self.rect.centerx, self.rect.centery, "melee")
+            melee = Weapon(image, (150, 75), self.rect.centerx, self.rect.centery, "melee")
             if self.looking_direction == "up":
                 image = pygame.transform.rotate(image, -90)
-                melee = Weapon(image, (125, 62.5), self.rect.centerx, self.rect.centery - 43, "melee")
+                melee = Weapon(image, (150, 75), self.rect.centerx, self.rect.centery - 43, "melee")
                 display.blit(melee.image, melee.rect)
-                print("hi")
             if self.looking_direction == "down":
                 image = pygame.transform.rotate(image, 90)
-                melee = Weapon(image, (125, 62.5), self.rect.centerx, self.rect.centery + 43, "melee")
+                melee = Weapon(image, (150, 75), self.rect.centerx, self.rect.centery + 43, "melee")
                 display.blit(melee.image, melee.rect)
             if self.looking_direction == "left":
                 image = pygame.transform.rotate(image, 0)
-                melee = Weapon(image, (62.5, 125), self.rect.centerx - 43, self.rect.centery, "melee")
+                melee = Weapon(image, (75, 150), self.rect.centerx - 43, self.rect.centery, "melee")
                 display.blit(melee.image, melee.rect)
             if self.looking_direction == "right":
                 image = pygame.transform.rotate(image, 180)
-                melee = Weapon(image, (62.5, 125), self.rect.centerx + 43, self.rect.centery, "melee")
+                melee = Weapon(image, (75, 150), self.rect.centerx + 43, self.rect.centery, "melee")
                 display.blit(melee.image, melee.rect)
             self.melee_cooldown = COOLDOWN_MELEE
             for objects in attackable_rects:
                 object_rect = objects.rect
                 if melee.rect.colliderect(object_rect):
                     objects.hit()
-                    print(objects.health)
                 
     def is_shooting(self):
         if self.shoot == True and self.cooldown_bullet == 0 and self.standard_ammo > 0 and self.time_reload == 0:
@@ -133,7 +131,6 @@ class Player(pygame.sprite.Sprite):
             self.standard_ammo -= 1
             if self.standard_ammo == 0:
                 self.time_reload = 200
-                print("reloading")
             
     def bullet_hit_wall(self):
         for bullet in self.bullets:
@@ -210,8 +207,9 @@ class Player(pygame.sprite.Sprite):
         for i in range(self.health):
             display.blit(self.heart_image, [47 + (i * 35), 5])
 
-        display.blit(self.font.render(f'Coins {self.coins:05d}', False, (255, 215, 0)), (805, 0))
-        display.blit(self.font.render(f'Gems {self.gems:02d}', False, (15, 82, 186)), (680, 0))
+        display.blit(self.font.render(f'Coins   {self.coins:02d}', False, (255, 215, 0)), (805, 0))
+        display.blit(self.font.render(f'Gems   {self.gems:01d}', False, (15, 82, 186)), (680, 0))
+
 
         if self.loss_health_cooldown > 0:
             self.loss_health_cooldown -= 1
@@ -226,4 +224,8 @@ class Player(pygame.sprite.Sprite):
             self.time_reload -= 1
             if self.time_reload == 0:
                 self.standard_ammo = 7
-                print("shoot")
+        
+        if self.standard_ammo > 0:
+            display.blit(self.font.render(f'Ammo     {self.standard_ammo:02d}', False, (255, 255, 125)), (200, 0))
+        if self.standard_ammo == 0:
+            display.blit(self.font.render(f'Reloading', False, (255, 255, 255)), (200, 0))

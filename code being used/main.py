@@ -17,6 +17,7 @@ class Game:
         self.level = Level(1, self.player)
         self.dt = 0.0
 
+
     def run(self):
         while True:
             self.dt = self.clock.tick(FPS) / 100  # ensuring same results for FPS
