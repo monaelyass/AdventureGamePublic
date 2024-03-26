@@ -45,3 +45,5 @@ enemy_sprites = {'testing_enemy': pygame.image.load(os.path.join(current_directo
 drops_sprites = {'heart': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Sprites', 'testing heart.png')).convert_alpha(),
                  'coin': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Sprites', 'testing coin.png')),
                  'gem': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Sprites', 'testing gem.png'))}
+
+inventory_sprites = {'inventory_ui': pygame.image.load(os.path.join(current_directory, 'Graphics', 'inventory', 'inventory no bg.png')).convert_alpha()}

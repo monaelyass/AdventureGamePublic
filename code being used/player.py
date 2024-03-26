@@ -1,5 +1,6 @@
 from settings import *
 from weapons import Weapon
+from inventory import *
 
 mouse_pos = pygame.mouse.get_pos()
 center_pos = (WIDTH // 2, HEIGHT // 2)
