@@ -1,11 +1,11 @@
 from settings import *
 from player import Player
 from level import Level
-from inventory import Inventory
+from inventory import *
 from menus import main_menu
 import sys
 
-
+inventory_toggle = False
 main_menu()
 class Game:
     def __init__(self):
@@ -19,6 +19,7 @@ class Game:
 
 
     def run(self):
+        global inventory_toggle
         while True:
             self.dt = self.clock.tick(FPS) / 100  # Ensuring same results for FPS
             for sprites in self.level.display():
@@ -29,9 +30,16 @@ class Game:
                     sys.exit()
                 if pygame.key.get_pressed()[pygame.K_ESCAPE]:
                     main_menu()
+                if event.type == pygame.KEYDOWN and event.key == pygame.K_TAB:
+                    if inventory_toggle == False:
+                        inventory_toggle = True
+                    else:
+                        inventory_toggle = False
             display.blit(self.player.image, self.player.rect)
             self.player.update(self.dt)
             self.level.update(self.dt)
+            if inventory_toggle == True:
+                Inventory.inv_screen()
             pygame.display.update()
             self.clock.tick(FPS)
 

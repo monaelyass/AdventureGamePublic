@@ -1,5 +1,6 @@
 from settings import *
 from weapons import Weapon
+from inventory import *
 
 mouse_pos = pygame.mouse.get_pos()
 center_pos = (WIDTH // 2, HEIGHT // 2)
@@ -30,7 +31,7 @@ class Player(pygame.sprite.Sprite):
         self.bullets = pygame.sprite.Group()
         self.coins = 00000
         self.gems = 00
-        self.font = pygame.font.Font('ArcadeClassic.ttf', 30)
+        self.font = pygame.font.Font('Spoiler.ttf', 30)
         self.melee_hit = False
         self.melee_cooldown = 0
         self.standard_ammo = 7
@@ -207,8 +208,8 @@ class Player(pygame.sprite.Sprite):
         for i in range(self.health):
             display.blit(self.heart_image, [47 + (i * 35), 5])
 
-        display.blit(self.font.render(f'Coins   {self.coins:02d}', False, (255, 215, 0)), (805, 0))
-        display.blit(self.font.render(f'Gems   {self.gems:01d}', False, (15, 82, 186)), (680, 0))
+        display.blit(self.font.render(f'Coins   {self.coins:02d}', False, (255, 215, 0)), (805, 5))
+        display.blit(self.font.render(f'Gems   {self.gems:01d}', False, (15, 82, 186)), (680, 5))
 
 
         if self.loss_health_cooldown > 0:
@@ -226,6 +227,6 @@ class Player(pygame.sprite.Sprite):
                 self.standard_ammo = 7
         
         if self.standard_ammo > 0:
-            display.blit(self.font.render(f'Ammo     {self.standard_ammo:02d}', False, (255, 255, 125)), (200, 0))
+            display.blit(self.font.render(f'Ammo     {self.standard_ammo:02d}', False, (255, 255, 125)), (200, 5))
         if self.standard_ammo == 0:
-            display.blit(self.font.render(f'Reloading', False, (255, 255, 255)), (200, 0))
+            display.blit(self.font.render(f'Reloading', False, (255, 255, 255)), (200, 5))

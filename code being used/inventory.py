@@ -6,5 +6,4 @@ class Inventory:
     def __init__(self):
         pass
     def inv_screen():
-        pygame
-
+        display.blit(inventory_sprites["inventory_ui"],(0,0))
