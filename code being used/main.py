@@ -32,14 +32,14 @@ class Game:
                     main_menu()
                 if event.type == pygame.KEYDOWN and event.key == pygame.K_TAB:
                     if inventory_toggle == False:
-                        inventory_toggle == True
+                        inventory_toggle = True
                     else:
                         inventory_toggle = False
-            if inventory_toggle == True:
-                Inventory.inv_screen()
             display.blit(self.player.image, self.player.rect)
             self.player.update(self.dt)
             self.level.update(self.dt)
+            if inventory_toggle == True:
+                Inventory.inv_screen()
             pygame.display.update()
             self.clock.tick(FPS)
 
