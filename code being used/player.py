@@ -1,6 +1,7 @@
 from settings import *
 from weapons import Weapon
 from inventory import *
+from animation import Animation
 
 mouse_pos = pygame.mouse.get_pos()
 center_pos = (WIDTH // 2, HEIGHT // 2)
@@ -15,6 +16,7 @@ class Player(pygame.sprite.Sprite):
         self.image = pygame.transform.scale_by(self.image, 3)
         self.rect = self.image.get_rect(topleft=self.pos)
         self.direction = pygame.math.Vector2()
+        self.animation = Animation()
         self.speed = 80
         self.orientation = ''
         # the getting of the weapon is all wrong it should be done through the weapon class
@@ -119,6 +121,15 @@ class Player(pygame.sprite.Sprite):
                 object_rect = objects.rect
                 if melee.rect.colliderect(object_rect):
                     objects.hit()
+    
+    def go_through_list_right(self):
+        if self.looking_direction == "right":
+            self.animation.current_sprite += 1
+            self.image = self.animation.image
+            self.image = pygame.transform.scale_by(self.image, 3)
+
+        if self.animation.current_sprite >= len(self.animation.sprite_list_right):
+                self.animation.current_sprite = 0
                 
     def is_shooting(self):
         if self.shoot == True and self.cooldown_bullet == 0 and self.standard_ammo > 0 and self.time_reload == 0:
@@ -196,6 +207,7 @@ class Player(pygame.sprite.Sprite):
         pass
 
     def update(self, dt):
+        self.go_through_list_right()
         self.input()
         self.move(dt)
         self.is_shooting()
