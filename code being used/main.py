@@ -38,7 +38,7 @@ class Game:
             display.blit(self.player.image, self.player.rect)
             self.player.update(self.dt)
             self.level.update(self.dt)
-            if inventory_toggle == True:
+            if inventory_toggle == True: #after player so that inventory displays overtop player
                 Inventory.inv_screen()
             pygame.display.update()
             self.clock.tick(FPS)

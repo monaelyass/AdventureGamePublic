@@ -35,3 +35,7 @@ class Drop(pygame.sprite.Sprite):
             coin_pickup(player)
         elif self.type == 'gem':
             gem_pickup(player)
+
+class specialitems():
+    def __init():
+        pass
