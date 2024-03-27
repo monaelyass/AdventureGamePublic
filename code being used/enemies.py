@@ -43,13 +43,12 @@ class Enemies(pygame.sprite.Sprite):
         self.get_enemy_items()
         self.room = room
 
+    # just to get a random number for enemy drop chances
     @staticmethod
     def odds_of_100():
         return random.randint(1, 100)
-        # need a cooldown so enemy cant automatically re-enter attack phase (based on new stat or weapons?)
-        # need a way for attack to end when the enemy attacks
-        # need a way to get the enemy to move towards the player while they are attacking
 
+    # getting which drops the enemy has
     def get_enemy_items(self):
         number_of_drops = 1
         if self.odds_of_100() >= 100:
@@ -69,6 +68,8 @@ class Enemies(pygame.sprite.Sprite):
 
     # this function will be a big boy of behaviour... how idk yet, but we'll figure it out!
     # it will also be heavily based on weapons, BUT MICHAEL HASN'T HECKING DONE THOSE YET!!!! >>>>:((((((
+    # this function activates once the player is within a certain range of the enemy.
+    # it then executes an attack based on which type of enemy the enemy is
     def attack(self, dt):
         if self.charge_up > 0:
             self.charge_up -= 1
@@ -88,6 +89,7 @@ class Enemies(pygame.sprite.Sprite):
                     self.end_attack()
         # this is just for test, will completely change and get rid of this when i have WEAPONS!!!!! >:(
 
+    # this is to set back to normal any stats changed during the attack
     def end_attack(self):
         self.attacking = False
         for change_back in self.changed_stats:
@@ -104,6 +106,8 @@ class Enemies(pygame.sprite.Sprite):
     # this too will need to be made modular. I think based on weapon info these nums will change.
     # behaviour will also need to change and idk how to do that.
     # since it has to be based weapon it should be in weapon??
+
+    # this is the base function of the enemy to get them moving and see how close they are to the player
     def input(self, dt):
         self.direction = pygame.math.Vector2(self.player.rect.center) - pygame.math.Vector2(self.rect.center)
         self.distance = self.direction.length()
@@ -143,6 +147,7 @@ class Enemies(pygame.sprite.Sprite):
             else:
                 self.direction.y = 0
 
+    # after the direction is gotten from self.input(), the enemy moves with this function
     def move(self, dt):
         self.find_player()
 
@@ -154,6 +159,8 @@ class Enemies(pygame.sprite.Sprite):
         self.rect.y += self.direction.y * self.speed * dt * 0.707
         self.collision_check("vertical")
 
+    # this detects collision with any object in the collision_rects list and stops overlap
+    # it also stops enemies from overlapping
     def collision_check(self, way):
         self.room.enemies = self.room.enemies
         if way == "horizontal":
@@ -199,6 +206,7 @@ class Enemies(pygame.sprite.Sprite):
                         if self.rect.colliderect(enemy.rect):
                             self.rect.bottom = enemy.rect.top
 
+    # exactly as the name says, the enemy loses health
     def lose_health(self):
         if self.loss_health_cooldown == 0:
             self.loss_health_cooldown = int(FPS * 0.05)
@@ -206,6 +214,7 @@ class Enemies(pygame.sprite.Sprite):
             if self.health == 0:
                 self.die()
 
+    # if the enemy gets hit this function is executed to end the attack stage and lose health
     def hit(self):
         self.end_attack()
         self.lose_health()
@@ -218,6 +227,7 @@ class Enemies(pygame.sprite.Sprite):
     #     if self.dead:
     #         display.blit(heart.image, heart.rect.center)
 
+    # Everything needed for the enemy to work is kept here. It runs every frame and updates the enemy
     def update(self, dt):
         self.input(dt)
         # self.heart_drop()
