@@ -1,6 +1,7 @@
 from settings import *
 from weapons import Weapon
 from inventory import *
+from animation import Animation
 
 mouse_pos = pygame.mouse.get_pos()
 center_pos = (WIDTH // 2, HEIGHT // 2)
@@ -15,6 +16,7 @@ class Player(pygame.sprite.Sprite):
         self.image = pygame.transform.scale_by(self.image, 3)
         self.rect = self.image.get_rect(topleft=self.pos)
         self.direction = pygame.math.Vector2()
+        self.animation = Animation()
         self.speed = 80
         self.orientation = ''
         # the getting of the weapon is all wrong it should be done through the weapon class
@@ -31,7 +33,7 @@ class Player(pygame.sprite.Sprite):
         self.bullets = pygame.sprite.Group()
         self.coins = 00000
         self.gems = 00
-        self.font = pygame.font.Font('ArcadeClassic.ttf', 30)
+        self.font = pygame.font.Font('Spoiler.ttf', 30)
         self.melee_hit = False
         self.melee_cooldown = 0
         self.standard_ammo = 7
@@ -119,6 +121,15 @@ class Player(pygame.sprite.Sprite):
                 object_rect = objects.rect
                 if melee.rect.colliderect(object_rect):
                     objects.hit()
+    
+    def go_through_list_right(self):
+        if self.looking_direction == "right":
+            self.animation.current_sprite += 1
+            self.image = self.animation.image
+            self.image = pygame.transform.scale_by(self.image, 3)
+
+        if self.animation.current_sprite >= len(self.animation.sprite_list_right):
+                self.animation.current_sprite = 0
                 
     def is_shooting(self):
         if self.shoot == True and self.cooldown_bullet == 0 and self.standard_ammo > 0 and self.time_reload == 0:
@@ -196,6 +207,7 @@ class Player(pygame.sprite.Sprite):
         pass
 
     def update(self, dt):
+        self.go_through_list_right()
         self.input()
         self.move(dt)
         self.is_shooting()
@@ -208,8 +220,8 @@ class Player(pygame.sprite.Sprite):
         for i in range(self.health):
             display.blit(self.heart_image, [47 + (i * 35), 5])
 
-        display.blit(self.font.render(f'Coins   {self.coins:02d}', False, (255, 215, 0)), (805, 0))
-        display.blit(self.font.render(f'Gems   {self.gems:01d}', False, (15, 82, 186)), (680, 0))
+        display.blit(self.font.render(f'Coins   {self.coins:02d}', False, (255, 215, 0)), (805, 5))
+        display.blit(self.font.render(f'Gems   {self.gems:01d}', False, (15, 82, 186)), (680, 5))
 
 
         if self.loss_health_cooldown > 0:
@@ -227,6 +239,6 @@ class Player(pygame.sprite.Sprite):
                 self.standard_ammo = 7
         
         if self.standard_ammo > 0:
-            display.blit(self.font.render(f'Ammo     {self.standard_ammo:02d}', False, (255, 255, 125)), (200, 0))
+            display.blit(self.font.render(f'Ammo     {self.standard_ammo:02d}', False, (255, 255, 125)), (200, 5))
         if self.standard_ammo == 0:
-            display.blit(self.font.render(f'Reloading', False, (255, 255, 255)), (200, 0))
+            display.blit(self.font.render(f'Reloading', False, (255, 255, 255)), (200, 5))

@@ -21,7 +21,7 @@ class Game:
     def run(self):
         global inventory_toggle
         while True:
-            self.dt = self.clock.tick(FPS) / 100  # ensuring same results for FPS
+            self.dt = self.clock.tick(FPS) / 100  # Ensuring same results for FPS
             for sprites in self.level.display():
                 display.blit(sprites[0], sprites[1])
             for event in pygame.event.get():
