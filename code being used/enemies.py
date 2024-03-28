@@ -7,7 +7,7 @@ from sprites import *
 
 which_enemies = {'starting_room': [],
                  'boss_room': [],
-                 'testing_room': ['testing_enemy', 'testing_enemy', 'testing_enemy', 'testing_enemy'],
+                 'testing_room': ['testing_enemy'],
                  'trophy_room': []
                  }
 
@@ -43,6 +43,7 @@ class Enemies(pygame.sprite.Sprite):
         self.items = []
         self.get_enemy_items()
         self.room = room
+        self.attack_start_time = 0
 
     # just to get a random number for enemy drop chances
     @staticmethod
@@ -75,9 +76,10 @@ class Enemies(pygame.sprite.Sprite):
         if self.charge_up > 0:
             self.charge_up -= 1
         if self.charge_up <= 0:
+
             attack_goal = self.player.rect.center
             angle = math.atan2(attack_goal[1] - self.rect.centery, attack_goal[0] - self.rect.centerx)
-            if self.enemy_type == 'testing_enemy':
+            if self.enemy_type == 'boss_one':
                 self.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle))
                 self.changed_stats = [['speed', self.speed]]
                 self.speed = 95
@@ -88,8 +90,29 @@ class Enemies(pygame.sprite.Sprite):
                 if self.rect.colliderect(self.player.rect):
                     self.player.health -= 1
                     self.end_attack()
-            elif self.enemy_type == 'boss_one':
-                pass
+            elif self.enemy_type == 'testing_enemy':
+                if pygame.time.get_ticks() - self.attack_start_time < 3000:
+                    if random.randint(1, 2) == 1:
+                        self.direction = pygame.math.Vector2(math.sin(angle), math.cos(angle))
+                    else:
+                        self.direction = pygame.math.Vector2(-math.sin(angle), -math.cos(angle))
+                    print(self.direction)
+                    self.rect.x += self.direction.x * self.speed * dt * 0.707
+                    self.collision_check("horizontal")
+                    self.rect.y += self.direction.y * self.speed * dt * 0.707
+                    self.collision_check("vertical")
+                else:
+                    self.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle))
+                    print(self.direction)
+                    self.changed_stats = [['speed', self.speed]]
+                    self.speed = 105
+                    self.rect.x += self.direction.x * self.speed * dt * 0.707
+                    self.collision_check("horizontal")
+                    self.rect.y += self.direction.y * self.speed * dt * 0.707
+                    self.collision_check("vertical")
+                    if self.rect.colliderect(self.player.rect):
+                        self.player.health -= 1
+                        self.end_attack()
         # this is just for test, will completely change and get rid of this when i have WEAPONS!!!!! >:(
 
     # this is to set back to normal any stats changed during the attack
@@ -120,7 +143,7 @@ class Enemies(pygame.sprite.Sprite):
             if self.attacking == False:
                 self.direction.x = 0
                 self.direction.y = 0
-
+                self.attack_start_time = pygame.time.get_ticks()
                 self.attacking = True
                 self.charge_up = self.behaviour[2] * dt
         # elif abs(self.find_player()[1]) > self.behaviour[0][1]
@@ -232,7 +255,6 @@ class Enemies(pygame.sprite.Sprite):
 
     # Everything needed for the enemy to work is kept here. It runs every frame and updates the enemy
     def update(self, dt):
-        print(pygame.time.get_ticks())
         self.input(dt)
         # self.heart_drop()
         if self.attacking:

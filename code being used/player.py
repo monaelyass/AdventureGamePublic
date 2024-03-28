@@ -33,7 +33,7 @@ class Player(pygame.sprite.Sprite):
         self.bullets = pygame.sprite.Group()
         self.coins = 00000
         self.gems = 00
-        self.font = pygame.font.Font('Spoiler.ttf', 30)
+        self.font = pygame.font.Font('ArcadeClassic.ttf', 30)
         self.melee_hit = False
         self.melee_cooldown = 0
         self.standard_ammo = 7
