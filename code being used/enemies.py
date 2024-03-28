@@ -12,9 +12,9 @@ which_enemies = {'starting_room': [],
                  }
 
 # this will be based on enemy type and tell the enemy important information for how to behave
-# order of info: ideal_dist_from_player, weapon, cool_down, drops, chance per drop in same order, other stuff when i tink of it
-# enemy_behaviour = {'testing_enemy': [[100, 150], 'weapon place holder', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100]]}
-enemy_behaviour = {'testing_enemy': [[200, 300], 'weapon place holder', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100]]}
+# order of info: ideal_dist_from_player, weapon, cool_down, drops, chance per drop in same order, speed other stuff when i tink of it
+# enemy_behaviour = {'testing_enemy': [[100, 150], 'weapon place holder', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100], 55]}
+enemy_behaviour = {'testing_enemy': [[200, 300], 'weapon place holder', 300, ['heart', 'coin', 'gem'], [33, 66, 100], 90]}
 # which attack they use will be based on enemy type and weapon ig, but type and weapon are directly the same
 
 # I need to make the enemy attack once in ideal range.
@@ -30,10 +30,10 @@ class Enemies(pygame.sprite.Sprite):
         self.image = enemy_sprites[self.enemy_type]
         self.rect = self.image.get_rect(topleft=self.pos)
         self.direction = pygame.math.Vector2()
-        self.speed = 55
+        self.behaviour = enemy_behaviour[self.enemy_type]
+        self.speed = self.behaviour[5]
         self.dead = False
         self.player = player
-        self.behaviour = enemy_behaviour[self.enemy_type]
         self.attacking = False
         self.health = 2
         self.loss_health_cooldown = 0
@@ -92,11 +92,7 @@ class Enemies(pygame.sprite.Sprite):
                     self.end_attack()
             elif self.enemy_type == 'testing_enemy':
                 if pygame.time.get_ticks() - self.attack_start_time < 3000:
-                    if random.randint(1, 2) == 1:
-                        self.direction = pygame.math.Vector2(math.sin(angle), math.cos(angle))
-                    else:
-                        self.direction = pygame.math.Vector2(-math.sin(angle), -math.cos(angle))
-                    print(self.direction)
+                    self.direction = pygame.math.Vector2(math.sin(angle), -math.cos(angle))
                     self.rect.x += self.direction.x * self.speed * dt * 0.707
                     self.collision_check("horizontal")
                     self.rect.y += self.direction.y * self.speed * dt * 0.707
@@ -242,6 +238,8 @@ class Enemies(pygame.sprite.Sprite):
 
     # if the enemy gets hit this function is executed to end the attack stage and lose health
     def hit(self):
+        if self.enemy_type == 'testing_enemy':
+            self.speed = self.speed * 1.2
         self.end_attack()
         self.lose_health()
 
@@ -255,6 +253,7 @@ class Enemies(pygame.sprite.Sprite):
 
     # Everything needed for the enemy to work is kept here. It runs every frame and updates the enemy
     def update(self, dt):
+        debug(self.speed)
         self.input(dt)
         # self.heart_drop()
         if self.attacking:
