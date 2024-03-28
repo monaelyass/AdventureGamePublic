@@ -13,7 +13,8 @@ which_enemies = {'starting_room': [],
 
 # this will be based on enemy type and tell the enemy important information for how to behave
 # order of info: ideal_dist_from_player, weapon, cool_down, drops, chance per drop in same order, other stuff when i tink of it
-enemy_behaviour = {'testing_enemy': [[100, 150], 'weapon place holder', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100]]}
+# enemy_behaviour = {'testing_enemy': [[100, 150], 'weapon place holder', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100]]}
+enemy_behaviour = {'testing_enemy': [[200, 300], 'weapon place holder', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100]]}
 # which attack they use will be based on enemy type and weapon ig, but type and weapon are directly the same
 
 # I need to make the enemy attack once in ideal range.
@@ -87,6 +88,8 @@ class Enemies(pygame.sprite.Sprite):
                 if self.rect.colliderect(self.player.rect):
                     self.player.health -= 1
                     self.end_attack()
+            elif self.enemy_type == 'boss_one':
+                pass
         # this is just for test, will completely change and get rid of this when i have WEAPONS!!!!! >:(
 
     # this is to set back to normal any stats changed during the attack
@@ -229,6 +232,7 @@ class Enemies(pygame.sprite.Sprite):
 
     # Everything needed for the enemy to work is kept here. It runs every frame and updates the enemy
     def update(self, dt):
+        print(pygame.time.get_ticks())
         self.input(dt)
         # self.heart_drop()
         if self.attacking:

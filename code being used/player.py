@@ -97,7 +97,7 @@ class Player(pygame.sprite.Sprite):
 
 
     def melee(self):
-        if self.melee_hit == True and self.melee_cooldown == 0:
+        if self.melee_hit and self.melee_cooldown == 0:
             image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'melee_radius.png')).convert_alpha()
             melee = Weapon(image, (150, 75), self.rect.centerx, self.rect.centery, "melee")
             if self.looking_direction == "up":
@@ -123,13 +123,13 @@ class Player(pygame.sprite.Sprite):
                     objects.hit()
     
     def go_through_list_right(self):
-        if self.looking_direction == "right":
+        if self.looking_direction == "right" and self.melee_hit == True and self.melee_cooldown == 0:
             self.animation.current_sprite += 1
-            self.image = self.animation.image
+            self.image = self.animation.get_right_sprite()
             self.image = pygame.transform.scale_by(self.image, 3)
 
-        if self.animation.current_sprite >= len(self.animation.sprite_list_right):
-                self.animation.current_sprite = 0
+        if self.animation.current_sprite >= (len(self.animation.sprite_list_right) - 1):
+            self.animation.current_sprite = 0
                 
     def is_shooting(self):
         if self.shoot == True and self.cooldown_bullet == 0 and self.standard_ammo > 0 and self.time_reload == 0:

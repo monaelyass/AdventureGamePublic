@@ -1,11 +1,15 @@
 from settings import *
 
+
 class Animation:
     def __init__(self):
-        self.sprite_list_up = [""] 
-        self.sprite_list_down = [""] 
-
+        self.sprite_list_up = []
+        self.sprite_list_down = []
+        self.current_sprite = 0
         self.sprite_list_right = []
+        self.initiate_animation_right()
+
+    def initiate_animation_right(self):
         self.sprite_list_right.append(pygame.image.load(
             os.path.join(current_directory, 'Graphics', 'sword right', 'pixil-frame-0.png')).convert_alpha())
         self.sprite_list_right.append(pygame.image.load(
@@ -32,6 +36,6 @@ class Animation:
             os.path.join(current_directory, 'Graphics', 'sword right', 'pixil-frame-11.png')).convert_alpha())
         self.sprite_list_right.append(pygame.image.load(
             os.path.join(current_directory, 'Graphics', 'sword right', 'pixil-frame-12.png')).convert_alpha())
-        
-        self.current_sprite = 0
-        self.image = self.sprite_list_right[self.current_sprite]
+
+    def get_right_sprite(self):
+        return self.sprite_list_right[self.current_sprite]
