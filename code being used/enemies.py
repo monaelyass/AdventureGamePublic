@@ -12,9 +12,9 @@ which_enemies = {'starting_room': [],
                  }
 
 # this will be based on enemy type and tell the enemy important information for how to behave
-# order of info: ideal_dist_from_player, weapon, cool_down, drops, chance per drop in same order, speed other stuff when i tink of it
-# enemy_behaviour = {'testing_enemy': [[100, 150], 'weapon place holder', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100], 55]}
-enemy_behaviour = {'testing_enemy': [[200, 300], 'weapon place holder', 300, ['heart', 'coin', 'gem'], [33, 66, 100], 90]}
+# order of info: ideal_dist_from_player, weapon, cool_down, drops, chance per drop in same order, chance for double and triple drops, health, speed other stuff when i tink of it
+# enemy_behaviour = {'testing_enemy': [[100, 150], 'weapon place holder', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100], [90, 100]. 65, 2]}
+enemy_behaviour = {'testing_enemy': [[200, 300], 'weapon place holder', 300, ['heart', 'coin', 'gem'], [33, 66, 100], [20, 60], 90, 3]}
 # which attack they use will be based on enemy type and weapon ig, but type and weapon are directly the same
 
 # I need to make the enemy attack once in ideal range.
@@ -31,11 +31,11 @@ class Enemies(pygame.sprite.Sprite):
         self.rect = self.image.get_rect(topleft=self.pos)
         self.direction = pygame.math.Vector2()
         self.behaviour = enemy_behaviour[self.enemy_type]
-        self.speed = self.behaviour[5]
+        self.speed = self.behaviour[6]
         self.dead = False
         self.player = player
         self.attacking = False
-        self.health = 2
+        self.health = self.behaviour[7]
         self.loss_health_cooldown = 0
         self.changed_stats = []
         self.charge_up = 0
@@ -53,9 +53,9 @@ class Enemies(pygame.sprite.Sprite):
     # getting which drops the enemy has
     def get_enemy_items(self):
         number_of_drops = 1
-        if self.odds_of_100() >= 100:
+        if self.odds_of_100() >= self.behaviour[5][1]:
             number_of_drops = 3
-        elif self.odds_of_100() >= 90:
+        elif self.odds_of_100() >= self.behaviour[5][0]:
             number_of_drops = 2
         for i in range(number_of_drops):
             item_num = self.odds_of_100()
