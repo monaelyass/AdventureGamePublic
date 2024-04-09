@@ -40,7 +40,8 @@ weapon_sprites = {'wooden_sword': pygame.image.load(os.path.join(current_directo
                   'bullet': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'circle bullet1.png')).convert_alpha(),
                   'melee radius': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'melee_radius.png')).convert_alpha()}
 
-enemy_sprites = {'testing_enemy': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Characters', 'Enemies', 'shit.png')).convert_alpha()}
+enemy_sprites = {'testing_enemy': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Characters', 'Enemies', 'shit.png')).convert_alpha(),
+                 'boss_one': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Characters', 'Enemies', 'slime.png'))}
 
 drops_sprites = {'heart': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Sprites', 'testing heart.png')).convert_alpha(),
                  'coin': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Sprites', 'testing coin.png')),
