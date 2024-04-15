@@ -7,7 +7,7 @@ from sprites import *
 
 which_enemies = {'starting_room': [],
                  'boss_room': [],
-                 'testing_room': ['testing_enemy'],
+                 'testing_room': ['testing_enemy', 'testing_enemy', 'testing_enemy'],
                  'trophy_room': []
                  }
 
