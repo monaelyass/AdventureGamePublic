@@ -7,17 +7,21 @@ import sys
 
 inventory_toggle = False
 main_menu()
+
+
+# class that everything happens in
 class Game:
+    # setting up basic game information that will be used throughout the game
     def __init__(self):
         pygame.init()
         display.fill("black")
         self.clock = pygame.time.Clock()
         pygame.display.set_caption("Project Labyrinth")
-        self.player = Player([WIDTH/2, HEIGHT/2])
+        self.player = Player([WIDTH / 2, HEIGHT / 2])
         self.level = Level(1, self.player)
         self.dt = 0.0
 
-
+    # game loop that runs every frame, updates player and enemies and everything else and draws them all to the screen
     def run(self):
         global inventory_toggle
         while True:
@@ -31,18 +35,21 @@ class Game:
                 if pygame.key.get_pressed()[pygame.K_ESCAPE]:
                     main_menu()
                 if event.type == pygame.KEYDOWN and event.key == pygame.K_TAB:
-                    if inventory_toggle == False:
+                    if not inventory_toggle:
                         inventory_toggle = True
                     else:
                         inventory_toggle = False
             display.blit(self.player.image, self.player.rect)
             self.player.update(self.dt)
             self.level.update(self.dt)
-            if inventory_toggle == True: #after player so that inventory displays overtop player
+            if inventory_toggle:
+                # after player so that inventory displays overtop player
                 Inventory.inv_screen()
             pygame.display.update()
             self.clock.tick(FPS)
 
+
 if __name__ == "__main__":
+    # calls and runs the game
     game = Game()
     game.run()

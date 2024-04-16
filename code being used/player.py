@@ -7,7 +7,9 @@ mouse_pos = pygame.mouse.get_pos()
 center_pos = (WIDTH // 2, HEIGHT // 2)
 
 
+# the player class that manages everything the player character does, handles input and everything else
 class Player(pygame.sprite.Sprite):
+    # basic setup will all needed variables, stats, images, weapons, etc...
     def __init__(self, pos):
         super().__init__()
         self.pos = pos
@@ -98,22 +100,28 @@ class Player(pygame.sprite.Sprite):
     def melee(self):
         if self.melee_hit == True and self.melee_cooldown == 0:
             image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'melee_radius.png')).convert_alpha()
+<<<<<<< Updated upstream
             melee = Weapon(image, (150, 75), self.rect.centerx, self.rect.centery, "melee")
+=======
+            melee = Weapon(image, (150, 75), self.rect.centerx, self.rect.centery, "melee", "placeholder")
+            if self.animation.current_sprite >= (len(self.animation.sprite_list_right) - 1):
+                self.animation.current_sprite = 0
+>>>>>>> Stashed changes
             if self.looking_direction == "up":
                 image = pygame.transform.rotate(image, -90)
-                melee = Weapon(image, (150, 75), self.rect.centerx, self.rect.centery - 43, "melee")
+                melee = Weapon(image, (150, 75), self.rect.centerx, self.rect.centery - 43, "melee", "placeholder")
                 display.blit(melee.image, melee.rect)
             elif self.looking_direction == "down":
                 image = pygame.transform.rotate(image, 90)
-                melee = Weapon(image, (150, 75), self.rect.centerx, self.rect.centery + 43, "melee")
+                melee = Weapon(image, (150, 75), self.rect.centerx, self.rect.centery + 43, "melee", "placeholder")
                 display.blit(melee.image, melee.rect)
             elif self.looking_direction == "left":
                 image = pygame.transform.rotate(image, 0)
-                melee = Weapon(image, (75, 150), self.rect.centerx - 43, self.rect.centery, "melee")
+                melee = Weapon(image, (75, 150), self.rect.centerx - 43, self.rect.centery, "melee", "placeholder")
                 display.blit(melee.image, melee.rect)
             elif self.looking_direction == "right":
                 image = pygame.transform.rotate(image, 180)
-                melee = Weapon(image, (75, 150), self.rect.centerx + 43, self.rect.centery, "melee")
+                melee = Weapon(image, (75, 150), self.rect.centerx + 43, self.rect.centery, "melee", "placeholder")
                 display.blit(melee.image, melee.rect)
             self.melee_cooldown = COOLDOWN_MELEE
             for objects in attackable_rects:
@@ -139,7 +147,7 @@ class Player(pygame.sprite.Sprite):
             mouse_pos = pygame.mouse.get_pos()
             angle = math.atan2(mouse_pos[1] - self.rect.centery, mouse_pos[0] - self.rect.centerx) #gets the angle of the mouse
             bullet_image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'circle bullet1.png')).convert_alpha()
-            bullet = Weapon(bullet_image, (17, 17), self.rect.centerx, self.rect.centery, "standard")
+            bullet = Weapon(bullet_image, (17, 17), self.rect.centerx, self.rect.centery, "standard", "place_holder")
             bullet.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle)) #movement that bullet will follow after being shot
             self.bullets.add(bullet) #easily updates bullet
             self.cooldown_bullet = COOLDOWN_BULLET
@@ -178,6 +186,10 @@ class Player(pygame.sprite.Sprite):
         # what the flip
 
     def collision_check(self, way):
+        # this will cease to work if we make things that can be hit such as vases
+        for rects in attackable_rects:
+            if self.rect.colliderect(rects):
+                self.hit()
         if way == "horizontal":
             if self.direction.x < 0:
                 for rects in collision_rects:

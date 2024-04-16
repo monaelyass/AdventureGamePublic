@@ -6,8 +6,13 @@ from sprites import *
 # list of what rooms and what levels have what enemies:
 
 which_enemies = {'starting_room': [],
+<<<<<<< Updated upstream
                  'boss_room': [],
                  'testing_room': ['testing_enemy', 'testing_enemy', 'testing_enemy'],
+=======
+                 'boss_room': ['boss_one'],
+                 'testing_room': ['testing_enemy', 'testing_enemy'],
+>>>>>>> Stashed changes
                  'trophy_room': []
                  }
 
@@ -83,7 +88,6 @@ class Enemies(pygame.sprite.Sprite):
             angle = math.atan2(attack_goal[1] - self.rect.centery, attack_goal[0] - self.rect.centerx)
             if self.enemy_type == 'testing_enemy':
                 self.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle))
-                print(self.changed_stats)
                 self.changed_stats = [['speed', 65]]
                 self.speed = 95
                 self.rect.x += self.direction.x * self.speed * dt * 0.707
@@ -91,7 +95,6 @@ class Enemies(pygame.sprite.Sprite):
                 self.rect.y += self.direction.y * self.speed * dt * 0.707
                 self.collision_check("vertical")
                 if self.rect.colliderect(self.player.rect):
-                    self.player.health -= 1
                     self.end_attack()
             elif self.enemy_type == 'boss_one':
                 if pygame.time.get_ticks() - self.attack_start_time < 3000:
@@ -102,7 +105,6 @@ class Enemies(pygame.sprite.Sprite):
                     self.collision_check("vertical")
                 else:
                     self.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle))
-                    print(self.direction)
                     self.changed_stats = [['speed', self.speed]]
                     self.speed = 105
                     self.rect.x += self.direction.x * self.speed * dt * 0.707
@@ -110,14 +112,12 @@ class Enemies(pygame.sprite.Sprite):
                     self.rect.y += self.direction.y * self.speed * dt * 0.707
                     self.collision_check("vertical")
                     if self.rect.colliderect(self.player.rect):
-                        self.player.health -= 1
                         self.end_attack()
         # this is just for test, will completely change and get rid of this when i have WEAPONS!!!!! >:(
 
     # this is to set back to normal any stats changed during the attack
     def end_attack(self):
         self.attacking = False
-        print(self.changed_stats)
         for change_back in self.changed_stats:
             setattr(self, change_back[0], change_back[1])
 
@@ -257,7 +257,6 @@ class Enemies(pygame.sprite.Sprite):
 
     # Everything needed for the enemy to work is kept here. It runs every frame and updates the enemy
     def update(self, dt):
-        debug(self.speed)
         self.input(dt)
         # self.heart_drop()
         if self.attacking:
