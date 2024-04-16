@@ -6,7 +6,8 @@ from menus import main_menu
 import sys
 
 inventory_toggle = False
-main_menu()
+main_menu(Player)
+
 class Game:
     def __init__(self):
         pygame.init()
@@ -29,7 +30,7 @@ class Game:
                     pygame.quit()
                     sys.exit()
                 if pygame.key.get_pressed()[pygame.K_ESCAPE]:
-                    main_menu()
+                    main_menu(self.player)
                 if event.type == pygame.KEYDOWN and event.key == pygame.K_TAB:
                     if inventory_toggle == False:
                         inventory_toggle = True

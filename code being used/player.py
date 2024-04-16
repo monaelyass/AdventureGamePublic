@@ -2,6 +2,8 @@ from settings import *
 from weapons import Weapon
 from inventory import *
 from animation import Animation
+from menus import play_menu
+from button import Button
 
 mouse_pos = pygame.mouse.get_pos()
 center_pos = (WIDTH // 2, HEIGHT // 2)
@@ -92,6 +94,7 @@ class Player(pygame.sprite.Sprite):
             self.melee_hit = True
             self.melee()
         else:
+            self.melee_hit = False
             self.shoot = False
 
     def melee(self):
@@ -116,24 +119,24 @@ class Player(pygame.sprite.Sprite):
                 image = pygame.transform.rotate(image, 180)
                 melee = Weapon(image, (75, 150), self.rect.centerx + 43, self.rect.centery, "melee")
                 display.blit(melee.image, melee.rect)
-            #self.melee_cooldown = COOLDOWN_MELEE
+            self.melee_cooldown = COOLDOWN_MELEE
             for objects in attackable_rects:
                 object_rect = objects.rect
                 if melee.rect.colliderect(object_rect):
                     objects.hit()
     
-    def go_through_list_right(self):
-        if self.looking_direction == "right" and self.melee_hit == True and self.melee_cooldown == 0:
-            self.animation.current_sprite += 1
-            self.image = self.animation.get_right_sprite()
-            self.image = pygame.transform.scale_by(self.image, 3)
-        if self.animation.current_sprite >= (len(self.animation.sprite_list_right) - 1):
-                self.animation.current_sprite = 0
-                self.melee_hit = False
-                self.image = pygame.image.load(
-            os.path.join(current_directory, 'Graphics', 'Characters', 'main right.png')).convert_alpha()
-                self.image = pygame.transform.scale_by(self.image, 3)
-                self.melee_cooldown == COOLDOWN_MELEE
+    # def go_through_list_right(self):
+    #     if self.looking_direction == "right" and self.melee_hit == True and self.melee_cooldown == 0:
+    #         self.animation.current_sprite += 1
+    #         self.image = self.animation.get_right_sprite()
+    #         self.image = pygame.transform.scale_by(self.image, 3)
+    #     if self.animation.current_sprite >= (len(self.animation.sprite_list_right) - 1):
+    #             self.animation.current_sprite = 0
+    #             self.melee_hit = False
+    #             self.image = pygame.image.load(
+    #         os.path.join(current_directory, 'Graphics', 'Characters', 'main right.png')).convert_alpha()
+    #             self.image = pygame.transform.scale_by(self.image, 3)
+    #             self.melee_cooldown == COOLDOWN_MELEE
                 
     def is_shooting(self):
         if self.shoot == True and self.cooldown_bullet == 0 and self.standard_ammo > 0 and self.time_reload == 0:
@@ -218,7 +221,7 @@ class Player(pygame.sprite.Sprite):
         self.bullets.draw(display)
         self.bullet_kill()
         self.bullet_hit_wall()
-        self.go_through_list_right()
+        #self.go_through_list_right()
         self.melee()
 
         for i in range(self.health):
@@ -246,3 +249,4 @@ class Player(pygame.sprite.Sprite):
             display.blit(self.font.render(f'Ammo     {self.standard_ammo:02d}', False, (255, 255, 125)), (200, 5))
         if self.standard_ammo == 0:
             display.blit(self.font.render(f'Reloading', False, (255, 255, 255)), (200, 5))
+
