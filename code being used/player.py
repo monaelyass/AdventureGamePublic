@@ -100,13 +100,9 @@ class Player(pygame.sprite.Sprite):
     def melee(self):
         if self.melee_hit == True and self.melee_cooldown == 0:
             image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'melee_radius.png')).convert_alpha()
-<<<<<<< Updated upstream
-            melee = Weapon(image, (150, 75), self.rect.centerx, self.rect.centery, "melee")
-=======
             melee = Weapon(image, (150, 75), self.rect.centerx, self.rect.centery, "melee", "placeholder")
             if self.animation.current_sprite >= (len(self.animation.sprite_list_right) - 1):
                 self.animation.current_sprite = 0
->>>>>>> Stashed changes
             if self.looking_direction == "up":
                 image = pygame.transform.rotate(image, -90)
                 melee = Weapon(image, (150, 75), self.rect.centerx, self.rect.centery - 43, "melee", "placeholder")
