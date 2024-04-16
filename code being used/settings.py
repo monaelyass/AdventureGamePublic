@@ -1,3 +1,6 @@
+# this is the base file that has all the most important fundamental information for the game to work
+
+# importing libraries that need to be accessed throughout the whole game
 import pygame
 import math
 import random
@@ -5,11 +8,12 @@ from debug import debug
 import os
 import sys
 
+# basic game information and setup
 WIDTH = 1024
 HEIGHT = 576
 FPS = 144
 COOLDOWN_BULLET = 50
-COOLDOWN_MELEE = 35
+COOLDOWN_MELEE = 50
 
 display = pygame.display.set_mode((WIDTH, HEIGHT))
 
