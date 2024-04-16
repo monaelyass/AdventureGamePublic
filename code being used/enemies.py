@@ -6,13 +6,8 @@ from sprites import *
 # list of what rooms and what levels have what enemies:
 
 which_enemies = {'starting_room': [],
-<<<<<<< Updated upstream
-                 'boss_room': [],
-                 'testing_room': ['testing_enemy', 'testing_enemy', 'testing_enemy'],
-=======
                  'boss_room': ['boss_one'],
                  'testing_room': ['testing_enemy', 'testing_enemy'],
->>>>>>> Stashed changes
                  'trophy_room': []
                  }
 
