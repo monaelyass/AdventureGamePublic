@@ -2,6 +2,7 @@ from settings import *
 from button import Button
 import sys
 
+
 mouse_pos = pygame.mouse.get_pos
 
 #---------------------------Initiating all the buttons here then drawing them on the specific main menu in the menu's loop.
@@ -19,10 +20,23 @@ back_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus',
 back2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 867, 463, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
 
 
+shop_items = {
+    "max heart": False,
+    "damage up": False,
+}
+
+price = {
+    "max heart": 3,   # Make it 15 cost later
+    "damage up": 5    # Make it 20 
+}
+
+max_heart_button = Button(os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'), 450, 450, 28, 24, os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'))
+
+bought = []
 
 # Menu loop to check while its true, opens a new menu loop and ends this one if the next menu button is clicked
 
-def main_menu():
+def main_menu(player):
     menu = True
     while menu:
         # calls all the buttons in this menu
@@ -40,14 +54,14 @@ def main_menu():
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if play_button.is_clicked(mouse_pos):
                     menu = False
-                    play_menu()
+                    play_menu(player)
                 if options_button.is_clicked(mouse_pos):
                     menu = False
-                    options()
+                    options(player)
         pygame.display.flip()
 
 
-def play_menu():
+def play_menu(player):
     menu2 = True
     while menu2:
         display.blit(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'new menu2.png')),
@@ -67,21 +81,22 @@ def play_menu():
                     menu2 = False
                 if gem_shop_button.is_clicked(mouse_pos):
                     menu2 = False
-                    gem_shop()
+                    gem_shop(player)
                 if back_button.is_clicked(mouse_pos):
                     menu2 = False
-                    main_menu()
+                    main_menu(player)
 
         pygame.display.flip()
 
 
-def gem_shop():
+def gem_shop(player):
     gshop = True
     while gshop:
-        display.blit(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop.png')),
-                     (0, 0))
+        display.blit(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop.png')), (0, 0))
 
         back2_button.draw(display)
+
+        max_heart_button.draw(display)
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -89,7 +104,14 @@ def gem_shop():
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if back2_button.is_clicked(mouse_pos):
                     gshop = False
-                    play_menu()
+                    play_menu(player)
+                if max_heart_button.is_clicked(mouse_pos) and player.coins >= 3:
+                    player.coins -= 3
+                    player.max_health += 1
+                    print(player.max_health)
+
+
+
         pygame.display.flip()
 
 

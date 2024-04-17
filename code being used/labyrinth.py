@@ -20,6 +20,7 @@ class Labyrinth:
         self.create_labyrinth()
         self.current_room = self.room[0]
 
+    # this runs every essential function for the dungeon to be made
     def create_labyrinth(self):
         self.init_labyrinth_map()
         self.init_labyrinth_path()
@@ -31,6 +32,7 @@ class Labyrinth:
             for x in range(self.labyrinth_width):
                 self.labyrinth_area[x, y] = ""
 
+    # this function creates that dungeon, initiates a random path within set borders for the player to traverse
     def init_labyrinth_path(self):
         adjacents = [[[-1, 0], ["left", "right"]], [[1, 0], ["right", "left"]], [[0, -1], ["up", "down"]],
                      [[0, 1], ["down", "up"]]]
@@ -63,6 +65,7 @@ class Labyrinth:
                             # self.room[i].set_room_entrance(new_location[1][1])
                             break
 
+    # this prints the shape of the labyrinth to the console for debugging purposes
     def show_labyrinth(self):
         for y in range(self.labyrinth_height):
             for x in range(self.labyrinth_width):
@@ -77,6 +80,7 @@ class Labyrinth:
         #     turns.append(self.room[i].get_room_exit()[0])
         # print(turns)
 
+    # This function is used to create the rooms that aren't essential to the dungeon, such as the trophy room
     def init_labyrinth_level_rooms(self):
         # this is incredibly unoptimized
         if self.level > 1:
@@ -99,6 +103,7 @@ class Labyrinth:
                         self.room[100].set_room_exit(new_location[1][1])
                         break
 
+    # this function gets the room that the player is going into upon exiting a door in another room
     def navigate_labyrinth(self):
         # debug(self.current_room.get_location())
 
