@@ -1,6 +1,5 @@
 #I HATE OOP I HATE OOP I HATE OOP
 #this code will handle the drawing of the inventory ui and the interactions with the ui. to actually change what items the player is holding do that in the player file.
-import pygame
 from sprites import *
 class Inventory:
     def __init__(self):

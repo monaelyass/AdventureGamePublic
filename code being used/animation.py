@@ -1,12 +1,15 @@
 from settings import *
 
 
-class Animation:
+class Animation(pygame.sprite.Sprite):
     def __init__(self):
-        self.sprite_list_up = []
-        self.sprite_list_down = []
+        super().__init__()
         self.current_sprite = 0
         self.sprite_list_right = []
+        self.image_right = pygame.image.load(
+            os.path.join(current_directory, 'Graphics', 'sword right', 'pixil-frame-5.png')).convert_alpha()
+        self.image_right = pygame.transform.scale_by(self.image_right, 3)
+        self.rect_right = self.image_right.get_rect()
         self.initiate_animation_right()
 
     def initiate_animation_right(self):
@@ -17,21 +20,17 @@ class Animation:
         self.sprite_list_right.append(pygame.image.load(
             os.path.join(current_directory, 'Graphics', 'sword right', 'pixil-frame-3.png')).convert_alpha())
         self.sprite_list_right.append(pygame.image.load(
+            os.path.join(current_directory, 'Graphics', 'sword right', 'pixil-frame-4.png')).convert_alpha())
+        self.sprite_list_right.append(pygame.image.load(
+            os.path.join(current_directory, 'Graphics', 'sword right', 'pixil-frame-5.png')).convert_alpha())
+        self.sprite_list_right.append(pygame.image.load(
             os.path.join(current_directory, 'Graphics', 'sword right', 'pixil-frame-7.png')).convert_alpha())
         self.sprite_list_right.append(pygame.image.load(
             os.path.join(current_directory, 'Graphics', 'sword right', 'pixil-frame-8.png')).convert_alpha())
         self.sprite_list_right.append(pygame.image.load(
             os.path.join(current_directory, 'Graphics', 'sword right', 'pixil-frame-9.png')).convert_alpha())
-<<<<<<< HEAD
-        
-=======
         self.sprite_list_right.append(pygame.image.load(
             os.path.join(current_directory, 'Graphics', 'sword right', 'pixil-frame-10.png')).convert_alpha())
-        self.sprite_list_right.append(pygame.image.load(
-            os.path.join(current_directory, 'Graphics', 'sword right', 'pixil-frame-11.png')).convert_alpha())
-        self.sprite_list_right.append(pygame.image.load(
-            os.path.join(current_directory, 'Graphics', 'sword right', 'pixil-frame-12.png')).convert_alpha())
-
->>>>>>> 103c8afa183dfe7cece291135493279cc8201124
+    
     def get_right_sprite(self):
         return self.sprite_list_right[self.current_sprite]

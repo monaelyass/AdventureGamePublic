@@ -1,3 +1,6 @@
+# this is the base file that has all the most important fundamental information for the game to work
+
+# importing libraries that need to be accessed throughout the whole game
 import pygame
 import math
 import random
@@ -5,6 +8,7 @@ from debug import debug
 import os
 import sys
 
+# basic game information and setup
 WIDTH = 1024
 HEIGHT = 576
 FPS = 144
