@@ -18,6 +18,7 @@ def gem_pickup(player):
     player.gems += 1
 
 
+# This class handles things that can be dropped and picked up by enemies
 class Drop(pygame.sprite.Sprite):
     def __init__(self, x, y, item_type):
         super().__init__()
@@ -36,6 +37,7 @@ class Drop(pygame.sprite.Sprite):
         elif self.type == 'gem':
             gem_pickup(player)
 
-class specialitems():
-    def __init():
+
+class Special_Items:
+    def __init__(self):
         pass
