@@ -105,8 +105,8 @@ def gem_shop(player):
                 if back2_button.is_clicked(mouse_pos):
                     gshop = False
                     play_menu(player)
-                if max_heart_button.is_clicked(mouse_pos) and player.coins >= 3:
-                    player.coins -= 3
+                if max_heart_button.is_clicked(mouse_pos) and player.gems >= 3:
+                    player.gems -= 3
                     player.max_health += 1
                     print(player.max_health)
 

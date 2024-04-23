@@ -40,11 +40,12 @@ class Player(pygame.sprite.Sprite):
         self.font = pygame.font.Font('ArcadeClassic.ttf', 30)
         self.melee_hit = False
         self.melee_cooldown = 0
-        self.standard_ammo = 7
+        self.standard_ammo = 100
         self.reloaded = False
         self.time_reload = 0
         self.direction_list = ["up", "down", "right", "left"]
         self.looking_direction = "down"
+        self.max_health = 3
 
     def hit(self):
         self.loss_health()
