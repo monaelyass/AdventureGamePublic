@@ -181,7 +181,6 @@ class Player(pygame.sprite.Sprite):
         self.collision_check("horizontal")
         self.rect.y += self.direction.y * self.speed * dt * 0.707
         self.collision_check("vertical")
-        # what the flip
 
     def collision_check(self, way):
         # this will cease to work if we make things that can be hit such as vases
