@@ -33,7 +33,3 @@ class Button:
         else:
 #-----------Draw the button back in original position----------------------------
             surface.blit(b_pic, (self.rect.x, self.rect.y))
-
-
-
-
