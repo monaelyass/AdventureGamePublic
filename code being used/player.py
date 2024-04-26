@@ -5,6 +5,8 @@ from animation import Animation
 from menus import play_menu
 from button import Button
 
+pygame.mixer.init()
+
 mouse_pos = pygame.mouse.get_pos()
 center_pos = (WIDTH // 2, HEIGHT // 2)
 
@@ -40,7 +42,7 @@ class Player(pygame.sprite.Sprite):
         self.font = pygame.font.Font('ArcadeClassic.ttf', 30)
         self.melee_hit = False
         self.melee_cooldown = 0
-        self.standard_ammo = 100
+        self.standard_ammo = 7
         self.reloaded = False
         self.time_reload = 0
         self.direction_list = ["up", "down", "right", "left"]
@@ -104,6 +106,9 @@ class Player(pygame.sprite.Sprite):
         if self.melee_hit == True and self.melee_cooldown == 0:
             image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'melee_radius.png')).convert_alpha()
             melee = Weapon(image, (150, 75), self.rect.centerx, self.rect.centery, "melee", "placeholder")
+            pygame.mixer.music.load(os.path.join(current_directory, 'SFX', 'Pilot sound melee.mp3'))
+            pygame.mixer.music.set_volume(0.3)
+            pygame.mixer.music.play()
             if self.animation.current_sprite >= (len(self.animation.sprite_list_right) - 1):
                 self.animation.current_sprite = 0
             if self.looking_direction == "up":
@@ -143,6 +148,9 @@ class Player(pygame.sprite.Sprite):
                 
     def is_shooting(self):
         if self.shoot == True and self.cooldown_bullet == 0 and self.standard_ammo > 0 and self.time_reload == 0:
+            pygame.mixer.music.load(os.path.join(current_directory, 'SFX', 'Gun sound.mp3'))
+            pygame.mixer.music.set_volume(0.3)
+            pygame.mixer.music.play()
             mouse_pos = pygame.mouse.get_pos()
             angle = math.atan2(mouse_pos[1] - self.rect.centery, mouse_pos[0] - self.rect.centerx) #gets the angle of the mouse
             bullet_image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'circle bullet1.png')).convert_alpha()

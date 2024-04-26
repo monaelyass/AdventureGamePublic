@@ -2,6 +2,7 @@ from settings import *
 from button import Button
 import sys
 
+pygame.mixer.init()
 
 mouse_pos = pygame.mouse.get_pos
 
@@ -21,14 +22,18 @@ back2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus'
 
 
 shop_items = {
-    "max heart": False,
-    "damage up": False,
+    "max_heart":  False,
+    "damage_up": False,
 }
+
 
 price = {
     "max heart": 3,   # Make it 15 cost later
     "damage up": 5    # Make it 20 
 }
+
+for max_heart in shop_items:
+    pass
 
 max_heart_button = Button(os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'), 450, 450, 28, 24, os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'))
 
@@ -36,9 +41,17 @@ bought = []
 
 # Menu loop to check while its true, opens a new menu loop and ends this one if the next menu button is clicked
 
+def music(song):
+    pygame.mixer.music.load(os.path.join(current_directory, 'SFX', song))
+    pygame.mixer.music.set_volume(0.3)
+    pygame.mixer.music.load()
+    pass
+
 def main_menu(player):
     menu = True
     while menu:
+
+        
         # calls all the buttons in this menu
 
         display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'main menu draft.png')), (1024, 576)), (0, 0))
@@ -113,7 +126,6 @@ def gem_shop(player):
 
 
         pygame.display.flip()
-
 
 def options():
     pass
