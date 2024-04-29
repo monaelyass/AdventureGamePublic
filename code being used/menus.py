@@ -51,9 +51,6 @@ def main_menu(player):
     menu = True
     while menu:
 
-        
-        # calls all the buttons in this menu
-
         display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'main menu draft.png')), (1024, 576)), (0, 0))
         
         # Draw buttons
@@ -77,8 +74,7 @@ def main_menu(player):
 def play_menu(player):
     menu2 = True
     while menu2:
-        display.blit(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'new menu2.png')),
-                     (0, 0))
+        display.blit(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'new menu2.png')), (0, 0))
 
         play2_button.draw(display)
 
