@@ -41,15 +41,21 @@ bought = []
 
 # Menu loop to check while its true, opens a new menu loop and ends this one if the next menu button is clicked
 
-def music(song):
-    pygame.mixer.music.load(os.path.join(current_directory, 'SFX', song))
-    pygame.mixer.music.set_volume(0.3)
-    pygame.mixer.music.load()
-    pass
+def button_click_sound():
+    button_click_sound = pygame.mixer.Sound(os.path.join(current_directory, 'SFX', 'Button click.mp3'))
+    button_click_sound.set_volume(0.5)
+    button_click_sound.play()
+
+pygame.mixer.music.load(os.path.join(current_directory, 'SFX', 'Main Menu New Ambiance.mp3'))
+pygame.mixer.music.set_volume(0.5)
+pygame.mixer.music.play()
 
 def main_menu(player):
     menu = True
+
     while menu:
+        
+        # calls all the buttons in this menu
 
         display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'main menu draft.png')), (1024, 576)), (0, 0))
         
@@ -63,9 +69,11 @@ def main_menu(player):
                 sys.exit()
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if play_button.is_clicked(mouse_pos):
+                    button_click_sound()
                     menu = False
                     play_menu(player)
                 if options_button.is_clicked(mouse_pos):
+                    button_click_sound()
                     menu = False
                     options(player)
         pygame.display.flip()
@@ -74,7 +82,9 @@ def main_menu(player):
 def play_menu(player):
     menu2 = True
     while menu2:
-        display.blit(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'new menu2.png')), (0, 0))
+
+        display.blit(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'new menu2.png')),
+                     (0, 0))
 
         play2_button.draw(display)
 
@@ -87,11 +97,14 @@ def play_menu(player):
                 sys.exit()
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if play2_button.is_clicked(mouse_pos):
+                    button_click_sound()
                     menu2 = False
                 if gem_shop_button.is_clicked(mouse_pos):
+                    button_click_sound()
                     menu2 = False
                     gem_shop(player)
                 if back_button.is_clicked(mouse_pos):
+                    button_click_sound()
                     menu2 = False
                     main_menu(player)
 
@@ -101,6 +114,8 @@ def play_menu(player):
 def gem_shop(player):
     gshop = True
     while gshop:
+        Song = True
+
         display.blit(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop.png')), (0, 0))
 
         back2_button.draw(display)
@@ -112,6 +127,7 @@ def gem_shop(player):
                 sys.exit()
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if back2_button.is_clicked(mouse_pos):
+                    button_click_sound()
                     gshop = False
                     play_menu(player)
                 if max_heart_button.is_clicked(mouse_pos) and player.gems >= 3:
