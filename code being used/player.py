@@ -148,9 +148,7 @@ class Player(pygame.sprite.Sprite):
                 
     def is_shooting(self):
         if self.shoot == True and self.cooldown_bullet == 0 and self.standard_ammo > 0 and self.time_reload == 0:
-            pygame.mixer.music.load(os.path.join(current_directory, 'SFX', 'Gun sound.mp3'))
-            pygame.mixer.music.set_volume(0.3)
-            pygame.mixer.music.play()
+            self.sound_effect("gun_shot", "Gun sound.mp3")
             mouse_pos = pygame.mouse.get_pos()
             angle = math.atan2(mouse_pos[1] - self.rect.centery, mouse_pos[0] - self.rect.centerx) #gets the angle of the mouse
             bullet_image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'circle bullet1.png')).convert_alpha()

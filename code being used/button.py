@@ -27,6 +27,8 @@ class Button:
         self.is_hovering()
         b_pic = pygame.image.load(self.image)
         hov_pic = pygame.image.load(self.hov_img)
+        #if self.shop == True:
+
         if self.hovered:
 #-----------Draw the button with a slight offset when hovered--------------------------------
             surface.blit(hov_pic, (self.rect.x - 3, self.rect.y - 3))

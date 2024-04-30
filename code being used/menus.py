@@ -21,10 +21,7 @@ back_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus',
 back2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 867, 463, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
 
 
-shop_items = {
-    "max_heart":  False,
-    "damage_up": False,
-}
+shop_items = ["max_heart", "damage_up"]
 
 
 price = {
@@ -48,14 +45,11 @@ def button_click_sound():
 
 pygame.mixer.music.load(os.path.join(current_directory, 'SFX', 'Main Menu New Ambiance.mp3'))
 pygame.mixer.music.set_volume(0.5)
-pygame.mixer.music.play()
+pygame.mixer.music.play(-1)
 
 def main_menu(player):
     menu = True
-
     while menu:
-        
-        # calls all the buttons in this menu
 
         display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'main menu draft.png')), (1024, 576)), (0, 0))
         
@@ -82,9 +76,7 @@ def main_menu(player):
 def play_menu(player):
     menu2 = True
     while menu2:
-
-        display.blit(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'new menu2.png')),
-                     (0, 0))
+        display.blit(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'new menu2.png')), (0, 0))
 
         play2_button.draw(display)
 
@@ -114,13 +106,15 @@ def play_menu(player):
 def gem_shop(player):
     gshop = True
     while gshop:
-        Song = True
 
         display.blit(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop.png')), (0, 0))
 
         back2_button.draw(display)
 
         max_heart_button.draw(display)
+
+
+
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -130,10 +124,13 @@ def gem_shop(player):
                     button_click_sound()
                     gshop = False
                     play_menu(player)
-                if max_heart_button.is_clicked(mouse_pos) and player.gems >= 3:
-                    player.gems -= 3
-                    player.max_health += 1
-                    print(player.max_health)
+                for item in shop_items:
+                    if item == "max_heart":
+                       if max_heart_button.is_clicked(mouse_pos) and player.coins >= 3:
+                            player.coins -= 3
+                            player.max_health += 1
+                            print("max heart is now set to ", player.max_health)
+                            shop_items.remove("max_heart")
 
 
 
