@@ -8,34 +8,34 @@ mouse_pos = pygame.mouse.get_pos
 
 #---------------------------Initiating all the buttons here then drawing them on the specific main menu in the menu's loop.
 
-play_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'play button.png'), 29, 170, 227, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover play button.png'))
+play_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'play button.png'), 780, 200, 227, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover play button.png'), False)
 
-options_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'options button.png'), 29, 317, 350, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover options button.png'))
+options_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'options button.png'), 654, 317, 350, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover options button.png'), False)
 
-play2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'enter the dungeons button.png'), 29, 23, 538, 198, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover enter the dungeons button.png'))
+tutorial_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'tutorial button.png'), 614, 435, 392, 104, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'tutorial button.png'), False)
+# 392x104
 
-gem_shop_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop button.png'), 29, 259, 445, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover gem shop button.png'))
+play2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'enter the dungeons button.png'), 29, 23, 538, 198, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover enter the dungeons button.png'), False)
 
-back_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 476, 475, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
+gem_shop_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop button.png'), 29, 259, 445, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover gem shop button.png'), False)
 
-back2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 867, 463, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
+back_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 476, 475, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'), False)
+
+back2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 867, 463, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'), False)
 
 
-shop_items = {
-    "max_heart":  False,
-    "damage_up": False,
-}
+shop_items = ["max_heart", "firerate_up", "speed_up", "bigger_mag", ""]
 
 
 price = {
     "max heart": 3,   # Make it 15 cost later
-    "damage up": 5    # Make it 20 
+    "firerate_up": 5    # Make it 20 
 }
 
 for max_heart in shop_items:
     pass
 
-max_heart_button = Button(os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'), 450, 450, 28, 24, os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'))
+max_heart_button = Button(os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'), 450, 450, 28, 24, os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'), True)
 
 bought = []
 
@@ -52,17 +52,16 @@ pygame.mixer.music.play(-1)
 
 def main_menu(player):
     menu = True
-
     while menu:
-        
-        # calls all the buttons in this menu
 
-        display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'main menu draft.png')), (1024, 576)), (0, 0))
+        display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'titlescreennobuttons.png')), (1024, 576)), (0, 0))
         
         # Draw buttons
         play_button.draw(display)
 
         options_button.draw(display)
+        
+        tutorial_button.draw(display)
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -82,9 +81,7 @@ def main_menu(player):
 def play_menu(player):
     menu2 = True
     while menu2:
-
-        display.blit(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'new menu2.png')),
-                     (0, 0))
+        display.blit(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'new menu2.png')), (0, 0))
 
         play2_button.draw(display)
 
@@ -114,13 +111,15 @@ def play_menu(player):
 def gem_shop(player):
     gshop = True
     while gshop:
-        Song = True
 
         display.blit(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop.png')), (0, 0))
 
         back2_button.draw(display)
 
         max_heart_button.draw(display)
+
+
+
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -130,11 +129,20 @@ def gem_shop(player):
                     button_click_sound()
                     gshop = False
                     play_menu(player)
-                if max_heart_button.is_clicked(mouse_pos) and player.gems >= 3:
-                    player.gems -= 3
-                    player.max_health += 1
-                    print(player.max_health)
+                for item in shop_items:
+                    if item == "max_heart":
+                       if max_heart_button.is_clicked(mouse_pos) and player.coins >= 3:
+                            player.coins -= 3
+                            player.max_health += 1
+                            print("max heart is now set to ", player.max_health)
+                            shop_items.remove("max_heart")
 
+                    # GEM SHOP
+                    # MORE BULLET IN MAG
+                    # SPEED UP WHOOT
+                    # FIRE RATE UP
+                    # Reload Faster
+                    # ONCE ALL gem shop upgrades made bullet turns golden
 
 
         pygame.display.flip()
