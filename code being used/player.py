@@ -60,6 +60,7 @@ class Player(pygame.sprite.Sprite):
             self.break_armour()
             self.loss_health_cooldown = int(FPS * 0.05)
             return
+        self.sound_effect("player_hit", "Player hit.mp3", 0.5)
         self.health -= 1
         self.loss_health_cooldown = int(FPS * 0.05)         
 
@@ -107,7 +108,7 @@ class Player(pygame.sprite.Sprite):
         if self.melee_hit == True and self.melee_cooldown == 0:
             image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'melee_radius.png')).convert_alpha()
             melee = Weapon(image, (150, 75), self.rect.centerx, self.rect.centery, "melee", "placeholder")
-            self.sound_effect("melee_slash", "Pilot sound melee.mp3")
+            self.sound_effect("melee_slash", "Pilot sound melee.mp3", 0.2)
             if self.animation.current_sprite >= (len(self.animation.sprite_list_right) - 1):
                 self.animation.current_sprite = 0
             if self.looking_direction == "up":
@@ -130,7 +131,7 @@ class Player(pygame.sprite.Sprite):
             for objects in attackable_rects:
                 object_rect = objects.rect
                 if melee.rect.colliderect(object_rect):
-                    self.sound_effect('enemy_hit_melee', "Enemy hit sound.mp3")
+                    self.sound_effect('enemy_hit_melee', "Enemy hit sound.mp3", 0.4)
                     objects.hit()
     
     # def go_through_list_right(self):
@@ -148,9 +149,7 @@ class Player(pygame.sprite.Sprite):
                 
     def is_shooting(self):
         if self.shoot == True and self.cooldown_bullet == 0 and self.standard_ammo > 0 and self.time_reload == 0:
-            pygame.mixer.music.load(os.path.join(current_directory, 'SFX', 'Gun sound.mp3'))
-            pygame.mixer.music.set_volume(0.3)
-            pygame.mixer.music.play()
+            self.sound_effect("gun_sound", "Gun sound.mp3",  0.4)
             mouse_pos = pygame.mouse.get_pos()
             angle = math.atan2(mouse_pos[1] - self.rect.centery, mouse_pos[0] - self.rect.centerx) #gets the angle of the mouse
             bullet_image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'circle bullet1.png')).convert_alpha()
@@ -176,7 +175,7 @@ class Player(pygame.sprite.Sprite):
             for objects in attackable_rects:
                 object_rect = objects.rect
                 if bullet.rect.colliderect(object_rect):
-                    self.sound_effect("hit_sound", "Enemy hit sound.mp3")
+                    self.sound_effect("hit_sound", "Enemy hit sound.mp3", 0.4)
                     dead = True
                     bullet.kill()
                     objects.hit()
@@ -226,9 +225,9 @@ class Player(pygame.sprite.Sprite):
         else:
             self.orientation = ''
     
-    def sound_effect(self, name, sound):
+    def sound_effect(self, name, sound, volume):
         name = pygame.mixer.Sound(os.path.join(current_directory, 'SFX', sound))
-        name.set_volume(0.5)
+        name.set_volume(volume)
         name.play()
 
     def attack(self):
@@ -264,7 +263,7 @@ class Player(pygame.sprite.Sprite):
         if self.time_reload > 0:
             self.time_reload -= 1
             if self.reload_sound:
-                self.sound_effect('reloading_sound', 'Reloading.mp3')
+                self.sound_effect('reloading_sound', 'Reloading.mp3', 0.4)
                 self.reload_sound = False
             if self.time_reload == 0:
                 self.standard_ammo = 7

@@ -48,7 +48,7 @@ def button_click_sound():
 
 pygame.mixer.music.load(os.path.join(current_directory, 'SFX', 'Main Menu New Ambiance.mp3'))
 pygame.mixer.music.set_volume(0.5)
-pygame.mixer.music.play()
+pygame.mixer.music.play(-1)
 
 def main_menu(player):
     menu = True
