@@ -39,14 +39,14 @@ class Labyrinth:
         # previous_location = {}
         for i in range(self.size):
             if i == 0:
-                self.room[i] = Rooms(self.level, "starting_room", self.player)
+                self.room[i] = Rooms(self.level, "dark_room", self.player)
                 self.labyrinth_area[4, 8] = self.room[i]
                 self.room[i].set_location([4, 8])
             else:
                 if i == self.size - 1:
                     self.room[i] = Rooms(self.level, "boss_room", self.player)
                 else:
-                    self.room[i] = Rooms(self.level, "testing_room", self.player)
+                    self.room[i] = Rooms(self.level, "dark_room", self.player)
                 while True:
                     new_location = random.choice(adjacents)
                     # print(tuple(x + y for x, y in zip(self.room[i-1].get_location(), new_location)))
