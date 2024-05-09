@@ -35,7 +35,7 @@ price = {
 for max_heart in shop_items:
     pass
 
-max_heart_button = Button(os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'), 450, 450, 28, 24, os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'), True)
+max_heart_button = Button(os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'), 450, 450, 28, 24, os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'))
 
 bought = []
 
@@ -81,7 +81,7 @@ def main_menu(player):
 def play_menu(player):
     menu2 = True
     while menu2:
-        display.blit(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'new menu2.png')), (0, 0))
+        display.blit(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'titlescreennobuttons.png')), (0, 0))
 
         play2_button.draw(display)
 
