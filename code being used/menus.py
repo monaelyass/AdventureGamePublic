@@ -8,20 +8,20 @@ mouse_pos = pygame.mouse.get_pos
 
 #---------------------------Initiating all the buttons here then drawing them on the specific main menu in the menu's loop.
 
-play_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'play button.png'), 780, 200, 227, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover play button.png'), False)
+play_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'play button.png'), 780, 200, 227, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover play button.png'))
 
-options_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'options button.png'), 654, 317, 350, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover options button.png'), False)
+options_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'options button.png'), 654, 317, 350, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover options button.png'))
 
-tutorial_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'tutorial button.png'), 614, 435, 392, 104, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'tutorial button.png'), False)
+tutorial_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'tutorial button.png'), 614, 435, 392, 104, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'tutorial button.png'))
 # 392x104
 
-play2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'enter the dungeons button.png'), 29, 23, 538, 198, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover enter the dungeons button.png'), False)
+play2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'enter the dungeons button.png'), 29, 23, 538, 198, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover enter the dungeons button.png'))
 
-gem_shop_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop button.png'), 29, 259, 445, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover gem shop button.png'), False)
+gem_shop_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop button.png'), 29, 259, 445, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover gem shop button.png'))
 
-back_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 476, 475, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'), False)
+back_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 476, 475, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
 
-back2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 867, 463, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'), False)
+back2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 867, 463, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
 
 
 shop_items = ["max_heart", "firerate_up", "speed_up", "bigger_mag", ""]

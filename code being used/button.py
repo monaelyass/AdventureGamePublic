@@ -1,7 +1,7 @@
 from settings import *
 
 class Button:
-    def __init__(self, image, x, y, width, height, hov_img, shop):
+    def __init__(self, image, x, y, width, height, hov_img):
         self.image = image
         self.x = x
         self.y = y
@@ -10,7 +10,6 @@ class Button:
         self.rect = pygame.Rect(x, y, width, height)
         self.hovered = False
         self.hov_img = hov_img
-        self.shop = False
 
     def is_hovering(self):
 #----------- Check if mouse is over the button--------------
@@ -28,13 +27,10 @@ class Button:
         self.is_hovering()
         b_pic = pygame.image.load(self.image)
         hov_pic = pygame.image.load(self.hov_img)
-        if self.shop == False:
 
-            if self.hovered:
+        if self.hovered:
 #-----------Draw the button with a slight offset when hovered--------------------------------
-                surface.blit(hov_pic, (self.rect.x - 3, self.rect.y - 3))
-            else:
+            surface.blit(hov_pic, (self.rect.x - 3, self.rect.y - 3))
+        else:
 #-----------Draw the button back in original position----------------------------
-                surface.blit(b_pic, (self.rect.x, self.rect.y))
-        if self.shop == True:
             surface.blit(b_pic, (self.rect.x, self.rect.y))
