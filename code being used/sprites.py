@@ -13,7 +13,7 @@ room_sprites = {"testing_room": pygame.image.load(os.path.join(current_directory
                 "mud_dirt_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms', 'mud dirt room.png')).convert_alpha(), 
                 "sandstone_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms', 'sandstone room.png')).convert_alpha(), 
                 "stone_pebble_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms', 'stone pebble room.png')).convert_alpha(), 
-                "stone_wall_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms', 'stone wall room.png')).convert_alpha(), 
+                "stone_wall_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms', 'stone room.png')).convert_alpha(), 
                 "white_brown_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms', 'white brown room.png')).convert_alpha()}
 
 
@@ -23,11 +23,10 @@ right_door_sprites = {"testing_room": pygame.image.load(os.path.join(current_dir
                       "boss_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'horizontal boss door.png')).convert_alpha(),
                       "next_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'horizontal next door.png')).convert_alpha(), 
                       "dark_green_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'dark green door.png')), (-90)),
-                      "dark_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'dark door.png')), (-90)),
+                      "dark_room": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'dark door.png')), (-90)),
                       "dark_sandstone_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'dark sandstone door.png')), (-90)),
                       "mud_dirt_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'mud dirt door.png')), (-90)),
                       "sandstone_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'sandstone door.png')), (-90)),
-                      "stone_pebble_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'stone pebble door.png')), (-90)),
                       "stone_wall_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'stone wall door.png')), (-90)),
                       "white_brown_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'white brown door.png')), (-90))}
 
@@ -37,11 +36,10 @@ left_door_sprites = {"testing_room": pygame.image.load(os.path.join(current_dire
                      "boss_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'horizontal boss door.png')).convert_alpha(),
                      "next_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'horizontal next door.png')).convert_alpha(), 
                      "dark_green_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'dark green door.png')), (90)),
-                     "dark_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'dark door.png')), (90)),
+                     "dark_room": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'dark door.png')), (90)),
                      "dark_sandstone_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'dark sandstone door.png')), (90)),
                      "mud_dirt_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'mud dirt door.png')), (90)),
                      "sandstone_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'sandstone door.png')), (90)),
-                     "stone_pebble_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'stone pebble door.png')), (90)),
                      "stone_wall_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'stone wall door.png')), (90)),
                      "white_brown_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'white brown door.png')), (90))}
 
@@ -50,12 +48,11 @@ up_door_sprites = {"testing_room": pygame.image.load(os.path.join(current_direct
                    "starting_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'vertical starting door.png')).convert_alpha(),
                    "boss_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'vertical boss door.png')).convert_alpha(),
                    "next_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'vertical next door.png')).convert_alpha(), 
-                   "dark_green_doo": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'dark green door.png')).convert_alpha(), 
-                   "dark_door": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'dark door.png')).convert_alpha(), 
+                   "dark_green_door": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'dark green door.png')).convert_alpha(), 
+                   "dark_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'dark door.png')).convert_alpha(), 
                    "dark_sandstone_door": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'dark sandstone door.png')).convert_alpha(), 
                    "mud_dirt_door": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'mud dirt door.png')).convert_alpha(), 
-                   "sandstone_door": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'sandstone door.png')).convert_alpha(), 
-                   "stone_pebble_door": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'stone pebble door.png')).convert_alpha(), 
+                   "sandstone_door": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'sandstone door.png')).convert_alpha(),
                    "stone_wall_door": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'stone wall door.png')).convert_alpha(), 
                    "white_brown_door": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'white brown door.png')).convert_alpha()}
 
@@ -65,11 +62,10 @@ down_door_sprites = {"testing_room": pygame.image.load(os.path.join(current_dire
                      "boss_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'vertical boss door.png')).convert_alpha(),
                      "next_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'vertical next door.png')).convert_alpha(), 
                      "dark_green_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'dark green door.png')), (180)),
-                     "dark_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'dark door.png')), (180)),
+                     "dark_room": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'dark door.png')), (180)),
                      "dark_sandstone_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'dark sandstone door.png')), (180)),
                      "mud_dirt_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'mud dirt door.png')), (180)),
                      "sandstone_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'sandstone door.png')), (180)),
-                     "stone_pebble_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'stone pebble door.png')), (180)),
                      "stone_wall_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'stone wall door.png')), (180)),
                      "white_brown_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'white brown door.png')), (180))}
 

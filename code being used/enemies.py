@@ -8,7 +8,8 @@ from sprites import *
 which_enemies = {'starting_room': [],
                  'boss_room': ['boss_one'],
                  'testing_room': ['testing_enemy', 'testing_enemy'],
-                 'trophy_room': []
+                 'trophy_room': [],
+                 'dark_room': []
                  }
 
 # this will be based on enemy type and tell the enemy important information for how to behave
