@@ -33,7 +33,8 @@ class Rooms():
         self.symbols = {"testing_room": "⬜",
                         "trophy_room": "🟨",
                         "boss_room": "🟪",
-                        "starting_room": "🟩"}
+                        "starting_room": "🟩",
+                        'dark_room': "0"}
         self.location = {}
         self.room_exit = []
         self.enemy_list = which_enemies[self.room_type]

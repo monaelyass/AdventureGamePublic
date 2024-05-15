@@ -26,6 +26,7 @@ class Game:
     def run(self):
         global inventory_toggle
         while True:
+            pygame.mixer.music.stop()
             self.dt = self.clock.tick(FPS) / 100  # Ensuring same results for FPS
             for sprites in self.level.display():
                 display.blit(sprites[0], sprites[1])
@@ -34,6 +35,9 @@ class Game:
                     pygame.quit()
                     sys.exit()
                 if pygame.key.get_pressed()[pygame.K_ESCAPE]:
+                    pygame.mixer.music.load(os.path.join(current_directory, 'SFX', 'Main Menu New Ambiance.mp3'))
+                    pygame.mixer.music.set_volume(0.5)
+                    pygame.mixer.music.play(-1)
                     main_menu(self.player)
                 if event.type == pygame.KEYDOWN and event.key == pygame.K_TAB:
                     if not inventory_toggle:

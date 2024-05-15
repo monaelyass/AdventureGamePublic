@@ -5,6 +5,8 @@ from animation import Animation
 from menus import play_menu
 from button import Button
 
+pygame.mixer.init()
+
 mouse_pos = pygame.mouse.get_pos()
 center_pos = (WIDTH // 2, HEIGHT // 2)
 
@@ -49,6 +51,8 @@ class Player(pygame.sprite.Sprite):
         self.direction_list = ["up", "down", "right", "left"]
         self.looking_direction = "down"
         self.dead = False
+        self.max_health = 3
+        self.reload_sound = True
 
     def hit(self):
         print("whaaat")
@@ -129,6 +133,36 @@ class Player(pygame.sprite.Sprite):
     #             object_rect = objects.rect
     #             if melee.rect.colliderect(object_rect):
     #                 objects.hit()
+    #  ==============================================================================================================
+    # def melee(self):
+    #     if self.melee_hit == True and self.melee_cooldown == 0:
+    #         image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'melee_radius.png')).convert_alpha()
+    #         melee = Weapon(image, (150, 75), self.rect.centerx, self.rect.centery, "melee", "placeholder")
+    #         self.sound_effect("melee_slash", "Pilot sound melee.mp3")
+    #         if self.animation.current_sprite >= (len(self.animation.sprite_list_right) - 1):
+    #             self.animation.current_sprite = 0
+    #         if self.looking_direction == "up":
+    #             image = pygame.transform.rotate(image, -90)
+    #             melee = Weapon(image, (150, 75), self.rect.centerx, self.rect.centery - 43, "melee", "placeholder")
+    #             display.blit(melee.image, melee.rect)
+    #         elif self.looking_direction == "down":
+    #             image = pygame.transform.rotate(image, 90)
+    #             melee = Weapon(image, (150, 75), self.rect.centerx, self.rect.centery + 43, "melee", "placeholder")
+    #             display.blit(melee.image, melee.rect)
+    #         elif self.looking_direction == "left":
+    #             image = pygame.transform.rotate(image, 0)
+    #             melee = Weapon(image, (75, 150), self.rect.centerx - 43, self.rect.centery, "melee", "placeholder")
+    #             display.blit(melee.image, melee.rect)
+    #         elif self.looking_direction == "right":
+    #             image = pygame.transform.rotate(image, 180)
+    #             melee = Weapon(image, (75, 150), self.rect.centerx + 43, self.rect.centery, "melee", "placeholder")
+    #             display.blit(melee.image, melee.rect)
+    #         self.melee_cooldown = COOLDOWN_MELEE
+    #         for objects in attackable_rects:
+    #             object_rect = objects.rect
+    #             if melee.rect.colliderect(object_rect):
+    #                 self.sound_effect('enemy_hit_melee', "Enemy hit sound.mp3")
+    #                 objects.hit()
     
     # def go_through_list_right(self):
     #     if self.looking_direction == "right" and self.melee_hit == True and self.melee_cooldown == 0:
@@ -159,6 +193,20 @@ class Player(pygame.sprite.Sprite):
     def attack(self):
         if self.attack_cooldown <= 0 < self.ammo:
             self.current_weapon.attack(pygame.mouse.get_pos())
+                
+    # def is_shooting(self):
+    #     if self.shoot == True and self.cooldown_bullet == 0 and self.standard_ammo > 0 and self.time_reload == 0:
+    #         self.sound_effect("gun_shot", "Gun sound.mp3")
+    #         mouse_pos = pygame.mouse.get_pos()
+    #         angle = math.atan2(mouse_pos[1] - self.rect.centery, mouse_pos[0] - self.rect.centerx) #gets the angle of the mouse
+    #         bullet_image = pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'circle bullet1.png')).convert_alpha()
+    #         bullet = Weapon(bullet_image, (17, 17), self.rect.centerx, self.rect.centery, "standard", "place_holder")
+    #         bullet.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle)) #movement that bullet will follow after being shot
+    #         self.bullets.add(bullet) #easily updates bullet
+    #         self.cooldown_bullet = COOLDOWN_BULLET
+    #         self.standard_ammo -= 1
+    #         if self.standard_ammo == 0:
+    #             self.time_reload = 200
             
     # def bullet_hit_wall(self):
     #     for bullet in self.bullets:
@@ -166,7 +214,7 @@ class Player(pygame.sprite.Sprite):
     #             if bullet_rect.x < 35 or bullet_rect.x > 969 or bullet_rect.y > 523 or bullet_rect.y < 35:
     #                 bullet.kill()
     #                 del bullet
-            
+
     # def bullet_kill(self):
     #     dead = False
     #     for bullet in self.bullets:
@@ -174,6 +222,20 @@ class Player(pygame.sprite.Sprite):
     #         for objects in attackable_rects:
     #             object_rect = objects.rect
     #             if bullet.rect.colliderect(object_rect):
+    #                 dead = True
+    #                 bullet.kill()
+    #                 objects.hit()
+    #         if dead:
+    #             del bullet
+    #==========================================================================================================
+    # def bullet_kill(self):
+    #     dead = False
+    #     for bullet in self.bullets:
+    #         dead = False
+    #         for objects in attackable_rects:
+    #             object_rect = objects.rect
+    #             if bullet.rect.colliderect(object_rect):
+    #                 self.sound_effect("hit_sound", "Enemy hit sound.mp3")
     #                 dead = True
     #                 bullet.kill()
     #                 objects.hit()
@@ -188,7 +250,6 @@ class Player(pygame.sprite.Sprite):
         self.collision_check("horizontal")
         self.rect.y += self.direction.y * self.speed * dt * 0.707
         self.collision_check("vertical")
-        # what the flip
 
     def collision_check(self, way):
         # this will cease to work if we make things that can be hit such as vases
@@ -213,6 +274,7 @@ class Player(pygame.sprite.Sprite):
                 for rects in collision_rects:
                     if rects.colliderect(self.rect):
                         self.rect.bottom = rects.top
+    
 
     def get_player_direction(self):
         facing = ''
@@ -222,6 +284,11 @@ class Player(pygame.sprite.Sprite):
             self.orientation = 'right'
         else:
             self.orientation = ''
+    
+    def sound_effect(self, name, sound):
+        name = pygame.mixer.Sound(os.path.join(current_directory, 'SFX', sound))
+        name.set_volume(0.5)
+        name.play()
 
     def update(self, dt):
         if self.health <= 0:
@@ -243,7 +310,7 @@ class Player(pygame.sprite.Sprite):
 
         if self.loss_health_cooldown > 0:
             self.loss_health_cooldown -= 1
-        
+
         # if self.cooldown_bullet > 0:
         #     self.cooldown_bullet -= 1
         #
@@ -252,11 +319,21 @@ class Player(pygame.sprite.Sprite):
 
         self.attack_cooldown -= 1
         self.current_weapon.update(self)
+        # if self.cooldown_bullet > 0:
+        #     self.cooldown_bullet -= 1
+        #
+        # if self.melee_cooldown > 0:
+        #     self.melee_cooldown -= 1
 
         if self.time_reload > 0:
             self.time_reload -= 1
+            if self.reload_sound:
+                self.sound_effect('reloading_sound', 'Reloading.mp3')
+                self.reload_sound = False
             if self.time_reload == 0:
                 self.ammo = self.max_ammo
+                # self.standard_ammo = 7
+                self.reload_sound = True
         
         if self.ammo > 0:
             display.blit(self.font.render(f'Ammo     {self.ammo:02d}', False, (255, 255, 125)), (200, 5))

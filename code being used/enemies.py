@@ -8,8 +8,9 @@ from weapons import Weapon
 
 which_enemies = {'starting_room': [],
                  'boss_room': ['boss_one'],
-                 'testing_room': ['testing_swordman'],
-                 'trophy_room': []
+                 'testing_room': ['testing_enemy', 'testing_enemy'],
+                 'trophy_room': [],
+                 'dark_room': []
                  }
 
 which_weapon = {'testing_enemy': 'none',
