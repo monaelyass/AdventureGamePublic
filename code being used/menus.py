@@ -12,17 +12,24 @@ play_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus',
 
 options_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'options button.png'), 654, 317, 350, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover options button.png'))
 
-tutorial_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'tutorial button.png'), 614, 435, 392, 104, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'tutorial button.png'))
+tutorial_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'tutorial button.png'), 614, 435, 392, 104, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover tutorial button.png'))
 # 392x104
 
-play2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'enter the dungeons button.png'), 29, 23, 538, 198, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover enter the dungeons button.png'))
+play2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'enter the dungeons button.png'), 29, 250, 538, 198, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover enter the dungeons button.png'))
 
-gem_shop_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop button.png'), 29, 259, 445, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover gem shop button.png'))
+gem_shop_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop button.png'), 29, 450, 445, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover gem shop button.png'))
 
-back_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 476, 475, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
+back_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 867, 463, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
 
 back2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 867, 463, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
 
+back3_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 867, 463, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
+
+back4_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 867, 463, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
+
+music_down_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 600, 293, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
+
+music_up_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 57, 293, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
 
 shop_items = ["max_heart", "firerate_up", "speed_up", "bigger_mag", ""]
 
@@ -75,13 +82,17 @@ def main_menu(player):
                     button_click_sound()
                     menu = False
                     options(player)
+                if tutorial_button.is_clicked(mouse_pos):
+                    button_click_sound()
+                    menu = False
+                    tutorial(player)
         pygame.display.flip()
 
 
 def play_menu(player):
     menu2 = True
     while menu2:
-        display.blit(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'titlescreennobuttons.png')), (0, 0))
+        display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'titlescreennobuttons.png')), (1024, 576)), (0, 0))
 
         play2_button.draw(display)
 
@@ -147,9 +158,48 @@ def gem_shop(player):
 
         pygame.display.flip()
 
-def options():
-    pass
+def options(player):
+    option = True
+    while option:
 
+        display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'tutorial.png')), (1024, 576)), (0, 0))
 
-def tutorial():
-    pass
+        back4_button.draw(display)
+
+        music_down_button.draw(display)
+
+        music_up_button.draw(display)
+
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                sys.exit()
+            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                if back4_button.is_clicked(mouse_pos):
+                    button_click_sound()
+                    option = False
+                    main_menu(player)
+        
+        pygame.display.flip()
+
+def tutorial(player):
+    tut = True
+    while tut:
+
+        display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'tutorial.png')), (1024, 576)), (0, 0))
+
+        back3_button.draw(display)
+
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                sys.exit()
+            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                if back3_button.is_clicked(mouse_pos):
+                    button_click_sound()
+                    tut = False
+                    main_menu(player)
+        pygame.display.flip()
+
+def death_menu(player):
+    death = True
+    while death:
+        pass
