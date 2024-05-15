@@ -12,7 +12,6 @@ import sys
 WIDTH = 1024
 HEIGHT = 576
 FPS = 144
-COOLDOWN_BULLET = 50
 COOLDOWN_MELEE = 50
 
 display = pygame.display.set_mode((WIDTH, HEIGHT))
@@ -27,3 +26,6 @@ attackable_rects = []
 
 # This is used to hold all rects that can picked up (automatically) by the player
 collectables = []
+
+# This is used to hold and update all projectiles on the screen
+projectiles = pygame.sprite.Group()

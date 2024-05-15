@@ -19,6 +19,9 @@ class Game:
         self.level = Level(1, self.player)
         self.dt = 0.0
 
+    def dungeon_reset(self):
+        self.level.reload_labyrinth()
+
     # game loop that runs every frame, updates player and enemies and everything else and draws them all to the screen
     def run(self):
         global inventory_toggle
@@ -40,9 +43,18 @@ class Game:
             display.blit(self.player.image, self.player.rect)
             self.player.update(self.dt)
             self.level.update(self.dt)
+
             if inventory_toggle:
                 # after player so that inventory displays overtop player
                 Inventory.inv_screen()
+            if self.player.dead:
+                self.dungeon_reset()
+                self.player.health = 3
+                self.player.dead = False
+                self.player.standard_ammo = 7
+                self.player.rect.x = WIDTH / 2
+                self.player.rect.y = HEIGHT / 2
+                main_menu(self.player)
             pygame.display.update()
             self.clock.tick(FPS)
 

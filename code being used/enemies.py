@@ -1,4 +1,5 @@
 from sprites import *
+from weapons import Weapon
 
 
 # based on enemy type they will get weapon
@@ -7,14 +8,21 @@ from sprites import *
 
 which_enemies = {'starting_room': [],
                  'boss_room': ['boss_one'],
-                 'testing_room': ['testing_enemy', 'testing_enemy'],
+                 'testing_room': ['testing_swordman'],
                  'trophy_room': []
                  }
 
+which_weapon = {'testing_enemy': 'none',
+                'testing_bowman': 'gun',
+                'boss_one': 'none',
+                'testing_swordman': 'wooden_sword'}
+
 # this will be based on enemy type and tell the enemy important information for how to behave
-# order of info: ideal_dist_from_player, weapon, cool_down, drops, chance per drop in same order, chance for double and triple drops, speed, health other stuff when i tink of it
+# order of info: ideal_dist_from_player, weapon, dont need this anymore, when i think of another stat put it here, drops, chance per drop in same order, chance for double and triple drops, speed, health other stuff when i tink of it
 enemy_behaviour = {'testing_enemy': [[100, 150], 'weapon place holder', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100], [90, 100], 65, 2],
-                   'boss_one': [[200, 300], 'weapon place holder', 300, ['heart', 'coin', 'gem'], [33, 66, 100], [20, 60], 90, 3]}
+                   'boss_one': [[200, 300], 'weapon place holder', 300, ['heart', 'coin', 'gem'], [33, 66, 100], [20, 60], 90, 3],
+                   'testing_bowman': [[50, 10000], 'gun', 300, ['none', 'heart', 'coin', 'gem'], [40, 74, 98, 100], [90, 100], 90, 2],
+                   'testing_swordman': [[160, 200], 'wooden_sword', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100], [90, 100], 75, 2]}
 # which attack they use will be based on enemy type and weapon ig, but type and weapon are directly the same
 
 # I need to make the enemy attack once in ideal range.
@@ -27,6 +35,7 @@ class Enemies(pygame.sprite.Sprite):
     def __init__(self, enemy_type, pos, player, room):
         super().__init__()
         self.pos = pos
+        self.name = "Enemy"
         self.previous_pos = pos
         self.enemy_type = enemy_type
         self.image = enemy_sprites[self.enemy_type]
@@ -46,6 +55,12 @@ class Enemies(pygame.sprite.Sprite):
         self.get_enemy_items()
         self.room = room
         self.attack_start_time = 0
+        self.weapon = Weapon(self, self.rect.x, self.rect.y, which_weapon[self.enemy_type])
+        if self.enemy_type == 'testing_bowman':
+            self.ammo = 1000
+            self.reloaded = False
+            self.time_reload = 0
+        self.attack_cooldown = 0
 
     # just to get a random number for enemy drop chances
     @staticmethod
@@ -108,6 +123,26 @@ class Enemies(pygame.sprite.Sprite):
                     self.collision_check("vertical")
                     if self.rect.colliderect(self.player.rect):
                         self.end_attack()
+            elif self.enemy_type == 'testing_bowman':
+                if self.attack_cooldown <= 0 < self.ammo:
+                    self.weapon.attack([self.player.rect.centerx, self.player.rect.centery])
+            elif self.enemy_type == 'testing_swordman':
+                self.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle))
+                self.rect.x += self.direction.x * self.speed * dt * 0.707
+                self.collision_check("horizontal")
+                self.rect.y += self.direction.y * self.speed * dt * 0.707
+                self.collision_check("vertical")
+                if abs(self.direction[0]) > abs(self.direction[1]):
+                    if abs(self.find_player()[1]) < 60:
+                        self.weapon.attack(self.player)
+                        self.end_attack()
+                else:
+                    if abs(self.find_player()[1]) < 120:
+                        self.weapon.attack(self.player)
+                        self.end_attack()
+
+
+
         # this is just for test, will completely change and get rid of this when i have WEAPONS!!!!! >:(
 
     # this is to set back to normal any stats changed during the attack
@@ -253,6 +288,7 @@ class Enemies(pygame.sprite.Sprite):
     # Everything needed for the enemy to work is kept here. It runs every frame and updates the enemy
     def update(self, dt):
         self.input(dt)
+        self.weapon.update(self.player)
         # self.heart_drop()
         if self.attacking:
             self.attack(dt)
@@ -260,5 +296,6 @@ class Enemies(pygame.sprite.Sprite):
             self.move(dt)
         if self.loss_health_cooldown > 0:
             self.loss_health_cooldown -= 1
+        self.attack_cooldown -= 1
 
 
