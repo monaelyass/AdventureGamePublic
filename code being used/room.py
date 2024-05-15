@@ -24,12 +24,19 @@ def get_random_x():
 def get_random_y():
     return random.randint(-200, 200)
 
+room_types = {1: 'dark_room',
+              2: 'dark_green_room'}
+
 # class for managing the rooms themselves and what spawn within them
 class Rooms():
-    def __init__(self, level, room_type, player):
+    def __init__(self, level, room_type, player, special_room):
         self.room_area = {}
         self.level = level
-        self.room_type = room_type
+        if special_room:
+            self.room_type = room_type
+        else:
+            self.room_type = room_types[level]
+
         self.symbols = {"testing_room": "⬜",
                         "trophy_room": "🟨",
                         "boss_room": "🟪",
@@ -85,13 +92,13 @@ class Rooms():
         sprites = [[room_sprites[self.room_type], [0, 0]]]
         for exits in self.room_exit:
             if exits == 'right':
-                self.right_door_rect = right_door_sprites[labyrinth[self.location[0] + 1, self.location[1]].room_type].get_rect(topright=(1024, 266))
+                self.right_door_rect = right_door_sprites[labyrinth[self.location[0] + 1, self.location[1]].room_type].get_rect(topright=(1024, 230))
                 sprites.append([right_door_sprites[labyrinth[self.location[0] + 1, self.location[1]].room_type], self.right_door_rect])
                 if self.room_type == "boss_room":
                     self.exit_rect = left_door_sprites['next_room'].get_rect(topleft=(0, 266))
                     sprites.append([left_door_sprites['next_room'], self.exit_rect])
             elif exits == 'left':
-                self.left_door_rect = left_door_sprites[labyrinth[self.location[0] - 1, self.location[1]].room_type].get_rect(topleft=(0, 266))
+                self.left_door_rect = left_door_sprites[labyrinth[self.location[0] - 1, self.location[1]].room_type].get_rect(topleft=(0, 230))
                 sprites.append([left_door_sprites[labyrinth[self.location[0] - 1, self.location[1]].room_type], self.left_door_rect])
                 if self.room_type == "boss_room":
                     self.exit_rect = right_door_sprites['next_room'].get_rect(topright=(1024, 266))

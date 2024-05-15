@@ -7,10 +7,11 @@ from weapons import Weapon
 # list of what rooms and what levels have what enemies:
 
 which_enemies = {'starting_room': [],
-                 'boss_room': ['boss_one'],
+                 'boss_room': [],
                  'testing_room': ['testing_enemy', 'testing_enemy'],
                  'trophy_room': [],
-                 'dark_room': []
+                 'dark_room': [],
+                 'dark_green_room': []
                  }
 
 which_weapon = {'testing_enemy': 'none',
