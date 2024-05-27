@@ -52,10 +52,9 @@ class Player(pygame.sprite.Sprite):
         self.dead = False
         self.max_health = 3
         self.reload_sound = True
-        self.vol = 0.5
+        self.weapon_switch = 0
 
     def hit(self):
-        print("whaaat")
         self.loss_health()
 
     def loss_health(self):
@@ -63,10 +62,10 @@ class Player(pygame.sprite.Sprite):
             return
         if self.armour:
             self.break_armour()
-            self.loss_health_cooldown = int(FPS * 0.05)
+            self.loss_health_cooldown = 35
             return
         self.health -= 1
-        self.loss_health_cooldown = int(FPS * 0.05)         
+        self.loss_health_cooldown = 35
 
     def break_armour(self):
         self.armour = False
@@ -105,6 +104,12 @@ class Player(pygame.sprite.Sprite):
         else:
             self.melee_hit = False
             self.shoot = False
+        if key[pygame.K_LSHIFT] and self.weapon_switch <= 0:
+            self.weapon_switch = 50
+            if self.current_weapon.weapon_name == 'wooden_sword':
+                self.current_weapon = Weapon(self, self.rect.x, self.rect.y, 'gun')
+            elif self.current_weapon.weapon_name == 'gun':
+                self.current_weapon = Weapon(self, self.rect.x, self.rect.y, 'wooden_sword')
 
     # def melee(self):
     #     if self.melee_hit == True and self.melee_cooldown == 0:
@@ -163,7 +168,7 @@ class Player(pygame.sprite.Sprite):
     #             if melee.rect.colliderect(object_rect):
     #                 self.sound_effect('enemy_hit_melee', "Enemy hit sound.mp3")
     #                 objects.hit()
-    
+
     # def go_through_list_right(self):
     #     if self.looking_direction == "right" and self.melee_hit == True and self.melee_cooldown == 0:
     #         self.animation.current_sprite += 1
@@ -193,7 +198,7 @@ class Player(pygame.sprite.Sprite):
     def attack(self):
         if self.attack_cooldown <= 0 < self.ammo:
             self.current_weapon.attack(pygame.mouse.get_pos())
-                
+
     # def is_shooting(self):
     #     if self.shoot == True and self.cooldown_bullet == 0 and self.standard_ammo > 0 and self.time_reload == 0:
     #         self.sound_effect("gun_shot", "Gun sound.mp3")
@@ -207,7 +212,7 @@ class Player(pygame.sprite.Sprite):
     #         self.standard_ammo -= 1
     #         if self.standard_ammo == 0:
     #             self.time_reload = 200
-            
+
     # def bullet_hit_wall(self):
     #     for bullet in self.bullets:
     #             bullet_rect = bullet.rect
@@ -299,8 +304,7 @@ class Player(pygame.sprite.Sprite):
 
     def update(self, dt):
         if self.health <= 0:
-            pass
-            # self.dead = True
+            self.dead = True
         self.input()
         self.move(dt)
         # self.is_shooting()
@@ -326,6 +330,7 @@ class Player(pygame.sprite.Sprite):
 
         self.attack_cooldown -= 1
         self.current_weapon.update(self)
+        self.weapon_switch -= 1
         # if self.cooldown_bullet > 0:
         #     self.cooldown_bullet -= 1
         #

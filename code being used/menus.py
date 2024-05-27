@@ -106,6 +106,11 @@ def gem_shop(Player):
                     gshop = False
                     main_menu(Player)
 
+                if max_heart_button.is_clicked(mouse_pos) and Player.coins >= 3 and Player.max_health < 4:
+                    Player.coins -= 3
+                    Player.max_health += 1
+                    print("max heart is now set to ", Player.max_health)
+
                     # GEM SHOP
                     # MORE BULLET IN MAG
                     # SPEED UP WHOOT
