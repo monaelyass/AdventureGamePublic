@@ -7,10 +7,10 @@ from weapons import Weapon
 # list of what rooms and what levels have what enemies:
 
 which_enemies = {'starting_room': [],
-                 'boss_room': [],
+                 'boss_room': ["boss_one"],
                  'testing_room': ['testing_enemy', 'testing_enemy'],
                  'trophy_room': [],
-                 'dark_room': [],
+                 'dark_room': ['testing_enemy'],
                  'dark_green_room': []
                  }
 
@@ -107,6 +107,7 @@ class Enemies(pygame.sprite.Sprite):
                 self.rect.y += self.direction.y * self.speed * dt * 0.707
                 self.collision_check("vertical")
                 if self.rect.colliderect(self.player.rect):
+                    self.player.hit()
                     self.end_attack()
             elif self.enemy_type == 'boss_one':
                 if pygame.time.get_ticks() - self.attack_start_time < 3000:
