@@ -140,13 +140,10 @@ def gem_shop(player):
                     button_click_sound()
                     gshop = False
                     play_menu(player)
-                for item in shop_items:
-                    if item == "max_heart":
-                       if max_heart_button.is_clicked(mouse_pos) and player.coins >= 3:
-                            player.coins -= 3
-                            player.max_health += 1
-                            print("max heart is now set to ", player.max_health)
-                            shop_items.remove("max_heart")
+                if max_heart_button.is_clicked(mouse_pos) and player.coins >= 3 and player.max_health < 4:
+                    player.coins -= 3
+                    player.max_health += 1
+                    print("max heart is now set to ", player.max_health)
 
                     # GEM SHOP
                     # MORE BULLET IN MAG
