@@ -54,13 +54,13 @@ class Game:
                 # after player so that inventory displays overtop player
                 Inventory.inv_screen()
             if self.player.dead:
+                death_menu(self.player)
                 self.dungeon_reset()
                 self.player.health = 3
                 self.player.dead = False
                 self.player.standard_ammo = 7
                 self.player.rect.x = WIDTH / 2
                 self.player.rect.y = HEIGHT / 2
-                death_menu(self.player)
             pygame.display.update()
             self.clock.tick(FPS)
 

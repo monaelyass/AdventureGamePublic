@@ -20,15 +20,11 @@ back_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus',
 
 back2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 867, 463, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
 
-back3_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 867, 463, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
+retry_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'retry button.png'), 30, 439, 290, 114, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover retry button.png'))
 
-back4_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 867, 463, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
+shop_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'shop button.png'), 367, 439, 290, 114, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover shop button.png'))
 
-retry_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'retry button.png'), 867, 439, 290, 114, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover retry button.png'))
-
-shop_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'shop button.png'), 867, 439, 290, 114, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover shop button.png'))
-
-exit_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'exit button.png'), 867, 439, 290, 114, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover exit button.png'))
+exit_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'exit button.png'), 705, 439, 290, 114, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover exit button.png'))
 
 max_heart_button = Button(os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'), 450, 450, 28, 24, os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'))
 
@@ -77,7 +73,7 @@ def main_menu(Player):
                 if gem_shop_button.is_clicked(mouse_pos):
                     button_click_sound()
                     menu = False
-                    gem_shop(Player)
+                    gem_shop(Player, "main")
 
                 if tutorial_button.is_clicked(mouse_pos):
                     button_click_sound()
@@ -86,7 +82,7 @@ def main_menu(Player):
         pygame.display.flip()
 
 
-def gem_shop(Player):
+def gem_shop(Player, menu):
     gshop = True
     while gshop:
 
@@ -104,7 +100,10 @@ def gem_shop(Player):
                 if back2_button.is_clicked(mouse_pos):
                     button_click_sound()
                     gshop = False
-                    main_menu(Player)
+                    if menu == "main":
+                        main_menu(Player)
+                    elif menu == "death":
+                        death_menu(Player)
 
                 if max_heart_button.is_clicked(mouse_pos) and Player.coins >= 3 and Player.max_health < 4:
                     Player.coins -= 3
@@ -128,13 +127,13 @@ def tutorial(Player):
 
         display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'tutorial.png')), (1024, 576)), (0, 0))
 
-        back3_button.draw(display)
+        back2_button.draw(display)
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 sys.exit()
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                if back3_button.is_clicked(mouse_pos):
+                if back2_button.is_clicked(mouse_pos):
                     button_click_sound()
                     tut = False
                     main_menu(Player)
@@ -175,8 +174,12 @@ def death_menu(Player):
                 sys.exit()
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if exit_button.is_clicked(mouse_pos):
+                   button_click_sound()
                    sys.exit() 
                 if shop_button.is_clicked(mouse_pos):
-                    gem_shop(Player)
-                # if retry_button.is_clicked(mouse_pos):
+                    button_click_sound()
+                    gem_shop(Player, 'death')
+                if retry_button.is_clicked(mouse_pos):
+                    button_click_sound()
+                    death = False
         pygame.display.flip()
