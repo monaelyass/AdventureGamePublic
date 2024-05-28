@@ -92,13 +92,13 @@ class Rooms():
         sprites = [[room_sprites[self.room_type], [0, 0]]]
         for exits in self.room_exit:
             if exits == 'right':
-                self.right_door_rect = right_door_sprites[labyrinth[self.location[0] + 1, self.location[1]].room_type].get_rect(topright=(1024, 230))
+                self.right_door_rect = right_door_sprites[labyrinth[self.location[0] + 1, self.location[1]].room_type].get_rect(topright=(1016, 230))
                 sprites.append([right_door_sprites[labyrinth[self.location[0] + 1, self.location[1]].room_type], self.right_door_rect])
                 if self.room_type == "boss_room":
                     self.exit_rect = left_door_sprites['next_room'].get_rect(topleft=(0, 266))
                     sprites.append([left_door_sprites['next_room'], self.exit_rect])
             elif exits == 'left':
-                self.left_door_rect = left_door_sprites[labyrinth[self.location[0] - 1, self.location[1]].room_type].get_rect(topleft=(0, 230))
+                self.left_door_rect = left_door_sprites[labyrinth[self.location[0] - 1, self.location[1]].room_type].get_rect(topleft=(16, 230))
                 sprites.append([left_door_sprites[labyrinth[self.location[0] - 1, self.location[1]].room_type], self.left_door_rect])
                 if self.room_type == "boss_room":
                     self.exit_rect = right_door_sprites['next_room'].get_rect(topright=(1024, 266))
@@ -118,8 +118,8 @@ class Rooms():
             self.background = sprites
         collision_rects.append(room_borders[1].get_rect(midleft=(47.5, 39)))
         collision_rects.append(room_borders[1].get_rect(midleft=(47.5, 537)))
-        collision_rects.append(room_borders[0].get_rect(midtop=(47.5, 39)))
-        collision_rects.append(room_borders[0].get_rect(midtop=(976.5, 39)))
+        collision_rects.append(room_borders[0].get_rect(midtop=(63.5, 39)))
+        collision_rects.append(room_borders[0].get_rect(midtop=(958, 39)))
         for drops in self.items:
             sprites.append([drops.image, drops.rect])
         for enemy in self.enemies:

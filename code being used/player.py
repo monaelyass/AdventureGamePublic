@@ -290,8 +290,9 @@ class Player(pygame.sprite.Sprite):
             self.orientation = 'right'
         else:
             self.orientation = ''
-    
-    def sound_effect(self, name, sound):
+
+    @staticmethod
+    def sound_effect(name, sound):
         name = pygame.mixer.Sound(os.path.join(current_directory, 'SFX', sound))
         name.set_volume(0.5)
         name.play()
