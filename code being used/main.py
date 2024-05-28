@@ -2,11 +2,13 @@ from settings import *
 from player import Player
 from level import Level
 from inventory import *
-from menus import main_menu
+from menus import main_menu, pause, death_menu
 import sys
 
 inventory_toggle = False
 main_menu(Player)
+
+
 
 class Game:
     # setting up basic game information that will be used throughout the game
@@ -38,7 +40,7 @@ class Game:
                     pygame.mixer.music.load(os.path.join(current_directory, 'SFX', 'Main Menu New Ambiance.mp3'))
                     pygame.mixer.music.set_volume(0.5)
                     pygame.mixer.music.play(-1)
-                    main_menu(self.player)
+                    pause(self.player)
                 if event.type == pygame.KEYDOWN and event.key == pygame.K_TAB:
                     if not inventory_toggle:
                         inventory_toggle = True
@@ -47,18 +49,18 @@ class Game:
             display.blit(self.player.image, self.player.rect)
             self.player.update(self.dt)
             self.level.update(self.dt)
-
+ 
             if inventory_toggle:
                 # after player so that inventory displays overtop player
                 Inventory.inv_screen()
             if self.player.dead:
+                death_menu(self.player)
                 self.dungeon_reset()
                 self.player.health = 3
                 self.player.dead = False
                 self.player.standard_ammo = 7
                 self.player.rect.x = WIDTH / 2
                 self.player.rect.y = HEIGHT / 2
-                main_menu(self.player)
             pygame.display.update()
             self.clock.tick(FPS)
 

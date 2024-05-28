@@ -2,7 +2,6 @@ from settings import *
 from weapons import Weapon
 from inventory import *
 from animation import Animation
-from menus import play_menu
 from button import Button
 
 pygame.mixer.init()
@@ -291,11 +290,17 @@ class Player(pygame.sprite.Sprite):
         else:
             self.orientation = ''
 
-    @staticmethod
-    def sound_effect(name, sound):
+    def vol(self, button):
+        if button.is_clicked():
+            self.vol
+    
+    def sound_effect(self, name, sound):
         name = pygame.mixer.Sound(os.path.join(current_directory, 'SFX', sound))
-        name.set_volume(0.5)
+        name.set_volume(self.vol)
         name.play()
+
+    #def vol(self):
+        #return self.vol
 
     def update(self, dt):
         if self.health <= 0:
