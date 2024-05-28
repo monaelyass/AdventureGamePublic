@@ -48,49 +48,57 @@ pygame.mixer.music.play(-1)
 
 # Menu loop to check while its true, opens a new menu loop and ends this one if the next menu button is clicked
 
-def main_menu(Player):
+def main_menu(Player, type):
     menu = True
     while menu:
-
-
-        display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'titlescreennobuttons.png')), (1024, 576)), (0, 0))
         
-        # Draw buttons
-        play_button.draw(display)
-        
-        tutorial_button.draw(display)
+        if type == "Start":
+            play_button.x = 1000
+            play_button.y = 1000
+            play_button.rect.topleft = (play_button.x, play_button.y)
+            
+            display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'titlescreennobuttons.png')), (1024, 576)), (0, 0))
+            
+            # Draw buttons
+            play_button.draw(display)
+            
+            tutorial_button.draw(display)
 
-        gem_shop_button.draw(display)
+            gem_shop_button.draw(display)
 
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                sys.exit()
-            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                if play_button.is_clicked(mouse_pos):
-                    button_click_sound()
-                    menu = False
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    sys.exit()
+                if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                    if play_button.is_clicked(mouse_pos):
+                        button_click_sound()
+                        menu = False
 
-                if gem_shop_button.is_clicked(mouse_pos):
-                    button_click_sound()
-                    menu = False
-                    gem_shop(Player, "main")
+                    if gem_shop_button.is_clicked(mouse_pos):
+                        button_click_sound()
+                        menu = False
+                        gem_shop(Player, "main")
 
-                if tutorial_button.is_clicked(mouse_pos):
-                    button_click_sound()
-                    menu = False
-                    tutorial(Player)
-        pygame.display.flip()
+                    if tutorial_button.is_clicked(mouse_pos):
+                        button_click_sound()
+                        menu = False
+                        tutorial(Player)
+            pygame.display.flip()
 
 
 def gem_shop(Player, menu):
     gshop = True
     while gshop:
 
-        display.blit(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop.png')), (0, 0))
+        display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop.png')), (1024, 576)), (0, 0))
 
         back2_button.draw(display)
 
         max_heart_button.draw(display)
+        
+        display.blit(Player.font.render(f'Coins   {Player.coins:02d}', False, (255, 215, 0)), (805, 5))
+        display.blit(Player.font.render(f'Gems   {Player.gems:01d}', False, (15, 82, 186)), (680, 5))
+
 
 
         for event in pygame.event.get():
@@ -116,7 +124,7 @@ def gem_shop(Player, menu):
                     # FIRE RATE UP
                     # Reload Faster
                     # ONCE ALL gem shop upgrades made bullet turns golden
-
+        
 
         pygame.display.flip()
 

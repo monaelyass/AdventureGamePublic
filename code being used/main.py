@@ -6,7 +6,7 @@ from menus import main_menu, pause, death_menu
 import sys
 
 inventory_toggle = False
-main_menu(Player)
+main_menu(Player, "Start")
 
 
 
