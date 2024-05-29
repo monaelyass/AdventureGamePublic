@@ -14,8 +14,6 @@ resume_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus
 
 tutorial_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'tutorial button.png'), 614, 317, 392, 104, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover tutorial button.png'))
 
-gem_shop_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop button.png'), 560, 435, 445, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover gem shop button.png'))
-
 back_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 867, 463, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
 
 back2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 867, 463, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
@@ -53,37 +51,46 @@ def main_menu(Player, type):
     while menu:
         
         if type == "Start":
-            play_button.x = 1000
-            play_button.y = 1000
+        
+            play_button.x = 780
+            play_button.y = 317
             play_button.rect.topleft = (play_button.x, play_button.y)
-            
-            display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'titlescreennobuttons.png')), (1024, 576)), (0, 0))
-            
-            # Draw buttons
-            play_button.draw(display)
-            
-            tutorial_button.draw(display)
+        
+            tutorial_button.x = 614
+            tutorial_button.y = 435
+            tutorial_button.rect.topleft = (tutorial_button.x, tutorial_button.y)
 
-            gem_shop_button.draw(display)
+        if type == "Pause":
+#-----------Change the positions of the buttons so they're not visible and cannot be clicked if the menu is supposed to be pause menu.            
+        
+            play_button.x = 780
+            play_button.y = 435
+            play_button.rect.topleft = (play_button.x, play_button.y)
+        
+            tutorial_button.x = 1000
+            tutorial_button.y = 1000
+            tutorial_button.rect.topleft = (tutorial_button.x, tutorial_button.y)
 
-            for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    sys.exit()
-                if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                    if play_button.is_clicked(mouse_pos):
-                        button_click_sound()
-                        menu = False
+        display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'titlescreennobuttons.png')), (1024, 576)), (0, 0))
+        
+        # Draw buttons
+        play_button.draw(display)
+        
+        tutorial_button.draw(display)
 
-                    if gem_shop_button.is_clicked(mouse_pos):
-                        button_click_sound()
-                        menu = False
-                        gem_shop(Player, "main")
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                sys.exit()
+            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                if play_button.is_clicked(mouse_pos):
+                    button_click_sound()
+                    menu = False
 
-                    if tutorial_button.is_clicked(mouse_pos):
-                        button_click_sound()
-                        menu = False
-                        tutorial(Player)
-            pygame.display.flip()
+                if tutorial_button.is_clicked(mouse_pos):
+                    button_click_sound()
+                    menu = False
+                    tutorial(Player)
+        pygame.display.flip()
 
 
 def gem_shop(Player, menu):
@@ -145,23 +152,6 @@ def tutorial(Player):
                     button_click_sound()
                     tut = False
                     main_menu(Player)
-        pygame.display.flip()
-
-def pause(Player):
-    pause = True
-    while pause:
-        display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'titlescreennobuttons.png')), (1024, 576)), (0, 0))
-        
-        resume_button.draw(display)
-
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                sys.exit()
-            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                if resume_button.is_clicked(mouse_pos):
-                    button_click_sound()
-                    pause = False
-
         pygame.display.flip()
 
 
