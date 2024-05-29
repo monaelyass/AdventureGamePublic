@@ -12,6 +12,8 @@ play_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus',
 
 resume_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'play button.png'), 780, 435, 227, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover play button.png'))
 
+options_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'options button.png'), 100, 10, 350, 104, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover options button.png'))
+
 tutorial_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'tutorial button.png'), 614, 317, 392, 104, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover tutorial button.png'))
 
 back_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 867, 463, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
@@ -78,6 +80,8 @@ def main_menu(Player, type):
         
         tutorial_button.draw(display)
 
+        options_button.draw(display)
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 sys.exit()
@@ -90,6 +94,11 @@ def main_menu(Player, type):
                     button_click_sound()
                     menu = False
                     tutorial(Player)
+                if options_button.is_clicked(mouse_pos):
+                    button_click_sound()
+                    menu = False
+                    tutorial(Player)
+
         pygame.display.flip()
 
 
@@ -115,9 +124,7 @@ def gem_shop(Player, menu):
                 if back2_button.is_clicked(mouse_pos):
                     button_click_sound()
                     gshop = False
-                    if menu == "main":
-                        main_menu(Player)
-                    elif menu == "death":
+                    if menu == "death":
                         death_menu(Player)
 
                 if max_heart_button.is_clicked(mouse_pos) and Player.coins >= 3 and Player.max_health < 4:
@@ -151,9 +158,27 @@ def tutorial(Player):
                 if back2_button.is_clicked(mouse_pos):
                     button_click_sound()
                     tut = False
-                    main_menu(Player)
+                    main_menu(Player, "Start")
         pygame.display.flip()
 
+def options(Player):
+    options = True
+    while options:
+
+        display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'tutorial.png')), (1024, 576)), (0, 0))
+
+        back2_button.draw(display)
+
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                sys.exit()
+            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                if back2_button.is_clicked(mouse_pos):
+                    button_click_sound()
+                    options = False
+                    main_menu(Player, "Start")
+
+        pygame.display.flip()
 
 def death_menu(Player):
     death = True

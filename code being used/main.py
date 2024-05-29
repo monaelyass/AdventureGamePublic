@@ -17,7 +17,7 @@ class Game:
         display.fill("black")
         self.clock = pygame.time.Clock()
         pygame.display.set_caption("Project Labyrinth")
-        self.player = Player([WIDTH / 2, HEIGHT / 2])
+        self.player  = Player([WIDTH / 2, HEIGHT / 2])
         self.level = Level(1, self.player)
         self.dt = 0.0
 
