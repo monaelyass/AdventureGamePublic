@@ -116,7 +116,7 @@ def gem_shop(Player, menu):
     gshop = True
     while gshop:
 
-        display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'finito gemshop.png')), (1024, 576)), (0, 0))
+        display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop.png')), (1024, 576)), (0, 0))
 
         back2_button.draw(display)
 
