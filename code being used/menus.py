@@ -26,6 +26,8 @@ exit_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus',
 
 max_heart_button = Button(os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'), 450, 450, 28, 24, os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'))
 
+big_mag_button = Button(os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'), 200, 200, 28, 24, os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'))
+
 #---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 #---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 #---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -97,11 +99,13 @@ def gem_shop(Player, menu):
     gshop = True
     while gshop:
 
-        display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop.png')), (1024, 576)), (0, 0))
+        display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'finito gemshop.png')), (1024, 576)), (0, 0))
 
         back2_button.draw(display)
 
         max_heart_button.draw(display)
+
+        big_mag_button.draw(display)
         
         display.blit(Player.font.render(f'Coins   {Player.coins:02d}', False, (255, 215, 0)), (805, 5))
         display.blit(Player.font.render(f'Gems   {Player.gems:01d}', False, (15, 82, 186)), (680, 5))
@@ -124,6 +128,12 @@ def gem_shop(Player, menu):
                     Player.coins -= 3
                     Player.max_health += 1
                     print("max heart is now set to ", Player.max_health)
+
+                if big_mag_button.is_clicked(mouse_pos) and Player.coins >= 2 and Player.max_ammo <= 13:
+                    Player.coins -= 2
+                    Player.max_ammo = 13
+                    Player.ammo = 13
+                    print("huuuuuge mag to 13")
 
                     # GEM SHOP
                     # MORE BULLET IN MAG
