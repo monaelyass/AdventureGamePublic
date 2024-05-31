@@ -78,9 +78,9 @@ weapon_sprites = {'wooden_sword': pygame.image.load(os.path.join(current_directo
                   'gun': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Weapons', 'melee_radius.png')).convert_alpha()}
 
 enemy_sprites = {'testing_enemy': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Characters', 'Enemies', 'shit.png')).convert_alpha(),
-                 'boss_one': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Characters', 'Enemies', 'slime.png')),
+                 'boss_one': pygame.transform.scale_by(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Characters', 'Enemies', 'slime.png')), 3),
                  'testing_bowman': pygame.image.load(os.path.join(current_directory,'Graphics', 'Characters', 'blueguy no bg with scythe.png')).convert_alpha(),
-                 'testing_swordman': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Characters', 'Enemies', 'banana.png')).convert_alpha()}
+                 'testing_swordman': pygame.transform.scale_by(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Characters', 'Enemies', 'undead knight.png')).convert_alpha(), 2)}
 
 drops_sprites = {'heart': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Sprites', 'testing heart.png')).convert_alpha(),
                  'coin': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Sprites', 'testing coin.png')),

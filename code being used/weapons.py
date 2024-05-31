@@ -2,10 +2,14 @@ from sprites import *
 
 # weapon lists
 # weapons will have the attributes (in order): name, image, ranged/melee, attack_damage, cool_down?, start_up?, durability?
-weapon_list = {'wooden_sword': ['wooden_sword', weapon_sprites['wooden_sword'], 'melee', 1, 15],
+weapon_list = {'wooden_sword': ['wooden_sword', weapon_sprites['wooden_sword'], 'melee', 1, 75],
                'gun': ['gun', weapon_sprites['gun'], 'ranged', 1, 100],
                'none': ['none', drops_sprites['gem'], 'melee', 1, 0]}
 
+def sound_effect(name, sound):
+    name = pygame.mixer.Sound(os.path.join(current_directory, 'SFX', sound))
+    name.set_volume(0.5)
+    name.play()
 
 class Unused(pygame.sprite.Sprite):
     def __init__(self, weapon_type):
@@ -34,6 +38,8 @@ class Weapon(pygame.sprite.Sprite):
 
     # need to have looking direction while player is static. Should need for enemies because I will have them constantly moving.
     def melee_attack(self, target):
+        sound_effect("melee_slash", "melee slash.mp3")
+        self.user.attack_cooldown = self.weapon[4]
         image = pygame.transform.scale_by(pygame.image.load(
             os.path.join(current_directory, 'Graphics', 'Weapons', 'melee_radius.png')).convert_alpha(), 0.15)
         if self.user.name == "Player":
