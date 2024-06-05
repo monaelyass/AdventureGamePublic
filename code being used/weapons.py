@@ -41,7 +41,7 @@ class Weapon(pygame.sprite.Sprite):
         sound_effect("melee_slash", "melee slash.mp3")
         self.user.attack_cooldown = self.weapon[4]
         image = pygame.transform.scale_by(pygame.image.load(
-            os.path.join(current_directory, 'Graphics', 'Weapons', 'melee_radius.png')).convert_alpha(), 0.15)
+            os.path.join(current_directory, 'Graphics', 'Weapons', 'melee_radius.png')).convert_alpha(), 0.3)
         if self.user.name == "Player":
             if self.user.looking_direction == 'up':
                 image_rect = pygame.transform.rotate(image, -90).get_rect(midbottom=self.user.rect.midtop)
