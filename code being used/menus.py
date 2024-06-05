@@ -53,9 +53,9 @@ def main_menu(Player, type):
     while menu:
         
         if type == "Start":
-            play_button.x = 1000
-            play_button.y = 1000
-            play_button.rect.topleft = (play_button.x, play_button.y)
+            # play_button.x = 1000
+            # play_button.y = 1000
+            # play_button.rect.topleft = (play_button.x, play_button.y)
             
             display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'titlescreennobuttons.png')), (1024, 576)), (0, 0))
             
