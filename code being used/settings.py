@@ -1,4 +1,4 @@
-# this is the base file that has all the most important fundamental information for the game to work
+# this is the base file that has all the most important fundamental information for the game to work1024
 
 # importing libraries that need to be accessed throughout the whole game
 import pygame
