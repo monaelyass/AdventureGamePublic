@@ -1,5 +1,6 @@
 from settings import *
 from button import Button
+from weapons import *
 import sys
 
 pygame.mixer.init()
@@ -26,9 +27,15 @@ shop_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus',
 
 exit_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'exit button.png'), 705, 439, 290, 114, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover exit button.png'))
 
-max_heart_button = Button(os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'), 450, 450, 28, 24, os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'))
+max_heart_upgrade = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'maxheart upgrade.png'), 40, 175, 446, 104, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'maxheart upgrade.png'))
 
-big_mag_button = Button(os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'), 200, 200, 28, 24, os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'))
+fire_rate_upgrade = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'firerate upgrade.png'), 40, 300, 446, 104, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'firerate upgrade.png'))
+
+move_speed_upgrade = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'movespeed upgrade.png'), 40, 425, 446, 104, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'movespeed upgrade.png'))
+
+melee_size_upgrade = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'meleesize upgrade.png'), 525, 175, 446, 104, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'meleesize upgrade.png'))
+
+second_chance_upgrade = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'second chance.png'), 525, 300, 446, 104, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'second chance.png'))
 
 #---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 #---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -120,9 +127,15 @@ def gem_shop(Player, menu):
 
         back2_button.draw(display)
 
-        max_heart_button.draw(display)
+        max_heart_upgrade.draw(display)
 
-        big_mag_button.draw(display)
+        move_speed_upgrade.draw(display)
+
+        fire_rate_upgrade.draw(display)
+
+        second_chance_upgrade.draw(display)
+
+        melee_size_upgrade.draw(display)
         
         display.blit(Player.font.render(f'Coins   {Player.coins:02d}', False, (255, 215, 0)), (805, 5))
         display.blit(Player.font.render(f'Gems   {Player.gems:01d}', False, (15, 82, 186)), (680, 5))
@@ -139,16 +152,29 @@ def gem_shop(Player, menu):
                     if menu == "death":
                         death_menu(Player)
 
-                if max_heart_button.is_clicked(mouse_pos) and Player.coins >= 3 and Player.max_health < 4:
+                if max_heart_upgrade.is_clicked(mouse_pos) and Player.coins >= 3 and Player.max_health < 4:
                     Player.coins -= 3
                     Player.max_health += 1
                     print("max heart is now set to ", Player.max_health)
 
-                if big_mag_button.is_clicked(mouse_pos) and Player.coins >= 2 and Player.max_ammo <= 13:
+                if move_speed_upgrade.is_clicked(mouse_pos) and Player.speed <= 80:
                     Player.coins -= 2
-                    Player.max_ammo = 13
-                    Player.ammo = 13
-                    print("huuuuuge mag to 13")
+                    Player.speed = 95
+                    print("faster than light")
+                
+                if fire_rate_upgrade.is_clicked(mouse_pos) and Player.coins >= 3 and Player.max_health < 4:
+                    Player.coins -= 3
+                    Player.max_health += 1
+                    print("ratta tat tat")
+
+                if second_chance_upgrade.is_clicked(mouse_pos) and Player.coins >= 3 and Player.max_health < 4:
+                    Player.coins -= 3
+                    Player.max_health += 1
+                    print("live lord")
+
+                if melee_size_upgrade.is_clicked(mouse_pos):
+                    Player.coins -= 3
+                    print("wow, thats big... - Abdullah and Max in the bathroom")
 
                     # GEM SHOP
                     # MORE BULLET IN MAG
