@@ -57,7 +57,7 @@ pygame.mixer.music.play(-1)
 
 # Menu loop to check while its true, opens a new menu loop and ends this one if the next menu button is clicked
 
-def main_menu(Player, type):
+def main_menu(Player, type, Weapon):
     menu = True
     while menu:
         
@@ -119,7 +119,7 @@ def main_menu(Player, type):
         pygame.display.flip()
 
 
-def gem_shop(Player, menu):
+def gem_shop(Player, menu, Weapon):
     gshop = True
     while gshop:
 
@@ -150,7 +150,7 @@ def gem_shop(Player, menu):
                     button_click_sound()
                     gshop = False
                     if menu == "death":
-                        death_menu(Player)
+                        death_menu(Player, Weapon)
 
                 if max_heart_upgrade.is_clicked(mouse_pos) and Player.coins >= 3 and Player.max_health < 4:
                     Player.coins -= 3
@@ -174,6 +174,7 @@ def gem_shop(Player, menu):
 
                 if melee_size_upgrade.is_clicked(mouse_pos):
                     Player.coins -= 3
+                    Weapon.melee_size = 1.6
                     print("wow, thats big... - Abdullah and Max in the bathroom")
 
                     # GEM SHOP
@@ -229,7 +230,7 @@ def options(Player, type):
 
 
 
-def death_menu(Player):
+def death_menu(Player, Weapon):
     death = True
     while death:
         display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'deathscreenblur.png')), (1024, 576)), (0,0))
@@ -250,7 +251,7 @@ def death_menu(Player):
                    sys.exit() 
                 if shop_button.is_clicked(mouse_pos):
                     button_click_sound()
-                    gem_shop(Player, 'death')
+                    gem_shop(Player, 'death', Weapon)
                 if retry_button.is_clicked(mouse_pos):
                     button_click_sound()
                     death = False

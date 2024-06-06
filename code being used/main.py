@@ -4,9 +4,10 @@ from level import Level
 from inventory import *
 from menus import main_menu, death_menu
 import sys
+from weapons import *
 
 inventory_toggle = False
-main_menu(Player, "Start")
+main_menu(Player, "Start", Weapon)
 
 
 
@@ -54,7 +55,7 @@ class Game:
                 # after player so that inventory displays overtop player
                 Inventory.inv_screen()
             if self.player.dead:
-                death_menu(self.player)
+                death_menu(self.player, Weapon)
                 self.dungeon_reset()
                 self.player.health = 3
                 self.player.dead = False
