@@ -4,7 +4,7 @@ import random
 
 
 def heart_pickup(player):
-    if player.health < 4:
+    if player.health < player.max_health:
         player.health += 1
     else:
         player.coins += 10

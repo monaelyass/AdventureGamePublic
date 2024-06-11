@@ -25,7 +25,7 @@ class Labyrinth:
         self.init_labyrinth_map()
         self.init_labyrinth_path()
         self.init_labyrinth_level_rooms()
-        self.show_labyrinth()
+        # self.show_labyrinth()
 
     def init_labyrinth_map(self):
         for y in range(self.labyrinth_height):
@@ -39,14 +39,14 @@ class Labyrinth:
         # previous_location = {}
         for i in range(self.size):
             if i == 0:
-                self.room[i] = Rooms(self.level, "starting_room", self.player)
+                self.room[i] = Rooms(self.level, "starting_room", self.player, True)
                 self.labyrinth_area[4, 8] = self.room[i]
                 self.room[i].set_location([4, 8])
             else:
                 if i == self.size - 1:
-                    self.room[i] = Rooms(self.level, "boss_room", self.player)
+                    self.room[i] = Rooms(self.level, "boss_room", self.player, True)
                 else:
-                    self.room[i] = Rooms(self.level, "testing_room", self.player)
+                    self.room[i] = Rooms(self.level, "dark_room", self.player, False)
                 while True:
                     new_location = random.choice(adjacents)
                     # print(tuple(x + y for x, y in zip(self.room[i-1].get_location(), new_location)))
@@ -93,7 +93,7 @@ class Labyrinth:
                           zip(self.room[attached_room].get_location(), new_location[0]))) in self.labyrinth_area:
                     if self.labyrinth_area[self.room[attached_room].get_location()[0] + new_location[0][0],
                     self.room[attached_room].get_location()[1] + new_location[0][1]] == "":
-                        self.room[100] = Rooms(self.level, "trophy_room", self.player)
+                        self.room[100] = Rooms(self.level, "trophy_room", self.player, True)
                         self.labyrinth_area[self.room[attached_room].get_location()[0] + new_location[0][0],
                                             self.room[attached_room].get_location()[1] + new_location[0][1]] = \
                             self.room[100]

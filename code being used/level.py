@@ -55,6 +55,14 @@ class Level:
     # This function deletes every single class that was created in the previous labyrinth to eliminate lag
     def delete_labyrinth(self):
         for room in self.labyrinth.room:
+            for enemy in self.labyrinth.room[room].enemies:
+                enemy.kill()
+                attackable_rects.remove(enemy)
+                del enemy
             self.labyrinth.room[room].delete_room()
             del room
         del self.labyrinth
+
+    def reload_labyrinth(self):
+        self.delete_labyrinth()
+        self.labyrinth = Labyrinth(self.level, self.size, self.player)

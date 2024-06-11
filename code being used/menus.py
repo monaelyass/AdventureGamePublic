@@ -1,50 +1,101 @@
 from settings import *
 from button import Button
+from weapons import *
 import sys
 
+pygame.mixer.init()
 
 mouse_pos = pygame.mouse.get_pos
 
-#---------------------------Initiating all the buttons here then drawing them on the specific main menu in the menu's loop.
+#---------------------------Initiating all the buttons here then drawing them on the specific main menu in the menu's loop.-------------------------------------------------------------------------------------------------------------------------
 
-play_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'play button.png'), 29, 170, 227, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover play button.png'))
+play_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'play button.png'), 780, 100, 227, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover play button.png'))
 
-options_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'options button.png'), 29, 317, 350, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover options button.png'))
+resume_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'play button.png'), 780, 435, 227, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover play button.png'))
 
-play2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'enter the dungeons button.png'), 29, 23, 538, 198, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover enter the dungeons button.png'))
+options_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'options button.png'), 100, 10, 350, 104, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover options button.png'))
 
-gem_shop_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop button.png'), 29, 259, 445, 103, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover gem shop button.png'))
+tutorial_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'tutorial button.png'), 614, 317, 392, 104, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover tutorial button.png'))
 
-back_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 476, 475, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
+back_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 867, 463, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
 
 back2_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'back button.png'), 867, 463, 98, 83, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover back button.png'))
 
+retry_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'retry button.png'), 30, 439, 290, 114, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover retry button.png'))
 
-shop_items = {
-    "max heart": False,
-    "damage up": False,
-}
+shop_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'shop button.png'), 367, 439, 290, 114, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover shop button.png'))
+
+exit_button = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'exit button.png'), 705, 439, 290, 114, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'hover exit button.png'))
+
+max_heart_upgrade = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'maxheart upgrade.png'), 40, 175, 446, 104, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'maxheart upgrade.png'))
+
+fire_rate_upgrade = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'firerate upgrade.png'), 40, 300, 446, 104, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'firerate upgrade.png'))
+
+move_speed_upgrade = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'movespeed upgrade.png'), 40, 425, 446, 104, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'movespeed upgrade.png'))
+
+melee_size_upgrade = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'meleesize upgrade.png'), 525, 175, 446, 104, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'meleesize upgrade.png'))
+
+second_chance_upgrade = Button(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'second chance.png'), 525, 300, 446, 104, os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'second chance.png'))
+
+#---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 price = {
     "max heart": 3,   # Make it 15 cost later
-    "damage up": 5    # Make it 20 
+    "firerate_up": 5    # Make it 20 
 }
 
-max_heart_button = Button(os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'), 450, 450, 28, 24, os.path.join(current_directory, 'Graphics', 'Sprites', 'blue heart.png'))
+def button_click_sound():
+    button_click_sound = pygame.mixer.Sound(os.path.join(current_directory, 'SFX', 'Button click.mp3'))
+    button_click_sound.set_volume(0.5)
+    button_click_sound.play()
 
-bought = []
+pygame.mixer.music.load(os.path.join(current_directory, 'SFX', 'Main Menu New Ambiance.mp3'))
+pygame.mixer.music.set_volume(0.5)
+pygame.mixer.music.play(-1)
 
 # Menu loop to check while its true, opens a new menu loop and ends this one if the next menu button is clicked
 
-def main_menu(player):
+def main_menu(Player, type, Weapon):
     menu = True
     while menu:
-        # calls all the buttons in this menu
+        
+        if type == "Start":
+        
+            play_button.x = 780
+            play_button.y = 177
+            play_button.rect.topleft = (play_button.x, play_button.y)
+        
+            tutorial_button.x = 614
+            tutorial_button.y = 435
+            tutorial_button.rect.topleft = (tutorial_button.x, tutorial_button.y)
 
-        display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'main menu draft.png')), (1024, 576)), (0, 0))
+            options_button.x = 653
+            options_button.y = 307
+            options_button.rect.topleft = (options_button.x, options_button.y)
+
+        if type == "Pause":
+#-----------Change the positions of the buttons so they're not visible and cannot be clicked if the menu is supposed to be pause menu.            
+        
+            play_button.x = 780
+            play_button.y = 300
+            play_button.rect.topleft = (play_button.x, play_button.y)
+        
+            tutorial_button.x = 1000
+            tutorial_button.y = 1000
+            tutorial_button.rect.topleft = (tutorial_button.x, tutorial_button.y)
+
+            options_button.x = 653
+            options_button.y = 420
+            options_button.rect.topleft = (options_button.x, options_button.y)
+
+        display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'titlescreennobuttons.png')), (1024, 576)), (0, 0))
         
         # Draw buttons
         play_button.draw(display)
+        
+        tutorial_button.draw(display)
 
         options_button.draw(display)
 
@@ -53,71 +104,155 @@ def main_menu(player):
                 sys.exit()
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if play_button.is_clicked(mouse_pos):
+                    button_click_sound()
                     menu = False
-                    play_menu(player)
+
+                if tutorial_button.is_clicked(mouse_pos):
+                    button_click_sound()
+                    menu = False
+                    tutorial(Player)
                 if options_button.is_clicked(mouse_pos):
+                    button_click_sound()
                     menu = False
-                    options(player)
-        pygame.display.flip()
-
-
-def play_menu(player):
-    menu2 = True
-    while menu2:
-        display.blit(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'new menu2.png')),
-                     (0, 0))
-
-        play2_button.draw(display)
-
-        gem_shop_button.draw(display)
-
-        back_button.draw(display)
-
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                sys.exit()
-            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                if play2_button.is_clicked(mouse_pos):
-                    menu2 = False
-                if gem_shop_button.is_clicked(mouse_pos):
-                    menu2 = False
-                    gem_shop(player)
-                if back_button.is_clicked(mouse_pos):
-                    menu2 = False
-                    main_menu(player)
+                    options(Player, type) 
 
         pygame.display.flip()
 
 
-def gem_shop(player):
+def gem_shop(Player, menu, Weapon):
     gshop = True
     while gshop:
-        display.blit(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop.png')), (0, 0))
+
+        display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop.png')), (1024, 576)), (0, 0))
 
         back2_button.draw(display)
 
-        max_heart_button.draw(display)
+        max_heart_upgrade.draw(display)
+
+        move_speed_upgrade.draw(display)
+
+        fire_rate_upgrade.draw(display)
+
+        second_chance_upgrade.draw(display)
+
+        melee_size_upgrade.draw(display)
+        
+        display.blit(Player.font.render(f'Coins   {Player.coins:02d}', False, (255, 215, 0)), (805, 5))
+        display.blit(Player.font.render(f'Gems   {Player.gems:01d}', False, (15, 82, 186)), (680, 5))
+
+
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 sys.exit()
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if back2_button.is_clicked(mouse_pos):
+                    button_click_sound()
                     gshop = False
-                    play_menu(player)
-                if max_heart_button.is_clicked(mouse_pos) and player.coins >= 3:
-                    player.coins -= 3
-                    player.max_health += 1
-                    print(player.max_health)
+                    if menu == "death":
+                        death_menu(Player, Weapon)
 
+                if max_heart_upgrade.is_clicked(mouse_pos) and Player.coins >= 3 and Player.max_health < 4:
+                    Player.coins -= 3
+                    Player.max_health += 1
+                    print("max heart is now set to ", Player.max_health)
 
+                if move_speed_upgrade.is_clicked(mouse_pos) and Player.speed <= 80:
+                    Player.coins -= 2
+                    Player.speed = 95
+                    print("faster than light")
+                
+                if fire_rate_upgrade.is_clicked(mouse_pos) and Player.coins >= 3 and Player.max_health < 4:
+                    Player.coins -= 3
+                    Player.max_health += 1
+                    print("ratta tat tat")
+
+                if second_chance_upgrade.is_clicked(mouse_pos) and Player.coins >= 3 and Player.max_health < 4:
+                    Player.coins -= 3
+                    Player.max_health += 1
+                    print("live lord")
+
+                if melee_size_upgrade.is_clicked(mouse_pos):
+                    Player.coins -= 3
+                    Weapon.melee_size = 1.6
+                    print("wow, thats big... - Abdullah and Max in the bathroom")
+
+                    # GEM SHOP
+                    # MORE BULLET IN MAG
+                    # SPEED UP WHOOT
+                    # FIRE RATE UP
+                    # Reload Faster
+                    # ONCE ALL gem shop upgrades made bullet turns golden
+        
+
+        pygame.display.flip()
+        
+
+def tutorial(Player):
+    tut = True
+    while tut:
+
+        display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'tutorial.png')), (1024, 576)), (0, 0))
+
+        back2_button.draw(display)
+
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                sys.exit()
+            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                if back2_button.is_clicked(mouse_pos):
+                    button_click_sound()
+                    tut = False
+                    main_menu(Player, "Start")
+        pygame.display.flip()
+
+def options(Player, type):
+    options = True
+    while options:
+
+        display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'options menu.png')), (1024, 576)), (0, 0))
+
+        back2_button.draw(display)
+
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                sys.exit()
+            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                if back2_button.is_clicked(mouse_pos):
+                    button_click_sound()
+                    options = False
+                    if type == "Pause":
+                        main_menu(Player, "Pause")
+                    if type == "Start":
+                        main_menu(Player, "Start")
 
         pygame.display.flip()
 
 
-def options():
-    pass
+
+def death_menu(Player, Weapon):
+    death = True
+    while death:
+        display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'deathscreenblur.png')), (1024, 576)), (0,0))
+
+        retry_button.draw(display)
+
+        shop_button.draw(display)
+
+        exit_button.draw(display)
 
 
-def tutorial():
-    pass
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                sys.exit()
+            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                if exit_button.is_clicked(mouse_pos):
+                   button_click_sound()
+                   sys.exit() 
+                if shop_button.is_clicked(mouse_pos):
+                    button_click_sound()
+                    gem_shop(Player, 'death', Weapon)
+                if retry_button.is_clicked(mouse_pos):
+                    button_click_sound()
+                    death = False
+        pygame.display.flip()
