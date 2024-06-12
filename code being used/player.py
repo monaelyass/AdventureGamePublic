@@ -37,7 +37,7 @@ class Player(pygame.sprite.Sprite):
             os.path.join(current_directory, 'Graphics', 'Sprites', 'testing heart.png')).convert_alpha()
         self.armour = False
         self.bullets = pygame.sprite.Group()
-        self.coins = 00000
+        self.coins = 0000
         self.gems = 00
         self.font = pygame.font.Font('ArcadeClassic.ttf', 30)
         self.melee_hit = False
@@ -53,8 +53,17 @@ class Player(pygame.sprite.Sprite):
         self.max_health = 3
         self.reload_sound = True
         self.weapon_switch = 0
+        self.life = 1
+        self.chance = 1
         self.firerate_upgrade = False
-        self.melee_upgrade = False
+        self.melee_upgrade = False 
+
+#   It is a pity system. If you get 500 coins it will automatically turn into one gem.
+    def coin_to_gem(self):
+        if self.coins >= 500:
+            self.gems += 1
+            self.coins -= 500
+        
 
     def hit(self):
         self.loss_health()
@@ -322,11 +331,22 @@ class Player(pygame.sprite.Sprite):
     #def vol(self):
         #return self.vol
 
+  
     def update(self, dt):
-        if self.health <= 0:
+        # If the second chance is bought from the gem shop, it will check if you have a second chance.
+        if self.health <= 0 and self.life == 2:
+            self.health = 3
+            self.life -= 1
+            
+        if self.health <= 0 and self.life == 1:
             self.dead = True
         self.input()
         self.move(dt)
+        
+
+        self.coin_to_gem()
+
+
         # self.is_shooting()
 
         #self.go_through_list_right()
