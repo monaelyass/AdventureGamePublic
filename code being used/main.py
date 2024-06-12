@@ -4,9 +4,10 @@ from level import Level
 from inventory import *
 from menus import main_menu, death_menu
 import sys
+from weapons import *
 
 inventory_toggle = False
-main_menu(Player, "Start")
+main_menu(Player, "Start", Weapon)
 
 
 
