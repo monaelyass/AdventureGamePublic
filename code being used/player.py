@@ -55,12 +55,15 @@ class Player(pygame.sprite.Sprite):
         self.weapon_switch = 0
         self.life = 1
         self.chance = 1
+        self.firerate_upgrade = False
+        self.melee_upgrade = False 
 
 #   It is a pity system. If you get 500 coins it will automatically turn into one gem.
     def coin_to_gem(self):
         if self.coins >= 500:
             self.gems += 1
             self.coins -= 500
+        
 
     def hit(self):
         self.loss_health()
@@ -115,9 +118,27 @@ class Player(pygame.sprite.Sprite):
         if key[pygame.K_LSHIFT] and self.weapon_switch <= 0:
             self.weapon_switch = 50
             if self.current_weapon.weapon_name == 'wooden_sword':
-                self.current_weapon = Weapon(self, self.rect.x, self.rect.y, 'gun')
+                if self.firerate_upgrade:
+                    print("fdsa")
+                    self.current_weapon = Weapon(self,self.rect.x, self.rect.y, 'upgraded_gun')
+                else:
+                    self.current_weapon = Weapon(self, self.rect.x, self.rect.y, 'gun')
             elif self.current_weapon.weapon_name == 'gun':
-                self.current_weapon = Weapon(self, self.rect.x, self.rect.y, 'wooden_sword')
+                if self.melee_upgrade:
+                    self.current_weapon = Weapon(self, self.rect.x, self.rect.y, 'upgraded_sword')
+                else:
+                    self.current_weapon = Weapon(self, self.rect.x, self.rect.y, 'wooden_sword')
+            elif self.current_weapon.weapon_name == 'upgraded_gun':
+                if self.melee_upgrade:
+                    self.current_weapon = Weapon(self, self.rect.x, self.rect.y, 'upgraded_sword')
+                else:
+                    self.current_weapon = Weapon(self, self.rect.x, self.rect.y, 'wooden_sword')
+            elif self.current_weapon.weapon_name == 'upgraded_sword':
+                if self.firerate_upgrade:
+                    print("fdsa")
+                    self.current_weapon = Weapon(self,self.rect.x, self.rect.y, 'upgraded_gun')
+                else:
+                    self.current_weapon = Weapon(self, self.rect.x, self.rect.y, 'gun')
 
     # def melee(self):
     #     if self.melee_hit == True and self.melee_cooldown == 0:
@@ -304,7 +325,7 @@ class Player(pygame.sprite.Sprite):
     
     def sound_effect(self, name, sound):
         name = pygame.mixer.Sound(os.path.join(current_directory, 'SFX', sound))
-        name.set_volume(self.vol)
+        name.set_volume(0.5)
         name.play()
 
     #def vol(self):

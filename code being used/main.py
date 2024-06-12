@@ -7,7 +7,7 @@ import sys
 from weapons import *
 
 inventory_toggle = False
-main_menu(Player, "Start", Weapon)
+main_menu(Player, "Start")
 
 
 
