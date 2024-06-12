@@ -57,6 +57,7 @@ class Player(pygame.sprite.Sprite):
         self.chance = 1
         self.firerate_upgrade = False
         self.melee_upgrade = False 
+        self.second_life = True
 
 #   It is a pity system. If you get 500 coins it will automatically turn into one gem.
     def coin_to_gem(self):
@@ -64,7 +65,6 @@ class Player(pygame.sprite.Sprite):
             self.gems += 1
             self.coins -= 500
         
-
     def hit(self):
         self.loss_health()
 

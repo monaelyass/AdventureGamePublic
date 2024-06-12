@@ -6,7 +6,7 @@ weapon_list = {'wooden_sword': ['wooden_sword', weapon_sprites['wooden_sword'], 
                'upgraded_sword': ['upgraded_sword', weapon_sprites['wooden_sword'], 'melee', 1, 75, 0.3],
                'gun': ['gun', weapon_sprites['gun'], 'ranged', 1, 100],
                'none': ['none', drops_sprites['gem'], 'melee', 1, 0],
-               'upgraded_gun': ['upgraded_gun', weapon_sprites['gun'], 'ranged', 1, 50]}
+               'upgraded_gun': ['upgraded_gun', weapon_sprites['gun'], 'ranged', 1, 40]}
 
 def sound_effect(name, sound):
     name = pygame.mixer.Sound(os.path.join(current_directory, 'SFX', sound))
@@ -109,6 +109,7 @@ class Weapon(pygame.sprite.Sprite):
         # cool down too
 
     def ranged_attack(self, target):
+        sound_effect("gun_sound", "Gun sound.mp3")
         angle = math.atan2(target[1] - self.user.rect.centery,
                            target[0] - self.user.rect.centerx)  # gets the angle of the mouse
         bullet = Bullet(self.rect.centerx, self.rect.centery, self.user)
