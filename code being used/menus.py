@@ -137,14 +137,13 @@ def gem_shop(Player, menu):
 
         melee_size_upgrade.draw(display)
         
-        display.blit(Player.font.render(f'Coins   {Player.coins:02d}', False, (255, 215, 0)), (805, 5))
-        display.blit(Player.font.render(f'Gems   {Player.gems:01d}', False, (15, 82, 186)), (680, 5))
-
+        display.blit(Player.font.render(f'Gems   {Player.gems:01d}', False, (15, 82, 186)), (890, 10))
 
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 sys.exit()
+                
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if back2_button.is_clicked(mouse_pos):
                     button_click_sound()
@@ -167,20 +166,16 @@ def gem_shop(Player, menu):
                     Player.max_health += 1
                     print("ratta tat tat")
 
-                if second_chance_upgrade.is_clicked(mouse_pos) and Player.coins >= 3 and Player.max_health < 4:
+                if second_chance_upgrade.is_clicked(mouse_pos) and Player.coins >= 3 and Player.chance < 2:
                     Player.coins -= 3
-                    Player.max_health += 1
+                    Player.life += 1
+                    Player.chance = 2
                     print("live lord")
 
-                if melee_size_upgrade.is_clicked(mouse_pos):
+                if melee_size_upgrade.is_clicked(mouse_pos) and Player.coins >= 3:
                     Player.coins -= 3
                     print("wow, thats big... - Abdullah and Max in the bathroom")
 
-                    # GEM SHOP
-                    # MORE BULLET IN MAG
-                    # SPEED UP WHOOT
-                    # FIRE RATE UP
-                    # Reload Faster
                     # ONCE ALL gem shop upgrades made bullet turns golden
         
 
@@ -196,8 +191,10 @@ def tutorial(Player):
         back2_button.draw(display)
 
         for event in pygame.event.get():
+            
             if event.type == pygame.QUIT:
                 sys.exit()
+
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if back2_button.is_clicked(mouse_pos):
                     button_click_sound()
@@ -216,17 +213,20 @@ def options(Player, type):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 sys.exit()
+
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if back2_button.is_clicked(mouse_pos):
+
                     button_click_sound()
                     options = False
+
                     if type == "Pause":
                         main_menu(Player, "Pause")
+
                     if type == "Start":
                         main_menu(Player, "Start")
 
         pygame.display.flip()
-
 
 
 def death_menu(Player):

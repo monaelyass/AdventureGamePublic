@@ -53,7 +53,7 @@ class Game:
             if inventory_toggle:
                 # after player so that inventory displays overtop player
                 Inventory.inv_screen()
-            if self.player.dead:
+            if self.player.dead and self.player.life == 1:
                 death_menu(self.player)
                 self.dungeon_reset()
                 self.player.health = 3
