@@ -119,7 +119,6 @@ class Player(pygame.sprite.Sprite):
             self.weapon_switch = 50
             if self.current_weapon.weapon_name == 'wooden_sword':
                 if self.firerate_upgrade:
-                    print("fdsa")
                     self.current_weapon = Weapon(self,self.rect.x, self.rect.y, 'upgraded_gun')
                 else:
                     self.current_weapon = Weapon(self, self.rect.x, self.rect.y, 'gun')
@@ -135,7 +134,6 @@ class Player(pygame.sprite.Sprite):
                     self.current_weapon = Weapon(self, self.rect.x, self.rect.y, 'wooden_sword')
             elif self.current_weapon.weapon_name == 'upgraded_sword':
                 if self.firerate_upgrade:
-                    print("fdsa")
                     self.current_weapon = Weapon(self,self.rect.x, self.rect.y, 'upgraded_gun')
                 else:
                     self.current_weapon = Weapon(self, self.rect.x, self.rect.y, 'gun')
@@ -391,4 +389,13 @@ class Player(pygame.sprite.Sprite):
             display.blit(self.font.render(f'Ammo     {self.ammo:02d}', False, (255, 255, 125)), (200, 5))
         if self.ammo == 0:
             display.blit(self.font.render(f'Reloading', False, (255, 255, 255)), (200, 5))
+        if self.current_weapon.weapon_name == "wooden_sword":
+            display.blit(self.font.render(f'wooden  sword', False, (255, 255, 255)), (805, 550))
+        if self.current_weapon.weapon_name == "gun":
+            display.blit(self.font.render(f'hand  gun', False, (255, 255, 255)), (805, 550))
+        if self.current_weapon.weapon_name == "upgraded_sword":
+            display.blit(self.font.render(f'long  blade', False, (255, 255, 255)), (805, 550))
+        if self.current_weapon.weapon_name == "upgraded_gun":
+            display.blit(self.font.render(f'Striker', False, (255, 255, 255)), (805, 550))
+        
 
