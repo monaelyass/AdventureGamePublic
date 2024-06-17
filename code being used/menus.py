@@ -180,13 +180,13 @@ def gem_shop(Player, menu):
                     Player.coins -= 3
                     Player.life += 1
                     Player.chance = 2
-                    print("live lord")
+                    print("Back again")
 
                 if melee_size_upgrade.is_clicked(mouse_pos) and Player.melee_upgrade == False:
                     upgrade_sound()
                     Player.melee_upgrade = True
                     Player.coins -= 3
-                    print("wow, thats big... - Abdullah and Max in the bathroom")
+                    print("bigger sword")
 
                     # ONCE ALL gem shop upgrades made bullet turns golden
         
