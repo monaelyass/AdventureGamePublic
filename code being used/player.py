@@ -23,7 +23,7 @@ class Player(pygame.sprite.Sprite):
         self.rect = self.image.get_rect(topleft = self.pos)
         self.direction = pygame.math.Vector2()
         self.animation = Animation()
-        self.speed = 80
+        self.speed = 160
         self.orientation = ''
         # the getting of the weapon is all wrong it should be done through the weapon class
         self.weapon_list = ['wooden_sword', 'gun']

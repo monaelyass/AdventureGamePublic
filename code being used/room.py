@@ -25,7 +25,8 @@ def get_random_y():
     return random.randint(-200, 200)
 
 room_types = {1: 'dark_room',
-              2: 'dark_green_room'}
+              2: 'dark_green_room',
+              3: 'dark_sandstone_room'}
 
 # class for managing the rooms themselves and what spawn within them
 class Rooms():
