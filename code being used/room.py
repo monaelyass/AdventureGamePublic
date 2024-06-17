@@ -66,13 +66,13 @@ class Rooms():
     def get_enemy_spawn_location(self):
         spawn_location = [WIDTH/2, HEIGHT/2]
         if self.room_exit[0] == 'right':
-            spawn_location = [100, HEIGHT/2 + get_random_y()]
+            spawn_location = [150, HEIGHT/2 + get_random_y()]
         elif self.room_exit[0] == 'left':
-            spawn_location = [924, HEIGHT/2 + get_random_y()]
+            spawn_location = [874, HEIGHT/2 + get_random_y()]
         elif self.room_exit[0] == 'up':
-            spawn_location = [WIDTH/2 + get_random_x(), 495]
+            spawn_location = [WIDTH/2 + get_random_x(), 445]
         elif self.room_exit[0] == 'down':
-            spawn_location = [WIDTH/2 + get_random_x(), 50]
+            spawn_location = [WIDTH/2 + get_random_x(), 100]
         return spawn_location
 
     def enemy_spawn(self):
