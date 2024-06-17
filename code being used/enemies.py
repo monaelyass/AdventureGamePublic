@@ -11,7 +11,7 @@ which_enemies = {'starting_room': [],
                  'testing_room': ['testing_enemy', 'testing_enemy'],
                  'trophy_room': [],
                  'dark_room': ['testing_enemy'],
-                 'dark_green_room': ['testing_swordman']
+                 'dark_green_room': []
                  }
 
 which_weapon = {'testing_enemy': 'none',
