@@ -2,9 +2,11 @@ from sprites import *
 
 # weapon lists
 # weapons will have the attributes (in order): name, image, ranged/melee, attack_damage, cool_down?, start_up?, durability?
-weapon_list = {'wooden_sword': ['wooden_sword', weapon_sprites['wooden_sword'], 'melee', 1, 75],
+weapon_list = {'wooden_sword': ['wooden_sword', weapon_sprites['wooden_sword'], 'melee', 1, 75, 0.15],
+               'upgraded_sword': ['upgraded_sword', weapon_sprites['wooden_sword'], 'melee', 1, 75, 0.3],
                'gun': ['gun', weapon_sprites['gun'], 'ranged', 1, 100],
-               'none': ['none', drops_sprites['gem'], 'melee', 1, 0]}
+               'none': ['none', drops_sprites['gem'], 'melee', 1, 0],
+               'upgraded_gun': ['upgraded_gun', weapon_sprites['gun'], 'ranged', 1, 35]}
 
 def sound_effect(name, sound):
     name = pygame.mixer.Sound(os.path.join(current_directory, 'SFX', sound))
@@ -31,9 +33,9 @@ class Weapon(pygame.sprite.Sprite):
         self.bullets = pygame.sprite.Group()
 
     def attack(self, target):
-        if self.weapon[0] == "wooden_sword":
+        if self.weapon[2] == "melee":
             self.melee_attack(target)
-        if self.weapon[0] == "gun":
+        if self.weapon[2] == "ranged":
             self.ranged_attack(target)
 
     # need to have looking direction while player is static. Should need for enemies because I will have them constantly moving.
@@ -41,7 +43,7 @@ class Weapon(pygame.sprite.Sprite):
         sound_effect("melee_slash", "melee slash.mp3")
         self.user.attack_cooldown = self.weapon[4]
         image = pygame.transform.scale_by(pygame.image.load(
-            os.path.join(current_directory, 'Graphics', 'Weapons', 'melee_radius.png')).convert_alpha(), 0.3)
+            os.path.join(current_directory, 'Graphics', 'Weapons', 'melee_radius.png')).convert_alpha(), self.weapon[5])
         if self.user.name == "Player":
             if self.user.looking_direction == 'up':
                 image_rect = pygame.transform.rotate(image, -90).get_rect(midbottom=self.user.rect.midtop)
@@ -68,7 +70,6 @@ class Weapon(pygame.sprite.Sprite):
                 if image_rect.colliderect(objects.rect):
                     objects.hit()
         else:
-            print(self.user.direction)
             if abs(self.user.direction[1]) >= abs(self.user.direction[0]):
                 if self.user.direction[1] >= 0:
                     looking_direction = "down"
@@ -108,6 +109,7 @@ class Weapon(pygame.sprite.Sprite):
         # cool down too
 
     def ranged_attack(self, target):
+        sound_effect("gun_sound", "Gun sound.mp3")
         angle = math.atan2(target[1] - self.user.rect.centery,
                            target[0] - self.user.rect.centerx)  # gets the angle of the mouse
         bullet = Bullet(self.rect.centerx, self.rect.centery, self.user)
@@ -144,7 +146,6 @@ class Bullet(pygame.sprite.Sprite):
 
     def bullet_kill(self, player):
         if self.shooter == player:
-            print(self.rect)
             me = self
             for objects in attackable_rects:
                 if me.rect.colliderect(objects.rect):

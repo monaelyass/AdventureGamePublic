@@ -3,18 +3,28 @@ from sprites import drops_sprites
 import random
 
 
+def sound_effect(name, sound):
+    name = pygame.mixer.Sound(os.path.join(current_directory, 'SFX', sound))
+    name.set_volume(0.5)
+    name.play()
+
+
 def heart_pickup(player):
     if player.health < player.max_health:
+        sound_effect("heart pickup", "Pilot heart pickup.mp3")
         player.health += 1
     else:
+        sound_effect("item pickup", "Point pickup.mp3")
         player.coins += 10
 
 
 def coin_pickup(player):
+    sound_effect("item pickup", "Point pickup.mp3")
     player.coins += 50
 
 
 def gem_pickup(player):
+    sound_effect("item pickup", "Point pickup.mp3")
     player.gems += 1
 
 

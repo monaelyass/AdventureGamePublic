@@ -51,6 +51,11 @@ def button_click_sound():
     button_click_sound.set_volume(0.5)
     button_click_sound.play()
 
+def upgrade_sound():
+    upgrade_sound = pygame.mixer.Sound(os.path.join(current_directory, 'SFX', 'Upgrade sound.mp3'))
+    upgrade_sound.set_volume(1)
+    upgrade_sound.play()
+
 pygame.mixer.music.load(os.path.join(current_directory, 'SFX', 'Main Menu New Ambiance.mp3'))
 pygame.mixer.music.set_volume(0.5)
 pygame.mixer.music.play(-1)
@@ -137,14 +142,13 @@ def gem_shop(Player, menu):
 
         melee_size_upgrade.draw(display)
         
-        display.blit(Player.font.render(f'Coins   {Player.coins:02d}', False, (255, 215, 0)), (805, 5))
-        display.blit(Player.font.render(f'Gems   {Player.gems:01d}', False, (15, 82, 186)), (680, 5))
-
+        display.blit(Player.font.render(f'Gems   {Player.gems:01d}', False, (15, 82, 186)), (890, 10))
 
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 sys.exit()
+                
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if back2_button.is_clicked(mouse_pos):
                     button_click_sound()
@@ -153,34 +157,37 @@ def gem_shop(Player, menu):
                         death_menu(Player)
 
                 if max_heart_upgrade.is_clicked(mouse_pos) and Player.coins >= 3 and Player.max_health < 4:
+                    upgrade_sound()
                     Player.coins -= 3
                     Player.max_health += 1
                     print("max heart is now set to ", Player.max_health)
 
                 if move_speed_upgrade.is_clicked(mouse_pos) and Player.speed <= 80:
+                    upgrade_sound()
                     Player.coins -= 2
                     Player.speed = 95
                     print("faster than light")
                 
-                if fire_rate_upgrade.is_clicked(mouse_pos) and Player.coins >= 3 and Player.max_health < 4:
+                if fire_rate_upgrade.is_clicked(mouse_pos) and Player.firerate_upgrade == False:
+                    upgrade_sound()
+                    Player.firerate_upgrade = True
                     Player.coins -= 3
-                    Player.max_health += 1
                     print("ratta tat tat")
 
-                if second_chance_upgrade.is_clicked(mouse_pos) and Player.coins >= 3 and Player.max_health < 4:
+                if second_chance_upgrade.is_clicked(mouse_pos) and Player.second_life == True:
+                    Player.second_life = False
+                    upgrade_sound()
                     Player.coins -= 3
-                    Player.max_health += 1
+                    Player.life += 1
+                    Player.chance = 2
                     print("live lord")
 
-                if melee_size_upgrade.is_clicked(mouse_pos):
+                if melee_size_upgrade.is_clicked(mouse_pos) and Player.melee_upgrade == False:
+                    upgrade_sound()
+                    Player.melee_upgrade = True
                     Player.coins -= 3
                     print("wow, thats big... - Abdullah and Max in the bathroom")
 
-                    # GEM SHOP
-                    # MORE BULLET IN MAG
-                    # SPEED UP WHOOT
-                    # FIRE RATE UP
-                    # Reload Faster
                     # ONCE ALL gem shop upgrades made bullet turns golden
         
 
@@ -196,8 +203,10 @@ def tutorial(Player):
         back2_button.draw(display)
 
         for event in pygame.event.get():
+            
             if event.type == pygame.QUIT:
                 sys.exit()
+
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if back2_button.is_clicked(mouse_pos):
                     button_click_sound()
@@ -216,17 +225,20 @@ def options(Player, type):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 sys.exit()
+
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if back2_button.is_clicked(mouse_pos):
+
                     button_click_sound()
                     options = False
+
                     if type == "Pause":
                         main_menu(Player, "Pause")
+
                     if type == "Start":
                         main_menu(Player, "Start")
 
         pygame.display.flip()
-
 
 
 def death_menu(Player):

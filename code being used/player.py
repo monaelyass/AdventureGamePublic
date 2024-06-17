@@ -37,7 +37,7 @@ class Player(pygame.sprite.Sprite):
             os.path.join(current_directory, 'Graphics', 'Sprites', 'testing heart.png')).convert_alpha()
         self.armour = False
         self.bullets = pygame.sprite.Group()
-        self.coins = 00000
+        self.coins = 0000
         self.gems = 00
         self.font = pygame.font.Font('ArcadeClassic.ttf', 30)
         self.melee_hit = False
@@ -53,7 +53,18 @@ class Player(pygame.sprite.Sprite):
         self.max_health = 3
         self.reload_sound = True
         self.weapon_switch = 0
+        self.life = 1
+        self.chance = 1
+        self.firerate_upgrade = False
+        self.melee_upgrade = False 
+        self.second_life = True
 
+#   It is a pity system. If you get 500 coins it will automatically turn into one gem.
+    def coin_to_gem(self):
+        if self.coins >= 500:
+            self.gems += 1
+            self.coins -= 500
+        
     def hit(self):
         self.loss_health()
 
@@ -107,9 +118,25 @@ class Player(pygame.sprite.Sprite):
         if key[pygame.K_LSHIFT] and self.weapon_switch <= 0:
             self.weapon_switch = 50
             if self.current_weapon.weapon_name == 'wooden_sword':
-                self.current_weapon = Weapon(self, self.rect.x, self.rect.y, 'gun')
+                if self.firerate_upgrade:
+                    self.current_weapon = Weapon(self,self.rect.x, self.rect.y, 'upgraded_gun')
+                else:
+                    self.current_weapon = Weapon(self, self.rect.x, self.rect.y, 'gun')
             elif self.current_weapon.weapon_name == 'gun':
-                self.current_weapon = Weapon(self, self.rect.x, self.rect.y, 'wooden_sword')
+                if self.melee_upgrade:
+                    self.current_weapon = Weapon(self, self.rect.x, self.rect.y, 'upgraded_sword')
+                else:
+                    self.current_weapon = Weapon(self, self.rect.x, self.rect.y, 'wooden_sword')
+            elif self.current_weapon.weapon_name == 'upgraded_gun':
+                if self.melee_upgrade:
+                    self.current_weapon = Weapon(self, self.rect.x, self.rect.y, 'upgraded_sword')
+                else:
+                    self.current_weapon = Weapon(self, self.rect.x, self.rect.y, 'wooden_sword')
+            elif self.current_weapon.weapon_name == 'upgraded_sword':
+                if self.firerate_upgrade:
+                    self.current_weapon = Weapon(self,self.rect.x, self.rect.y, 'upgraded_gun')
+                else:
+                    self.current_weapon = Weapon(self, self.rect.x, self.rect.y, 'gun')
 
     # def melee(self):
     #     if self.melee_hit == True and self.melee_cooldown == 0:
@@ -296,17 +323,28 @@ class Player(pygame.sprite.Sprite):
     
     def sound_effect(self, name, sound):
         name = pygame.mixer.Sound(os.path.join(current_directory, 'SFX', sound))
-        name.set_volume(self.vol)
+        name.set_volume(0.5)
         name.play()
 
     #def vol(self):
         #return self.vol
 
+  
     def update(self, dt):
-        if self.health <= 0:
+        # If the second chance is bought from the gem shop, it will check if you have a second chance.
+        if self.health <= 0 and self.life == 2:
+            self.health = 3
+            self.life -= 1
+            
+        if self.health <= 0 and self.life == 1:
             self.dead = True
         self.input()
         self.move(dt)
+        
+
+        self.coin_to_gem()
+
+
         # self.is_shooting()
 
         #self.go_through_list_right()
@@ -351,4 +389,13 @@ class Player(pygame.sprite.Sprite):
             display.blit(self.font.render(f'Ammo     {self.ammo:02d}', False, (255, 255, 125)), (200, 5))
         if self.ammo == 0:
             display.blit(self.font.render(f'Reloading', False, (255, 255, 255)), (200, 5))
+        if self.current_weapon.weapon_name == "wooden_sword":
+            display.blit(self.font.render(f'wooden  sword', False, (255, 255, 255)), (805, 550))
+        if self.current_weapon.weapon_name == "gun":
+            display.blit(self.font.render(f'hand  gun', False, (255, 255, 255)), (805, 550))
+        if self.current_weapon.weapon_name == "upgraded_sword":
+            display.blit(self.font.render(f'long  blade', False, (255, 255, 255)), (805, 550))
+        if self.current_weapon.weapon_name == "upgraded_gun":
+            display.blit(self.font.render(f'Striker', False, (255, 255, 255)), (805, 550))
+        
 
