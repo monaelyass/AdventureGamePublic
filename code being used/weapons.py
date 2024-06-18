@@ -3,8 +3,8 @@ from sprites import *
 # weapon lists
 # weapons will have the attributes (in order): name, image, ranged/melee, attack_damage, cool_down?, start_up?, durability?
 weapon_list = {'wooden_sword': ['wooden_sword', weapon_sprites['wooden_sword'], 'melee', 1, 75, 0.15],
-               'upgraded_sword': ['upgraded_sword', weapon_sprites['wooden_sword'], 'melee', 1, 75, 0.3],
-               'gun': ['gun', weapon_sprites['gun'], 'ranged', 1, 100],
+               'upgraded_sword': ['upgraded_sword', weapon_sprites['wooden_sword'], 'melee', 1, 75, 0.23],
+               'gun': ['gun', weapon_sprites['gun'], 'ranged', 1, 80],
                'none': ['none', drops_sprites['gem'], 'melee', 1, 0],
                'upgraded_gun': ['upgraded_gun', weapon_sprites['gun'], 'ranged', 1, 40]}
 
