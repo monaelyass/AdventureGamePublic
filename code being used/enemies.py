@@ -7,12 +7,14 @@ from weapons import Weapon
 # list of what rooms and what levels have what enemies:
 
 which_enemies = {'starting_room': [],
-                 'boss_room': [],
+                 'boss_room': ['boss_one'],
                  'testing_room': [],
                  'trophy_room': [],
-                 'dark_room': ['testing_bowman'],
-                 'dark_green_room': [],
-                 'dark_sandstone_room': []
+                 'dark_room': ['testing_enemy'],
+                 'dark_green_room': ['testing_bowman', 'testing_bowman'],
+                 'dark_sandstone_room': ['testing_enemy', 'testing_bowman'],
+                 'boss_two': ['testing_swordman'],
+                 'boss_three': []
                  }
 
 which_weapon = {'testing_enemy': 'none',
@@ -25,7 +27,7 @@ which_weapon = {'testing_enemy': 'none',
 enemy_behaviour = {'testing_enemy': [[100, 150], 'weapon place holder', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100], [90, 100], 65, 2],
                    'boss_one': [[200, 300], 'weapon place holder', 300, ['heart', 'coin', 'gem'], [33, 66, 100], [20, 60], 90, 3],
                    'testing_bowman': [[50, 10000], 'gun', 300, ['none', 'heart', 'coin', 'gem'], [40, 74, 98, 100], [90, 100], 90, 2],
-                   'testing_swordman': [[160, 200], 'wooden_sword', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100], [90, 100], 75, 2]}
+                   'testing_swordman': [[160, 200], 'wooden_sword', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100], [90, 100], 90, 3]}
 # which attack they use will be based on enemy type and weapon ig, but type and weapon are directly the same
 
 # I need to make the enemy attack once in ideal range.

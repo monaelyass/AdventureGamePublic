@@ -9,8 +9,6 @@ from weapons import *
 inventory_toggle = False
 main_menu(Player)
 
-
-
 class Game:
     # setting up basic game information that will be used throughout the game
     def __init__(self):
@@ -19,7 +17,7 @@ class Game:
         self.clock = pygame.time.Clock()
         pygame.display.set_caption("Project Labyrinth")
         self.player  = Player([WIDTH / 2, HEIGHT / 2])
-        self.level = Level(1, self.player)
+        self.level = Level(2, self.player)
         self.dt = 0.0
 
     def dungeon_reset(self):
@@ -50,7 +48,7 @@ class Game:
             display.blit(self.player.image, self.player.rect)
             self.player.update(self.dt)
             self.level.update(self.dt)
- 
+
             if inventory_toggle:
                 # after player so that inventory displays overtop player
                 Inventory.inv_screen()

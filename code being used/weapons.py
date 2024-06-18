@@ -146,6 +146,7 @@ class Bullet(pygame.sprite.Sprite):
 
     def bullet_kill(self, player):
         if self.shooter == player:
+            print(self)
             me = self
             for objects in attackable_rects:
                 if me.rect.colliderect(objects.rect):
