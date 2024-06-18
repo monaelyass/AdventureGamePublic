@@ -7,7 +7,7 @@ import sys
 from weapons import *
 
 inventory_toggle = False
-main_menu(Player, "Start")
+main_menu(Player)
 
 
 
@@ -41,7 +41,7 @@ class Game:
                     pygame.mixer.music.load(os.path.join(current_directory, 'SFX', 'Main Menu New Ambiance.mp3'))
                     pygame.mixer.music.set_volume(0.5)
                     pygame.mixer.music.play(-1)
-                    main_menu(self.player, "Pause")
+                    main_menu(self.player)
                 if event.type == pygame.KEYDOWN and event.key == pygame.K_TAB:
                     if not inventory_toggle:
                         inventory_toggle = True
