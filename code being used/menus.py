@@ -96,7 +96,7 @@ def main_menu(Player):
         pygame.display.flip()
 
 
-def gem_shop(Player, type):
+def gem_shop(Player):
     gshop = True
     while gshop:
 
@@ -125,8 +125,7 @@ def gem_shop(Player, type):
                 if back2_button.is_clicked(mouse_pos):
                     button_click_sound()
                     gshop = False
-                    if type == "death":
-                        death_menu(Player)
+                    death_menu(Player)
 
                 if max_heart_upgrade.is_clicked(mouse_pos) and Player.coins >= 3 and Player.max_health < 4:
                     upgrade_sound()
