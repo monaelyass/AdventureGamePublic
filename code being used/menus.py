@@ -133,38 +133,38 @@ def gem_shop(Player):
                     move_speed_upgrade.y = 1
                     move_speed_upgrade.x = 1
                     move_speed_upgrade.rect.topleft = (move_speed_upgrade.x, move_speed_upgrade.y)
-                    death_menu()
+                    death_menu(Player)
 
-                if max_heart_upgrade.is_clicked(mouse_pos) and Player.coins >= 3 and Player.max_health < 4:
+                if max_heart_upgrade.is_clicked(mouse_pos) and Player.gems >= 1 and Player.max_health < 4:
                     upgrade_sound()
-                    Player.coins -= 3
+                    Player.gems -= 1
                     Player.max_health += 1
                     print("max heart is now set to ", Player.max_health)
 
-                if move_speed_upgrade.is_clicked(mouse_pos) and Player.speed <= 80:
+                if move_speed_upgrade.is_clicked(mouse_pos) and Player.speed <= 80 and Player.gems >= 1:
                     upgrade_sound()
-                    Player.coins -= 2
+                    Player.gems -= 1
                     Player.speed = 95
                     print("faster than light")
                 
-                if fire_rate_upgrade.is_clicked(mouse_pos) and Player.firerate_upgrade == False:
+                if fire_rate_upgrade.is_clicked(mouse_pos) and Player.firerate_upgrade == False and Player.gems >= 1:
                     upgrade_sound()
                     Player.firerate_upgrade = True
-                    Player.coins -= 3
+                    Player.gems -= 1
                     print("ratta tat tat")
 
-                if second_chance_upgrade.is_clicked(mouse_pos) and Player.second_life == True:
+                if second_chance_upgrade.is_clicked(mouse_pos) and Player.second_life == True and Player.gems >= 3:
                     Player.second_life = False
                     upgrade_sound()
-                    Player.coins -= 3
+                    Player.gems -= 3
                     Player.life += 1
                     Player.chance = 2
                     print("Back again")
 
-                if melee_size_upgrade.is_clicked(mouse_pos) and Player.melee_upgrade == False:
+                if melee_size_upgrade.is_clicked(mouse_pos) and Player.melee_upgrade == False and Player.gems >= 1:
                     upgrade_sound()
                     Player.melee_upgrade = True
-                    Player.coins -= 3
+                    Player.gems -= 1
                     print("bigger sword")
 
                     # ONCE ALL gem shop upgrades made bullet turns golden
