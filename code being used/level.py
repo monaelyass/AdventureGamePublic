@@ -16,6 +16,8 @@ class Level:
         self.display_surface = pygame.display.get_surface()
         self.labyrinth = Labyrinth(self.level, self.size, self.player)
         self.next_labyrinth = False
+        self.scene_1 = True
+        self.font = pygame.font.Font('ArcadeClassic.ttf', 30)
 
     def display(self):
         return self.labyrinth.current_room.room_setup(self.labyrinth.labyrinth_area)
@@ -25,6 +27,7 @@ class Level:
         return random.randint(-25, 25)
 
     def update(self, dt):
+        self.character_cutscene()
         for enemy in self.labyrinth.current_room.enemies:
             enemy.update(dt)
             if enemy.dead:
@@ -46,6 +49,16 @@ class Level:
             self.next_labyrinth = False
 
     # will define getting to the next labyrinth later
+
+    def character_cutscene(self):
+        if self.level == 1 and self.scene_1 == True:
+            display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'options menu.png')), (1024, 576)), (0, 0))
+            key = pygame.key.get_pressed()
+            display.blit(self.font.render(f'Press   C   to   continue', False, (255, 255, 255)), (670, 545))
+            if key[pygame.K_c]:
+                self.scene_1 = False
+                pass
+
     def new_labyrinth(self):
         self.level += 1
         self.size = self.level + 5
