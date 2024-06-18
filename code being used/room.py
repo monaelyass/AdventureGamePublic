@@ -25,7 +25,8 @@ def get_random_y():
     return random.randint(-200, 200)
 
 room_types = {1: 'dark_room',
-              2: 'dark_green_room'}
+              2: 'dark_green_room',
+              3: 'dark_sandstone_room'}
 
 # class for managing the rooms themselves and what spawn within them
 class Rooms():
@@ -65,13 +66,13 @@ class Rooms():
     def get_enemy_spawn_location(self):
         spawn_location = [WIDTH/2, HEIGHT/2]
         if self.room_exit[0] == 'right':
-            spawn_location = [100, HEIGHT/2 + get_random_y()]
+            spawn_location = [150, HEIGHT/2 + get_random_y()]
         elif self.room_exit[0] == 'left':
-            spawn_location = [924, HEIGHT/2 + get_random_y()]
+            spawn_location = [874, HEIGHT/2 + get_random_y()]
         elif self.room_exit[0] == 'up':
-            spawn_location = [WIDTH/2 + get_random_x(), 495]
+            spawn_location = [WIDTH/2 + get_random_x(), 445]
         elif self.room_exit[0] == 'down':
-            spawn_location = [WIDTH/2 + get_random_x(), 50]
+            spawn_location = [WIDTH/2 + get_random_x(), 100]
         return spawn_location
 
     def enemy_spawn(self):
@@ -95,26 +96,26 @@ class Rooms():
                 self.right_door_rect = right_door_sprites[labyrinth[self.location[0] + 1, self.location[1]].room_type].get_rect(topright=(1016, 230))
                 sprites.append([right_door_sprites[labyrinth[self.location[0] + 1, self.location[1]].room_type], self.right_door_rect])
                 if self.room_type == "boss_room":
-                    self.exit_rect = left_door_sprites['next_room'].get_rect(topleft=(0, 266))
-                    sprites.append([left_door_sprites['next_room'], self.exit_rect])
+                    self.exit_rect = left_door_sprites['end_door'].get_rect(topleft=(8, 230))
+                    sprites.append([left_door_sprites['end_door'], self.exit_rect])
             elif exits == 'left':
                 self.left_door_rect = left_door_sprites[labyrinth[self.location[0] - 1, self.location[1]].room_type].get_rect(topleft=(8, 230))
                 sprites.append([left_door_sprites[labyrinth[self.location[0] - 1, self.location[1]].room_type], self.left_door_rect])
                 if self.room_type == "boss_room":
-                    self.exit_rect = right_door_sprites['next_room'].get_rect(topright=(1024, 266))
-                    sprites.append([right_door_sprites['next_room'], self.exit_rect])
+                    self.exit_rect = right_door_sprites['end_door'].get_rect(topright=(1016, 230))
+                    sprites.append([right_door_sprites['end_door'], self.exit_rect])
             elif exits == 'up':
                 self.up_door_rect = up_door_sprites[labyrinth[self.location[0], self.location[1] - 1].room_type].get_rect(midtop=(512, 0))
                 sprites.append([up_door_sprites[labyrinth[self.location[0], self.location[1] - 1].room_type], self.up_door_rect])
                 if self.room_type == "boss_room":
-                    self.exit_rect = down_door_sprites['next_room'].get_rect(midbottom=(512, 576))
-                    sprites.append([down_door_sprites['next_room'], self.exit_rect])
+                    self.exit_rect = down_door_sprites['end_door'].get_rect(midbottom=(512, 572))
+                    sprites.append([down_door_sprites['end_door'], self.exit_rect])
             elif exits == 'down':
                 self.down_door_rect = down_door_sprites[labyrinth[self.location[0], self.location[1] + 1].room_type].get_rect(midbottom=(512, 572))
                 sprites.append([down_door_sprites[labyrinth[self.location[0], self.location[1] + 1].room_type], self.down_door_rect])
                 if self.room_type == "boss_room":
-                    self.exit_rect = up_door_sprites['next_room'].get_rect(midtop=(512, 0))
-                    sprites.append([up_door_sprites['next_room'], self.exit_rect])
+                    self.exit_rect = up_door_sprites['end_door'].get_rect(midtop=(512, 0))
+                    sprites.append([up_door_sprites['end_door'], self.exit_rect])
             self.background = sprites
         collision_rects.append(room_borders[1].get_rect(midleft=(47.5, 39)))
         collision_rects.append(room_borders[1].get_rect(midleft=(47.5, 515)))

@@ -49,6 +49,11 @@ def button_click_sound():
     button_click_sound.set_volume(0.5)
     button_click_sound.play()
 
+def upgrade_sound():
+    upgrade_sound = pygame.mixer.Sound(os.path.join(current_directory, 'SFX', 'Upgrade sound.mp3'))
+    upgrade_sound.set_volume(1)
+    upgrade_sound.play()
+
 pygame.mixer.music.load(os.path.join(current_directory, 'SFX', 'Main Menu New Ambiance.mp3'))
 pygame.mixer.music.set_volume(0.5)
 pygame.mixer.music.play(-1)
@@ -124,30 +129,36 @@ def gem_shop(Player, type):
                         death_menu(Player)
 
                 if max_heart_upgrade.is_clicked(mouse_pos) and Player.coins >= 3 and Player.max_health < 4:
+                    upgrade_sound()
                     Player.coins -= 3
                     Player.max_health += 1
                     print("max heart is now set to ", Player.max_health)
 
                 if move_speed_upgrade.is_clicked(mouse_pos) and Player.speed <= 80:
+                    upgrade_sound()
                     Player.coins -= 2
                     Player.speed = 95
                     print("faster than light")
                 
                 if fire_rate_upgrade.is_clicked(mouse_pos) and Player.firerate_upgrade == False:
+                    upgrade_sound()
                     Player.firerate_upgrade = True
                     Player.coins -= 3
                     print("ratta tat tat")
 
-                if second_chance_upgrade.is_clicked(mouse_pos) and Player.coins >= 3 and Player.chance < 2:
+                if second_chance_upgrade.is_clicked(mouse_pos) and Player.second_life == True:
+                    Player.second_life = False
+                    upgrade_sound()
                     Player.coins -= 3
                     Player.life += 1
                     Player.chance = 2
-                    print("live lord")
+                    print("Back again")
 
                 if melee_size_upgrade.is_clicked(mouse_pos) and Player.melee_upgrade == False:
+                    upgrade_sound()
                     Player.melee_upgrade = True
                     Player.coins -= 3
-                    print("wow, thats big... - Abdullah and Max in the bathroom")
+                    print("bigger sword")
 
                     # ONCE ALL gem shop upgrades made bullet turns golden
 
