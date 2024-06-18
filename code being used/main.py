@@ -9,8 +9,6 @@ from weapons import *
 inventory_toggle = False
 main_menu(Player)
 
-
-
 class Game:
     # setting up basic game information that will be used throughout the game
     def __init__(self):
@@ -50,7 +48,7 @@ class Game:
             display.blit(self.player.image, self.player.rect)
             self.player.update(self.dt)
             self.level.update(self.dt)
- 
+
             if inventory_toggle:
                 # after player so that inventory displays overtop player
                 Inventory.inv_screen()

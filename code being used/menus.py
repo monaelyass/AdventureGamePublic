@@ -182,7 +182,7 @@ def tutorial(Player):
                 if back2_button.is_clicked(mouse_pos):
                     button_click_sound()
                     tut = False
-                    main_menu(Player, "Start")
+                    main_menu(Player)
         pygame.display.flip()
 
 
