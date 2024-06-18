@@ -96,11 +96,15 @@ def main_menu(Player):
         pygame.display.flip()
 
 
-def gem_shop(Player, type):
+def gem_shop(Player):
     gshop = True
     while gshop:
 
         display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'gem shop.png')), (1024, 576)), (0, 0))
+
+        move_speed_upgrade.y = 425
+        move_speed_upgrade.x = 40
+        move_speed_upgrade.rect.topleft = (move_speed_upgrade.x, move_speed_upgrade.y)
 
         back2_button.draw(display)
 
@@ -117,16 +121,19 @@ def gem_shop(Player, type):
         display.blit(Player.font.render(f'Gems   {Player.gems:01d}', False, (15, 82, 186)), (890, 10))
 
 
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 sys.exit()
                 
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if back2_button.is_clicked(mouse_pos):
-                    button_click_sound()
+                    button_click_sound ()
                     gshop = False
-                    if type == "death":
-                        death_menu(Player)
+                    move_speed_upgrade.y = 1
+                    move_speed_upgrade.x = 1
+                    move_speed_upgrade.rect.topleft = (move_speed_upgrade.x, move_speed_upgrade.y)
+                    death_menu(Player)
 
                 if max_heart_upgrade.is_clicked(mouse_pos) and Player.coins >= 3 and Player.max_health < 4:
                     upgrade_sound()
@@ -208,7 +215,7 @@ def death_menu(Player):
                    sys.exit() 
                 if shop_button.is_clicked(mouse_pos):
                     button_click_sound()
-                    gem_shop(Player, 'death')
+                    gem_shop(Player)
                 if retry_button.is_clicked(mouse_pos):
                     button_click_sound()
                     death = False
