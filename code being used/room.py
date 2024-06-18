@@ -95,25 +95,25 @@ class Rooms():
             if exits == 'right':
                 self.right_door_rect = right_door_sprites[labyrinth[self.location[0] + 1, self.location[1]].room_type].get_rect(topright=(1016, 230))
                 sprites.append([right_door_sprites[labyrinth[self.location[0] + 1, self.location[1]].room_type], self.right_door_rect])
-                if self.room_type == "boss_room":
+                if self.room_type == "boss_room" or self.room_type == "boss_two" or self.room_type == "boss_three":
                     self.exit_rect = left_door_sprites['end_door'].get_rect(topleft=(8, 230))
                     sprites.append([left_door_sprites['end_door'], self.exit_rect])
             elif exits == 'left':
                 self.left_door_rect = left_door_sprites[labyrinth[self.location[0] - 1, self.location[1]].room_type].get_rect(topleft=(8, 230))
                 sprites.append([left_door_sprites[labyrinth[self.location[0] - 1, self.location[1]].room_type], self.left_door_rect])
-                if self.room_type == "boss_room":
+                if self.room_type == "boss_room" or self.room_type == "boss_two" or self.room_type == "boss_three":
                     self.exit_rect = right_door_sprites['end_door'].get_rect(topright=(1016, 230))
                     sprites.append([right_door_sprites['end_door'], self.exit_rect])
             elif exits == 'up':
                 self.up_door_rect = up_door_sprites[labyrinth[self.location[0], self.location[1] - 1].room_type].get_rect(midtop=(512, 0))
                 sprites.append([up_door_sprites[labyrinth[self.location[0], self.location[1] - 1].room_type], self.up_door_rect])
-                if self.room_type == "boss_room":
+                if self.room_type == "boss_room" or self.room_type == "boss_two" or self.room_type == "boss_three":
                     self.exit_rect = down_door_sprites['end_door'].get_rect(midbottom=(512, 572))
                     sprites.append([down_door_sprites['end_door'], self.exit_rect])
             elif exits == 'down':
                 self.down_door_rect = down_door_sprites[labyrinth[self.location[0], self.location[1] + 1].room_type].get_rect(midbottom=(512, 572))
                 sprites.append([down_door_sprites[labyrinth[self.location[0], self.location[1] + 1].room_type], self.down_door_rect])
-                if self.room_type == "boss_room":
+                if self.room_type == "boss_room" or self.room_type == "boss_two" or self.room_type == "boss_three":
                     self.exit_rect = up_door_sprites['end_door'].get_rect(midtop=(512, 0))
                     sprites.append([up_door_sprites['end_door'], self.exit_rect])
             self.background = sprites
@@ -171,7 +171,7 @@ class Rooms():
                 exit_info = [[0, 1], [512, 160]]
                 for bullet in player.bullets:
                     bullet.kill()
-        if self.room_type == 'boss_room':
+        if self.room_type == 'boss_room' or self.room_type == 'boss_two' or self.room_type == 'boss_three':
             if self.exit_rect.colliderect(player.rect):
                 exit_info = 1
                 for bullet in player.bullets:

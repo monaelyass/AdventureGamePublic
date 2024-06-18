@@ -20,7 +20,7 @@ class Player(pygame.sprite.Sprite):
         self.image = pygame.image.load(
             os.path.join(current_directory, 'Graphics', 'Characters', 'main front.png')).convert_alpha()
         self.image = pygame.transform.scale_by(self.image, 3)
-        self.rect = self.image.get_rect(topleft = self.pos)
+        self.rect = self.image.get_rect(topleft=self.pos)
         self.direction = pygame.math.Vector2()
         self.animation = Animation()
         self.speed = 80

@@ -44,7 +44,14 @@ class Labyrinth:
                 self.room[i].set_location([4, 8])
             else:
                 if i == self.size - 1:
-                    self.room[i] = Rooms(self.level, "boss_room", self.player, True)
+                    if self.level == 1:
+                        self.room[i] = Rooms(self.level, "boss_room", self.player, True)
+                    elif self.level == 2:
+                        self.room[i] = Rooms(self.level, "boss_two", self.player, True)
+                    elif self.level == 3:
+                        self.room[i] = Rooms(self.level, "boss_three", self.player)
+                    else:
+                        self.room[i] = Rooms(self.level, "boss_room", self.player, True)
                 else:
                     self.room[i] = Rooms(self.level, "dark_room", self.player, False)
                 while True:
