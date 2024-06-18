@@ -10,7 +10,7 @@ which_enemies = {'starting_room': [],
                  'boss_room': [],
                  'testing_room': [],
                  'trophy_room': [],
-                 'dark_room': ['testing_swordman'],
+                 'dark_room': ['testing_bowman'],
                  'dark_green_room': [],
                  'dark_sandstone_room': []
                  }
