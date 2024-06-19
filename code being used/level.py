@@ -1,6 +1,7 @@
 from settings import *
 from labyrinth import Labyrinth
 from items import Drop
+from menus import main_menu
 
 """ The level class is going to be the main class through which the level (meaning the labyrinth layout) is made.
 It will also handle spawning the player and the enemies. So pretty much everything. It is like the main game class
@@ -56,6 +57,9 @@ class Level:
             if self.level == 3:
                 pass
                 self.reset_game()
+                main_menu(self.player)
+                self.player.health = 3
+                self.player.ammo = 7
                 self.next_labyrinth = False
             else:
                 self.new_labyrinth()
