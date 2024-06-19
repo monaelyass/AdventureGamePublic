@@ -11,7 +11,7 @@ def sound_effect(name, sound, vol):
 
 def heart_pickup(player):
     if player.health < player.max_health:
-        sound_effect("heart pickup", "Pilot heart pickup.mp3", 5)
+        sound_effect("heart pickup", "Pilot heart pickup.mp3", 10)
         player.health += 1
     else:
         sound_effect("item pickup", "Point pickup.mp3", 1)
