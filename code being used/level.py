@@ -64,6 +64,8 @@ class Level:
         elif self.display_p == True:
             display.blit(self.font.render(f'Press   P   to   Proceed', False, (255, 255, 255)), (700, 5))
 
+    #checks for level and variable for the fighting cutscene in the if statement
+    #uses user inputs to pass through the functions until next level is reached
     def character_cutscene(self):
         key = pygame.key.get_pressed()
         if self.level == 1 and self.scene_1 == True:

@@ -76,6 +76,7 @@ class Player(pygame.sprite.Sprite):
             self.loss_health_cooldown = 35
             return
         self.health -= 1
+        self.sound_effect("player_hit", "Player hit.mp3")
         self.loss_health_cooldown = 35
 
     def break_armour(self):
@@ -115,6 +116,8 @@ class Player(pygame.sprite.Sprite):
         else:
             self.melee_hit = False
             self.shoot = False
+        
+        #swtiches weapon when clicking shift, based on what upgrades and gun type
         if key[pygame.K_LSHIFT] and self.weapon_switch <= 0:
             self.weapon_switch = 50
             if self.current_weapon.weapon_name == 'wooden_sword':
@@ -137,6 +140,12 @@ class Player(pygame.sprite.Sprite):
                     self.current_weapon = Weapon(self,self.rect.x, self.rect.y, 'upgraded_gun')
                 else:
                     self.current_weapon = Weapon(self, self.rect.x, self.rect.y, 'gun')
+
+    #takes sound wanted and name variable
+    def sound_effect(self, name, sound):
+        name = pygame.mixer.Sound(os.path.join(current_directory, 'SFX', sound))
+        name.set_volume(0.5)
+        name.play()
 
     # def melee(self):
     #     if self.melee_hit == True and self.melee_cooldown == 0:
@@ -320,11 +329,6 @@ class Player(pygame.sprite.Sprite):
     def vol(self, button):
         if button.is_clicked():
             self.vol
-    
-    def sound_effect(self, name, sound):
-        name = pygame.mixer.Sound(os.path.join(current_directory, 'SFX', sound))
-        name.set_volume(0.5)
-        name.play()
 
     #def vol(self):
         #return self.vol

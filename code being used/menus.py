@@ -135,6 +135,8 @@ def gem_shop(Player):
                     move_speed_upgrade.rect.topleft = (move_speed_upgrade.x, move_speed_upgrade.y)
                     death_menu(Player)
 
+                #takes the is_clicked function and player loot for if function
+                #upgrades player instances in its class based on whats clicked
                 if max_heart_upgrade.is_clicked(mouse_pos) and Player.gems >= 1 and Player.max_health < 4:
                     upgrade_sound()
                     Player.gems -= 1
