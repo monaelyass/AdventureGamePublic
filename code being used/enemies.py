@@ -182,19 +182,6 @@ class Enemies(pygame.sprite.Sprite):
                 self.attack_start_time = pygame.time.get_ticks()
                 self.attacking = True
                 self.charge_up = self.behaviour[2] * dt
-        # elif abs(self.find_player()[1]) > self.behaviour[0][1]
-        #     if self.find_player()[0][0] < -1:
-        #         self.direction.x = 1
-        #     elif self.find_player()[0][0] > 1:
-        #         self.direction.x = -1
-        #     else:
-        #         self.direction.x = 0
-        #     if self.find_player()[0][1] < -1:
-        #         self.direction.y = 1
-        #     elif self.find_player()[0][1] > 1:
-        #         self.direction.y = -1
-        #     else:
-        #         self.direction.y = 0
         elif abs(self.find_player()[1]) < self.behaviour[0][0]:
             if self.find_player()[0][0] < 0:
                 self.direction.x = -1

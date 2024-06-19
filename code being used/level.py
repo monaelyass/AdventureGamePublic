@@ -53,8 +53,13 @@ class Level:
         if self.labyrinth.navigate_labyrinth() == True:
             self.next_labyrinth = True
         if self.next_labyrinth:
-            self.new_labyrinth()
-            self.next_labyrinth = False
+            if self.level == 3:
+                pass
+                self.reset_game()
+                self.next_labyrinth = False
+            else:
+                self.new_labyrinth()
+                self.next_labyrinth = False
 
     # will define getting to the next labyrinth later
 
@@ -107,6 +112,12 @@ class Level:
 
     def new_labyrinth(self):
         self.level += 1
+        self.size = self.level + 5
+        self.delete_labyrinth()
+        self.labyrinth = Labyrinth(self.level, self.size, self.player)
+
+    def reset_game(self):
+        self.level = 1
         self.size = self.level + 5
         self.delete_labyrinth()
         self.labyrinth = Labyrinth(self.level, self.size, self.player)
