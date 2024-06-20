@@ -25,6 +25,7 @@ class Level:
         self.scene_fight_3 = True
         self.display_c = False
         self.display_p = False
+        self.final_scene = False
         self.font = pygame.font.Font('ArcadeClassic.ttf', 30)
 
     def display(self):
@@ -55,25 +56,30 @@ class Level:
             self.next_labyrinth = True
         if self.next_labyrinth:
             if self.level == 3:
-                self.level = 4
-                while self.level == 4 and self.scene_fight_3 == True:
-                    key = pygame.key.get_pressed()
-                    display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Cutscene', 'floor3post1.png')), (1024, 576)), (0, 0))
-                    self.display_p = True
-                    if key[pygame.K_p]:
-                        self.scene_fight_3 = False
-                        self.display_p = False
-                        break
+                self.final_scene = True
                 self.reset_game()
-                main_menu(self.player)
                 self.player.health = 3
                 self.player.ammo = 7
                 self.next_labyrinth = False
             else:
                 self.new_labyrinth()
                 self.next_labyrinth = False
+        print(self.final_scene)
+        if self.final_scene:
+            self.final_cut_scene()
+
+
 
     # will define getting to the next labyrinth later
+
+    def final_cut_scene(self):
+        key = pygame.key.get_pressed()
+        display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Cutscene', 'floor3post1.png')), (1024, 576)), (0, 0))
+        display.blit(self.font.render(f'Press   P   to   Proceed', False, (255, 255, 255)), (700, 5))
+        if key[pygame.K_p]:
+            self.final_scene = False
+            self.display_p = False
+            main_menu(self.player)
 
     def display_text(self):
         if self.display_c == True:

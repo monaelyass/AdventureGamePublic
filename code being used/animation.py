@@ -1,6 +1,6 @@
 from settings import *
 
-
+# this code isn't being used, animation is not the easiest to implement
 class Animation(pygame.sprite.Sprite):
     def __init__(self):
         super().__init__()
