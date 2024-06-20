@@ -167,7 +167,6 @@ class Bullet(pygame.sprite.Sprite):
     #if player collides with enemy, takes character health away
     def bullet_kill(self, player):
         if self.shooter == player:
-            print(self)
             me = self
             for objects in attackable_rects:
                 if me.rect.colliderect(objects.rect):
