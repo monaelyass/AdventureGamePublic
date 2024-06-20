@@ -133,7 +133,7 @@ def gem_shop(Player):
                     move_speed_upgrade.y = 1
                     move_speed_upgrade.x = 1
                     move_speed_upgrade.rect.topleft = (move_speed_upgrade.x, move_speed_upgrade.y)
-                    death_menu()
+                    death_menu(Player)
 
                 if max_heart_upgrade.is_clicked(mouse_pos) and Player.coins >= 3 and Player.max_health < 4:
                     upgrade_sound()
