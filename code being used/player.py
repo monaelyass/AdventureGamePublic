@@ -62,9 +62,9 @@ class Player(pygame.sprite.Sprite):
 
     # It is a pity system. If you get 200 coins it will automatically turn into one gem.
     def coin_to_gem(self):
-        if self.coins >= 200:
+        if self.coins >= 300:
             self.gems += 1
-            self.coins -= 200
+            self.coins -= 300
 
     # Kind of a useless middleman function, but if the player gets hit this runs the loss_health() function
     def hit(self):
@@ -217,6 +217,7 @@ class Player(pygame.sprite.Sprite):
         if button.is_clicked():
             self.vol
 
+    # The function that takes and updates everything that you input for the player, updated every frame
     def update(self, dt):
 
         # If the second chance is bought from the gem shop, it will check if you have a second chance.
@@ -224,27 +225,34 @@ class Player(pygame.sprite.Sprite):
             self.second_life = True
             self.health = 3
             self.life -= 1
-            
+
+        # If you have no health and no second chance, your dead
         if self.health <= 0 and self.life == 1:
             self.dead = True
+
+        # getting the inputs and moving the player
         self.input()
         self.move(dt)
 
+        # pity gems
         self.coin_to_gem()
 
+        # printing the hearts on screen
         for i in range(self.health):
             display.blit(self.heart_image, [47 + (i * 35), 5])
 
+        # Printing the coins and gems on screen
         display.blit(self.font.render(f'Coins   {self.coins:02d}', False, (255, 215, 0)), (805, 5))
         display.blit(self.font.render(f'Gems   {self.gems:01d}', False, (15, 82, 186)), (680, 5))
 
+        # Counting down the cool downs, loss of health, attack, and weapon switch cool downs
         if self.loss_health_cooldown > 0:
             self.loss_health_cooldown -= 1
-
         self.attack_cooldown -= 1
         self.current_weapon.update(self)
         self.weapon_switch -= 1
 
+        # Reloads the gun so you can have more fun!
         if self.time_reload > 0:
             self.time_reload -= 1
             if self.reload_sound:
@@ -253,7 +261,8 @@ class Player(pygame.sprite.Sprite):
             if self.time_reload == 0:
                 self.ammo = self.max_ammo
                 self.reload_sound = True
-        
+
+        # Displaying all the text to do with weapons (their names and ammo)
         if self.ammo > 0:
             display.blit(self.font.render(f'Ammo     {self.ammo:02d}', False, (255, 255, 125)), (200, 5))
         if self.ammo == 0:

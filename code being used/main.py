@@ -60,7 +60,7 @@ class Game:
             if inventory_toggle:
                 # after player so that inventory displays overtop player
                 Inventory.inv_screen(self.player)
-                
+
             # This is what happens when the player dies, all the stats are reset as well as the dungeon
                 Inventory.inv_screen(self.player)
             if self.player.dead and self.player.life == 1:

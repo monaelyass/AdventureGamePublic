@@ -1,22 +1,19 @@
 from sprites import *
 from weapons import Weapon
 
-
-# based on enemy type they will get weapon
-
 # list of what rooms and what levels have what enemies:
-
 which_enemies = {'starting_room': [],
                  'boss_room': ['boss_one'],
                  'testing_room': [],
                  'trophy_room': [],
                  'dark_room': ['testing_enemy'],
                  'dark_green_room': ['testing_bowman', 'testing_enemy'],
-                 'dark_sandstone_room': [],
+                 'dark_sandstone_room': ['testing_enemy', 'testing_bowman', 'testing_enemy'],
                  'boss_two': ['testing_swordman'],
                  'boss_three': ['ghost']
                  }
 
+# Which weapons each enemy has:
 which_weapon = {'testing_enemy': 'none',
                 'testing_bowman': 'gun',
                 'boss_one': 'none',
@@ -24,21 +21,18 @@ which_weapon = {'testing_enemy': 'none',
                 'ghost': 'none'}
 
 # this will be based on enemy type and tell the enemy important information for how to behave
-# order of info: ideal_dist_from_player, weapon, dont need this anymore, when i think of another stat put it here, drops, chance per drop in same order, chance for double and triple drops, speed, health other stuff when i tink of it
+# order of info: ideal_dist_from_player, weapon, unused variable, drops, chance per drop in same order, chance for double and triple drops, speed, health
 enemy_behaviour = {'testing_enemy': [[100, 150], 'weapon place holder', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100], [90, 100], 65, 2],
-                   'boss_one': [[200, 300], 'weapon place holder', 300, ['heart', 'coin', 'gem'], [33, 66, 100], [20, 60], 90, 3],
+                   'boss_one': [[200, 300], 'weapon place holder', 300, ['heart', 'coin', 'gem'], [33, 66, 100], [20, 60], 90, 5],
                    'testing_bowman': [[50, 10000], 'gun', 300, ['none', 'heart', 'coin', 'gem'], [40, 74, 98, 100], [90, 100], 90, 2],
                    'testing_swordman': [[160, 200], 'wooden_sword', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100], [90, 100], 90, 3],
                    'ghost': [[200, 300], 'weapon place holder', 300, ['heart', 'coin', 'gem'], [33, 66, 100], [20, 60], 100, 4]}
-# which attack they use will be based on enemy type and weapon ig, but type and weapon are directly the same
 
-# I need to make the enemy attack once in ideal range.
-# Need to figure out how to end attack state! Multiple ways to end it? When to start it? Fuck?
 
 # enemy class that manages, well, the enemies
-
-
 class Enemies(pygame.sprite.Sprite):
+
+    # setting up all the funky basic info
     def __init__(self, enemy_type, pos, player, room):
         super().__init__()
         self.pos = pos
@@ -68,6 +62,8 @@ class Enemies(pygame.sprite.Sprite):
             self.reloaded = False
             self.time_reload = 0
         self.attack_cooldown = 0
+
+        # this is for the ghost because they can look two ways
         self.ghost_images = [pygame.image.load(os.path.join(current_directory, 'Graphics', 'Characters',
                                                             'Enemies', 'ghost_right.png')).convert_alpha(),
                              pygame.image.load(os.path.join(current_directory, 'Graphics', 'Characters',
@@ -78,7 +74,7 @@ class Enemies(pygame.sprite.Sprite):
     def odds_of_100():
         return random.randint(1, 100)
 
-    # getting which drops the enemy has
+    # getting which drops the enemy has based off drop number and drop chance
     def get_enemy_items(self):
         number_of_drops = 1
         if self.odds_of_100() >= self.behaviour[5][1]:
@@ -96,10 +92,9 @@ class Enemies(pygame.sprite.Sprite):
                 break
             self.items.append(chosen_item)
 
-    # this function will be a big boy of behaviour... how idk yet, but we'll figure it out!
-    # it will also be heavily based on weapons, BUT MICHAEL HASN'T HECKING DONE THOSE YET!!!! >>>>:((((((
-    # this function activates once the player is within a certain range of the enemy.
-    # it then executes an attack based on which type of enemy the enemy is
+    '''This is the main function for the enemies attack patterns.
+    It handles each enemies attack patterns.
+    There is the basic information of how far the enemy is away from the player that is universal.'''
     def attack(self, dt):
         if self.charge_up > 0:
             self.charge_up -= 1
@@ -107,6 +102,8 @@ class Enemies(pygame.sprite.Sprite):
 
             attack_goal = self.player.rect.center
             angle = math.atan2(attack_goal[1] - self.rect.centery, attack_goal[0] - self.rect.centerx)
+
+            # Basic charging enemy. Once it is close it speeds up and hits the player before backing away and repeating
             if self.enemy_type == 'testing_enemy':
                 self.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle))
                 self.changed_stats = [['speed', 65]]
@@ -119,6 +116,7 @@ class Enemies(pygame.sprite.Sprite):
                     self.player.hit()
                     self.end_attack()
 
+            # First boss, circles around the player with negative math signs and then charges forward and attacks
             elif self.enemy_type == 'boss_one':
                 if pygame.time.get_ticks() - self.attack_start_time < 3000:
                     self.direction = pygame.math.Vector2(math.sin(angle), -math.cos(angle))
@@ -137,6 +135,7 @@ class Enemies(pygame.sprite.Sprite):
                     if self.rect.colliderect(self.player.rect):
                         self.end_attack()
 
+            # a mix of the prior two, but faster. The attack pattern changes once the ghost is at 2 or less health
             elif self.enemy_type == 'ghost':
 
                 if self.health < 3:
@@ -169,10 +168,12 @@ class Enemies(pygame.sprite.Sprite):
                         if self.rect.colliderect(self.player.rect):
                             self.end_attack()
 
+            # Pretty much stands still and just shoots the player with a gun
             elif self.enemy_type == 'testing_bowman':
                 if self.attack_cooldown <= 0 < self.ammo:
                     self.weapon.attack([self.player.rect.centerx, self.player.rect.centery])
 
+            # Gets close to the player and slashes a sword!
             elif self.enemy_type == 'testing_swordman':
                 self.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle))
                 self.rect.x += self.direction.x * self.speed * dt * 0.707
@@ -201,7 +202,7 @@ class Enemies(pygame.sprite.Sprite):
         distance_to_player = math.sqrt(x_diff**2 + y_diff**2)
         return [[x_diff, y_diff], distance_to_player]
 
-    # this is the base function of the enemy to get them moving and see how close they are to the player
+    # this is the base function of the enemy movement and sees how close they are to the player then starts the attack
     def input(self, dt):
         self.direction = pygame.math.Vector2(self.player.rect.center) - pygame.math.Vector2(self.rect.center)
         self.distance = self.direction.length()
@@ -302,21 +303,29 @@ class Enemies(pygame.sprite.Sprite):
             self.speed = self.speed * 1.2
         self.lose_health()
 
+    # Sets the enemy to dead and then they are deleted and drop their loot
     def die(self):
         self.dead = True
 
     # Everything needed for the enemy to work is kept here. It runs every frame and updates the enemy
     def update(self, dt):
+
+        # Gets their movement and updates it
         self.input(dt)
+
+        # Updates their attack (weapon and patterns)
         self.weapon.update(self.player)
-        # self.heart_drop()
         if self.attacking:
             self.attack(dt)
         else:
             self.move(dt)
+
+        # Cool downs
         if self.loss_health_cooldown > 0:
             self.loss_health_cooldown -= 1
         self.attack_cooldown -= 1
+
+        # Looking direction for the ghost
         if self.enemy_type == "ghost":
             if self.direction.x > 0:
                 self.image = self.ghost_images[0]
