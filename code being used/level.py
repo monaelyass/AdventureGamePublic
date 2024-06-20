@@ -55,7 +55,15 @@ class Level:
             self.next_labyrinth = True
         if self.next_labyrinth:
             if self.level == 3:
-                pass
+                self.level = 4
+                while self.level == 4 and self.scene_fight_3 == True:
+                    key = pygame.key.get_pressed()
+                    display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Cutscene', 'floor3post1.png')), (1024, 576)), (0, 0))
+                    self.display_p = True
+                    if key[pygame.K_p]:
+                        self.scene_fight_3 = False
+                        self.display_p = False
+                        break
                 self.reset_game()
                 main_menu(self.player)
                 self.player.health = 3
