@@ -14,7 +14,7 @@ which_enemies = {'starting_room': [],
                  'dark_green_room': ['testing_bowman', 'testing_enemy'],
                  'dark_sandstone_room': ['testing_enemy', 'testing_bowman', 'testing_enemy'],
                  'boss_two': ['testing_swordman'],
-                 'boss_three': []
+                 'boss_three': ['ghost']
                  }
 
 which_weapon = {'testing_enemy': 'none',
@@ -118,6 +118,7 @@ class Enemies(pygame.sprite.Sprite):
                 if self.rect.colliderect(self.player.rect):
                     self.player.hit()
                     self.end_attack()
+
             elif self.enemy_type == 'boss_one':
                 if pygame.time.get_ticks() - self.attack_start_time < 3000:
                     self.direction = pygame.math.Vector2(math.sin(angle), -math.cos(angle))
@@ -135,9 +136,43 @@ class Enemies(pygame.sprite.Sprite):
                     self.collision_check("vertical")
                     if self.rect.colliderect(self.player.rect):
                         self.end_attack()
+
+            elif self.enemy_type == 'ghost':
+
+                if self.health < 3:
+                    self.speed = 130
+                    self.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle))
+                    self.changed_stats = [['speed', 100]]
+                    self.speed = 150
+                    self.rect.x += self.direction.x * self.speed * dt * 0.707
+                    self.collision_check("horizontal")
+                    self.rect.y += self.direction.y * self.speed * dt * 0.707
+                    self.collision_check("vertical")
+                    if self.rect.colliderect(self.player.rect):
+                        self.player.hit()
+                        self.end_attack()
+                elif self.health >= 3:
+                    if pygame.time.get_ticks() - self.attack_start_time < 3000:
+                        self.direction = pygame.math.Vector2(math.sin(angle), -math.cos(angle))
+                        self.rect.x += self.direction.x * self.speed * dt * 0.707
+                        self.collision_check("horizontal")
+                        self.rect.y += self.direction.y * self.speed * dt * 0.707
+                        self.collision_check("vertical")
+                    else:
+                        self.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle))
+                        self.changed_stats = [['speed', 100]]
+                        self.speed = 150
+                        self.rect.x += self.direction.x * self.speed * dt * 0.707
+                        self.collision_check("horizontal")
+                        self.rect.y += self.direction.y * self.speed * dt * 0.707
+                        self.collision_check("vertical")
+                        if self.rect.colliderect(self.player.rect):
+                            self.end_attack()
+
             elif self.enemy_type == 'testing_bowman':
                 if self.attack_cooldown <= 0 < self.ammo:
                     self.weapon.attack([self.player.rect.centerx, self.player.rect.centery])
+
             elif self.enemy_type == 'testing_swordman':
                 self.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle))
                 self.rect.x += self.direction.x * self.speed * dt * 0.707
@@ -296,7 +331,7 @@ class Enemies(pygame.sprite.Sprite):
         if self.loss_health_cooldown > 0:
             self.loss_health_cooldown -= 1
         self.attack_cooldown -= 1
-        if self.enemy_type == "boss_one":
+        if self.enemy_type == "ghost":
             if self.direction.x > 0:
                 self.image = self.ghost_images[0]
             elif self.direction.x < 0:
