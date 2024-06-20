@@ -64,7 +64,6 @@ class Level:
             else:
                 self.new_labyrinth()
                 self.next_labyrinth = False
-        print(self.final_scene)
         if self.final_scene:
             self.final_cut_scene()
 
