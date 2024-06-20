@@ -10,8 +10,8 @@ which_enemies = {'starting_room': [],
                  'boss_room': ['boss_one'],
                  'testing_room': [],
                  'trophy_room': [],
-                 'dark_room': ['testing_enemy'],
-                 'dark_green_room': ['testing_bowman', 'testing_bowman'],
+                 'dark_room': ['boss_one'],
+                 'dark_green_room': ['testing_bowman'],
                  'dark_sandstone_room': ['testing_enemy', 'testing_bowman'],
                  'boss_two': ['testing_swordman'],
                  'boss_three': []
@@ -66,6 +66,10 @@ class Enemies(pygame.sprite.Sprite):
             self.reloaded = False
             self.time_reload = 0
         self.attack_cooldown = 0
+        self.ghost_images = [pygame.image.load(os.path.join(current_directory, 'Graphics', 'Characters',
+                                                            'Enemies', 'ghost_right.png')).convert_alpha(),
+                             pygame.image.load(os.path.join(current_directory, 'Graphics', 'Characters',
+                                                            'Enemies', 'ghost_left.png')).convert_alpha()]
 
     # just to get a random number for enemy drop chances
     @staticmethod
@@ -182,19 +186,6 @@ class Enemies(pygame.sprite.Sprite):
                 self.attack_start_time = pygame.time.get_ticks()
                 self.attacking = True
                 self.charge_up = self.behaviour[2] * dt
-        # elif abs(self.find_player()[1]) > self.behaviour[0][1]
-        #     if self.find_player()[0][0] < -1:
-        #         self.direction.x = 1
-        #     elif self.find_player()[0][0] > 1:
-        #         self.direction.x = -1
-        #     else:
-        #         self.direction.x = 0
-        #     if self.find_player()[0][1] < -1:
-        #         self.direction.y = 1
-        #     elif self.find_player()[0][1] > 1:
-        #         self.direction.y = -1
-        #     else:
-        #         self.direction.y = 0
         elif abs(self.find_player()[1]) < self.behaviour[0][0]:
             if self.find_player()[0][0] < 0:
                 self.direction.x = -1
@@ -303,5 +294,12 @@ class Enemies(pygame.sprite.Sprite):
         if self.loss_health_cooldown > 0:
             self.loss_health_cooldown -= 1
         self.attack_cooldown -= 1
+        if self.enemy_type == "boss_one":
+            if self.direction.x > 0:
+                self.image = self.ghost_images[0]
+            elif self.direction.x < 0:
+                self.image = self.ghost_images[1]
+            else:
+                pass
 
 

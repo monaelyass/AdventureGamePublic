@@ -39,6 +39,11 @@ class Weapon(pygame.sprite.Sprite):
             self.ranged_attack(target)
 
     # need to have looking direction while player is static. Should need for enemies because I will have them constantly moving.
+
+
+    #takes the looking direction of the chracteter based on image of character 
+    #displays a semi circle for a moment which is the radius of the melee attack, depending on direction, the image is rotated to suit its direction
+    #if an enemy makes contact with the display it is classified as hit
     def melee_attack(self, target):
         sound_effect("melee_slash", "melee slash.mp3")
         self.user.attack_cooldown = self.weapon[4]
@@ -50,24 +55,28 @@ class Weapon(pygame.sprite.Sprite):
                 display.blit(pygame.transform.rotate(image, -90), image_rect)
                 for objects in attackable_rects:
                     if image_rect.colliderect(objects.rect):
+                        sound_effect("enemy_hit", "monster sound.mp3")
                         objects.hit()
             elif self.user.looking_direction == "down":
                 image_rect = pygame.transform.rotate(image, 90).get_rect(midtop=self.user.rect.midbottom)
                 display.blit(pygame.transform.rotate(image, 90), image_rect)
                 for objects in attackable_rects:
                     if image_rect.colliderect(objects.rect):
+                        sound_effect("enemy_hit", "monster sound.mp3")
                         objects.hit()
             elif self.user.looking_direction == "left":
                 image_rect = image.get_rect(midright=self.user.rect.midleft)
                 display.blit(pygame.transform.rotate(image, 0), image_rect)
                 for objects in attackable_rects:
                     if image_rect.colliderect(objects.rect):
+                        sound_effect("enemy_hit", "monster sound.mp3")
                         objects.hit()
             elif self.user.looking_direction == "right":
                 image_rect = pygame.transform.rotate(image, 180).get_rect(midleft=self.user.rect.midright)
                 display.blit(pygame.transform.rotate(image, 180), image_rect)
             for objects in attackable_rects:
                 if image_rect.colliderect(objects.rect):
+                    sound_effect("enemy_hit", "monster sound.mp3")
                     objects.hit()
         else:
             if abs(self.user.direction[1]) >= abs(self.user.direction[0]):
@@ -100,6 +109,8 @@ class Weapon(pygame.sprite.Sprite):
                 display.blit(pygame.transform.rotate(image, 180), image_rect)
                 if image_rect.colliderect(target.rect):
                     target.hit()
+            
+            
             # self.melee_cooldown = COOLDOWN_MELEE
             # for objects in attackable_rects:
             #     object_rect = objects.rect
@@ -108,6 +119,10 @@ class Weapon(pygame.sprite.Sprite):
         # for a melee attack we need the direction, the length of the attack as well. Shape i guess should stay the same
         # cool down too
 
+    # gets the angle of the mouse
+    # movement that bullet will follow after being shot
+    # putting it into a group/list easily updates bullet\
+    # cooldown timer for each shot, and if ammo = 0 is in main loop which sets a timer and goes through until it = 0
     def ranged_attack(self, target):
         sound_effect("gun_sound", "Gun sound.mp3")
         angle = math.atan2(target[1] - self.user.rect.centery,
@@ -120,6 +135,9 @@ class Weapon(pygame.sprite.Sprite):
         self.user.ammo -= 1
         if self.user.ammo == 0:
             self.user.time_reload = 200
+
+
+
     # for a ranged attack we need the target position (mouse or player), bullet speed will be constant.
     # cool down too, damage of course...?
 
@@ -129,7 +147,7 @@ class Weapon(pygame.sprite.Sprite):
             bullets.update(player)
             display.blit(bullets.image, bullets.rect)
 
-
+#bullet class takes math inputs for its direction, the sprite, and x and y position which is the character
 class Bullet(pygame.sprite.Sprite):
     def __init__(self, x, y, user):
         super().__init__()
@@ -139,17 +157,21 @@ class Bullet(pygame.sprite.Sprite):
         self.rect = self.image.get_rect(center=self.shooter.rect.center)
         self.direction = pygame.math.Vector2()
 
+    #if bullet goes beyond dimensions, its removed
     def bullet_hit_wall(self):
         if self.rect.x < 35 or self.rect.x > 969 or self.rect.y > 523 or self.rect.y < 35:
             self.kill()
             del self
 
+    #if bullet collides with enemy, hit function is run which takes health away
+    #if player collides with enemy, takes character health away
     def bullet_kill(self, player):
         if self.shooter == player:
             print(self)
             me = self
             for objects in attackable_rects:
                 if me.rect.colliderect(objects.rect):
+                    sound_effect("enemy_hit", "monster sound.mp3")
                     me.kill()
                     del self
                     objects.hit()

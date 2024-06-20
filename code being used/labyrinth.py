@@ -49,7 +49,7 @@ class Labyrinth:
                     elif self.level == 2:
                         self.room[i] = Rooms(self.level, "boss_two", self.player, True)
                     elif self.level == 3:
-                        self.room[i] = Rooms(self.level, "boss_three", self.player)
+                        self.room[i] = Rooms(self.level, "boss_three", self.player, True)
                     else:
                         self.room[i] = Rooms(self.level, "boss_room", self.player, True)
                 else:
