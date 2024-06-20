@@ -10,7 +10,7 @@ which_enemies = {'starting_room': [],
                  'boss_room': ['boss_one'],
                  'testing_room': [],
                  'trophy_room': [],
-                 'dark_room': ['testing_enemy'],
+                 'dark_room': ['boss_one'],
                  'dark_green_room': ['testing_bowman'],
                  'dark_sandstone_room': ['testing_enemy', 'testing_bowman'],
                  'boss_two': ['testing_swordman'],
@@ -66,6 +66,10 @@ class Enemies(pygame.sprite.Sprite):
             self.reloaded = False
             self.time_reload = 0
         self.attack_cooldown = 0
+        self.ghost_images = [pygame.image.load(os.path.join(current_directory, 'Graphics', 'Characters',
+                                                            'Enemies', 'ghost_right.png')).convert_alpha(),
+                             pygame.image.load(os.path.join(current_directory, 'Graphics', 'Characters',
+                                                            'Enemies', 'ghost_left.png')).convert_alpha()]
 
     # just to get a random number for enemy drop chances
     @staticmethod
@@ -290,5 +294,12 @@ class Enemies(pygame.sprite.Sprite):
         if self.loss_health_cooldown > 0:
             self.loss_health_cooldown -= 1
         self.attack_cooldown -= 1
+        if self.enemy_type == "boss_one":
+            if self.direction.x > 0:
+                self.image = self.ghost_images[0]
+            elif self.direction.x < 0:
+                self.image = self.ghost_images[1]
+            else:
+                pass
 
 
