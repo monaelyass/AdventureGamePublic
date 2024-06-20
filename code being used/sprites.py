@@ -4,7 +4,7 @@ from settings import *
 # put it in here because it looks ugly if you put it here there and everywhere
 
 room_sprites = {"testing_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'room1 test.png')).convert_alpha(),
-                "trophy_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'room1 test.png')).convert_alpha(),
+                "trophy_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms', 'treasure room.png')).convert_alpha(),
                 "starting_room1": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'room1 test.png')).convert_alpha(),
                 "boss_room1": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'room1 test.png')).convert_alpha(),
                 "dark_green_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms', 'dark green room.png')).convert_alpha(), 
@@ -20,7 +20,7 @@ room_sprites = {"testing_room": pygame.image.load(os.path.join(current_directory
 
 
 right_door_sprites = {"testing_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'horizontal door.png')).convert_alpha(),
-                      "trophy_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'horizontal treasure door.png')).convert_alpha(),
+                      "trophy_room": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'treasure room door.png')), (-90)),
                       "starting_room1": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'horizontal starting door.png')).convert_alpha(),
                       "boss_room1": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'horizontal boss door.png')).convert_alpha(),
                       "next_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'horizontal next door.png')).convert_alpha(), 
@@ -36,7 +36,7 @@ right_door_sprites = {"testing_room": pygame.image.load(os.path.join(current_dir
                       "white_brown_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'white brown door.png')), (-90))}
 
 left_door_sprites = {"testing_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'horizontal door.png')).convert_alpha(),
-                     "trophy_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'horizontal treasure door.png')).convert_alpha(),
+                     "trophy_room": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'treasure room door.png')), (90)),
                      "starting_room1": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'horizontal starting door.png')).convert_alpha(),
                      "boss_room1": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'horizontal boss door.png')).convert_alpha(),
                      "next_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'horizontal next door.png')).convert_alpha(), 
@@ -52,7 +52,7 @@ left_door_sprites = {"testing_room": pygame.image.load(os.path.join(current_dire
                      "white_brown_door": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'white brown door.png')), (90))}
 
 up_door_sprites = {"testing_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'vertical door.png')).convert_alpha(),
-                   "trophy_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'vertical treasure door.png')).convert_alpha(),
+                   "trophy_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'treasure room door.png')).convert_alpha(),
                    "starting_room1": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'vertical starting door.png')).convert_alpha(),
                    "boss_room1": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'vertical boss door.png')).convert_alpha(),
                    "next_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'vertical next door.png')).convert_alpha(), 
@@ -68,7 +68,7 @@ up_door_sprites = {"testing_room": pygame.image.load(os.path.join(current_direct
                    "white_brown_door": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'white brown door.png')).convert_alpha()}
 
 down_door_sprites = {"testing_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'vertical door.png')).convert_alpha(),
-                     "trophy_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'vertical treasure door.png')).convert_alpha(),
+                     "trophy_room": pygame.transform.rotate(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms Doors', 'treasure room door.png')), (180)),
                      "starting_room1": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Rooms', 'stone room.png')).convert_alpha(),
                      "boss_room1": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'vertical boss door.png')).convert_alpha(),
                      "next_room": pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'vertical next door.png')).convert_alpha(), 
