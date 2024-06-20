@@ -7,9 +7,14 @@ import sys
 from weapons import *
 
 inventory_toggle = False
+
+# this is the opening first menu, the game starts once the menu is exited
 main_menu(Player)
 
+
+# Game class that holds the whole thing together
 class Game:
+
     # setting up basic game information that will be used throughout the game
     def __init__(self):
         pygame.init()
@@ -20,6 +25,7 @@ class Game:
         self.level = Level(1, self.player)
         self.dt = 0.0
 
+    # this is for resetting the dungeon when the player dies
     def dungeon_reset(self):
         self.level.reload_labyrinth()
 
@@ -31,6 +37,8 @@ class Game:
             self.dt = self.clock.tick(FPS) / 100  # Ensuring same results for FPS
             for sprites in self.level.display():
                 display.blit(sprites[0], sprites[1])
+
+            # setting up universal basic inputs, like opening the menu and closing the window
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     pygame.quit()
@@ -52,6 +60,8 @@ class Game:
             if inventory_toggle:
                 # after player so that inventory displays overtop player
                 Inventory.inv_screen()
+
+            # This is what happens when the player dies, all the stats are reset as well as the dungeon
             if self.player.dead and self.player.life == 1:
                 death_menu(self.player)
                 self.dungeon_reset()
@@ -65,6 +75,7 @@ class Game:
 
 
 if __name__ == "__main__":
+
     # calls and runs the game
     game = Game()
     game.run()

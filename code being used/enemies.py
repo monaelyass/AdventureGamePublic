@@ -188,10 +188,6 @@ class Enemies(pygame.sprite.Sprite):
                         self.weapon.attack(self.player)
                         self.end_attack()
 
-
-
-        # this is just for test, will completely change and get rid of this when i have WEAPONS!!!!! >:(
-
     # this is to set back to normal any stats changed during the attack
     def end_attack(self):
         self.attacking = False
@@ -199,16 +195,11 @@ class Enemies(pygame.sprite.Sprite):
             setattr(self, change_back[0], change_back[1])
 
     # this function will find the player and get the distance from the player
-    # and then how the enemy moves will have to be based on which weapon they have... this shtuff hawrd.
     def find_player(self):
         x_diff = self.rect.center[0] - self.player.rect.center[0]
         y_diff = self.rect.center[1] - self.player.rect.center[1]
         distance_to_player = math.sqrt(x_diff**2 + y_diff**2)
         return [[x_diff, y_diff], distance_to_player]
-
-    # this too will need to be made modular. I think based on weapon info these nums will change.
-    # behaviour will also need to change and idk how to do that.
-    # since it has to be based weapon it should be in weapon??
 
     # this is the base function of the enemy to get them moving and see how close they are to the player
     def input(self, dt):
@@ -313,11 +304,6 @@ class Enemies(pygame.sprite.Sprite):
 
     def die(self):
         self.dead = True
-
-    # def heart_drop(self):
-    #     heart = Drop(self.rect.centerx, self.rect.centery)
-    #     if self.dead:
-    #         display.blit(heart.image, heart.rect.center)
 
     # Everything needed for the enemy to work is kept here. It runs every frame and updates the enemy
     def update(self, dt):
