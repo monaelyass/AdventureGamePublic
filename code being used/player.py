@@ -38,7 +38,7 @@ class Player(pygame.sprite.Sprite):
         self.armour = False
         self.bullets = pygame.sprite.Group()
         self.coins = 0000
-        self.gems = 00
+        self.gems = 9
         self.font = pygame.font.Font('ArcadeClassic.ttf', 30)
         self.melee_hit = False
         self.melee_cooldown = 0
@@ -339,6 +339,7 @@ class Player(pygame.sprite.Sprite):
     def update(self, dt):
         # If the second chance is bought from the gem shop, it will check if you have a second chance.
         if self.health <= 0 and self.life == 2:
+            self.second_life = True
             self.health = 3
             self.life -= 1
             
