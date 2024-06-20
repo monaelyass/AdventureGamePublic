@@ -99,7 +99,13 @@ enemy_sprites = {'testing_enemy': pygame.transform.scale_by(pygame.image.load(os
                  'ghost': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Characters', 'Enemies', 'ghost_right.png')).convert_alpha()}
 
 drops_sprites = {'heart': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Sprites', 'testing heart.png')).convert_alpha(),
-                 'coin': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Sprites', 'testing coin.png')),
-                 'gem': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Sprites', 'testing gem.png'))}
+                 'coin': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Sprites', 'coin.png')),
+                 'gem': pygame.image.load(os.path.join(current_directory, 'Graphics', 'Sprites', 'gem.png'))}
 
-inventory_sprites = {'inventory_ui': pygame.image.load(os.path.join(current_directory, 'Graphics', 'inventory', 'inventory no bg.png')).convert_alpha()}
+inventory_sprites = {'inventory_ui': pygame.image.load(os.path.join(current_directory, 'Graphics', 'inventory', 'inventory no bg.png')).convert_alpha(),
+                     'melee': pygame.transform.scale_by (pygame.image.load(os.path.join(current_directory, 'Graphics', 'inventory', 'meleesize upgrade.png')).convert_alpha(), 0.75),
+                     'fire': pygame.transform.scale_by (pygame.image.load(os.path.join(current_directory, 'Graphics', 'inventory', 'firerate upgrade.png')).convert_alpha(), 0.75),
+                     'heart': pygame.transform.scale_by (pygame.image.load(os.path.join(current_directory, 'Graphics', 'inventory', 'maxheart upgrade.png')).convert_alpha(), 0.75),
+                     'speed': pygame.transform.scale_by (pygame.image.load(os.path.join(current_directory, 'Graphics', 'inventory', 'movespeed upgrade.png')).convert_alpha(), 0.75),
+                     'second_chance': pygame.transform.scale_by (pygame.image.load(os.path.join(current_directory, 'Graphics', 'inventory', 'second chance.png')).convert_alpha(), 0.75),
+                     }
