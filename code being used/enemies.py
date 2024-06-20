@@ -11,23 +11,25 @@ which_enemies = {'starting_room': [],
                  'testing_room': [],
                  'trophy_room': [],
                  'dark_room': ['testing_enemy'],
-                 'dark_green_room': ['testing_bowman'],
-                 'dark_sandstone_room': ['testing_enemy', 'testing_bowman'],
+                 'dark_green_room': ['testing_bowman', 'testing_enemy'],
+                 'dark_sandstone_room': ['testing_enemy', 'testing_bowman', 'testing_enemy'],
                  'boss_two': ['testing_swordman'],
-                 'boss_three': []
+                 'boss_three': ['ghost']
                  }
 
 which_weapon = {'testing_enemy': 'none',
                 'testing_bowman': 'gun',
                 'boss_one': 'none',
-                'testing_swordman': 'wooden_sword'}
+                'testing_swordman': 'wooden_sword',
+                'ghost': 'none'}
 
 # this will be based on enemy type and tell the enemy important information for how to behave
 # order of info: ideal_dist_from_player, weapon, dont need this anymore, when i think of another stat put it here, drops, chance per drop in same order, chance for double and triple drops, speed, health other stuff when i tink of it
 enemy_behaviour = {'testing_enemy': [[100, 150], 'weapon place holder', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100], [90, 100], 65, 2],
                    'boss_one': [[200, 300], 'weapon place holder', 300, ['heart', 'coin', 'gem'], [33, 66, 100], [20, 60], 90, 3],
                    'testing_bowman': [[50, 10000], 'gun', 300, ['none', 'heart', 'coin', 'gem'], [40, 74, 98, 100], [90, 100], 90, 2],
-                   'testing_swordman': [[160, 200], 'wooden_sword', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100], [90, 100], 90, 3]}
+                   'testing_swordman': [[160, 200], 'wooden_sword', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100], [90, 100], 90, 3],
+                   'ghost': [[200, 300], 'weapon place holder', 300, ['heart', 'coin', 'gem'], [33, 66, 100], [20, 60], 100, 4]}
 # which attack they use will be based on enemy type and weapon ig, but type and weapon are directly the same
 
 # I need to make the enemy attack once in ideal range.
@@ -66,6 +68,10 @@ class Enemies(pygame.sprite.Sprite):
             self.reloaded = False
             self.time_reload = 0
         self.attack_cooldown = 0
+        self.ghost_images = [pygame.image.load(os.path.join(current_directory, 'Graphics', 'Characters',
+                                                            'Enemies', 'ghost_right.png')).convert_alpha(),
+                             pygame.image.load(os.path.join(current_directory, 'Graphics', 'Characters',
+                                                            'Enemies', 'ghost_left.png')).convert_alpha()]
 
     # just to get a random number for enemy drop chances
     @staticmethod
@@ -112,6 +118,7 @@ class Enemies(pygame.sprite.Sprite):
                 if self.rect.colliderect(self.player.rect):
                     self.player.hit()
                     self.end_attack()
+
             elif self.enemy_type == 'boss_one':
                 if pygame.time.get_ticks() - self.attack_start_time < 3000:
                     self.direction = pygame.math.Vector2(math.sin(angle), -math.cos(angle))
@@ -129,9 +136,43 @@ class Enemies(pygame.sprite.Sprite):
                     self.collision_check("vertical")
                     if self.rect.colliderect(self.player.rect):
                         self.end_attack()
+
+            elif self.enemy_type == 'ghost':
+
+                if self.health < 3:
+                    self.speed = 130
+                    self.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle))
+                    self.changed_stats = [['speed', 100]]
+                    self.speed = 150
+                    self.rect.x += self.direction.x * self.speed * dt * 0.707
+                    self.collision_check("horizontal")
+                    self.rect.y += self.direction.y * self.speed * dt * 0.707
+                    self.collision_check("vertical")
+                    if self.rect.colliderect(self.player.rect):
+                        self.player.hit()
+                        self.end_attack()
+                elif self.health >= 3:
+                    if pygame.time.get_ticks() - self.attack_start_time < 3000:
+                        self.direction = pygame.math.Vector2(math.sin(angle), -math.cos(angle))
+                        self.rect.x += self.direction.x * self.speed * dt * 0.707
+                        self.collision_check("horizontal")
+                        self.rect.y += self.direction.y * self.speed * dt * 0.707
+                        self.collision_check("vertical")
+                    else:
+                        self.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle))
+                        self.changed_stats = [['speed', 100]]
+                        self.speed = 150
+                        self.rect.x += self.direction.x * self.speed * dt * 0.707
+                        self.collision_check("horizontal")
+                        self.rect.y += self.direction.y * self.speed * dt * 0.707
+                        self.collision_check("vertical")
+                        if self.rect.colliderect(self.player.rect):
+                            self.end_attack()
+
             elif self.enemy_type == 'testing_bowman':
                 if self.attack_cooldown <= 0 < self.ammo:
                     self.weapon.attack([self.player.rect.centerx, self.player.rect.centery])
+
             elif self.enemy_type == 'testing_swordman':
                 self.direction = pygame.math.Vector2(math.cos(angle), math.sin(angle))
                 self.rect.x += self.direction.x * self.speed * dt * 0.707
@@ -182,19 +223,6 @@ class Enemies(pygame.sprite.Sprite):
                 self.attack_start_time = pygame.time.get_ticks()
                 self.attacking = True
                 self.charge_up = self.behaviour[2] * dt
-        # elif abs(self.find_player()[1]) > self.behaviour[0][1]
-        #     if self.find_player()[0][0] < -1:
-        #         self.direction.x = 1
-        #     elif self.find_player()[0][0] > 1:
-        #         self.direction.x = -1
-        #     else:
-        #         self.direction.x = 0
-        #     if self.find_player()[0][1] < -1:
-        #         self.direction.y = 1
-        #     elif self.find_player()[0][1] > 1:
-        #         self.direction.y = -1
-        #     else:
-        #         self.direction.y = 0
         elif abs(self.find_player()[1]) < self.behaviour[0][0]:
             if self.find_player()[0][0] < 0:
                 self.direction.x = -1
@@ -303,5 +331,12 @@ class Enemies(pygame.sprite.Sprite):
         if self.loss_health_cooldown > 0:
             self.loss_health_cooldown -= 1
         self.attack_cooldown -= 1
+        if self.enemy_type == "ghost":
+            if self.direction.x > 0:
+                self.image = self.ghost_images[0]
+            elif self.direction.x < 0:
+                self.image = self.ghost_images[1]
+            else:
+                pass
 
 

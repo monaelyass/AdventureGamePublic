@@ -155,7 +155,7 @@ def gem_shop(Player):
                     Player.gems -= 1
                     print("ratta tat tat")
 
-                if second_chance_upgrade.is_clicked(mouse_pos) and Player.second_life == True and Player.gems >= 3:
+                if second_chance_upgrade.is_clicked(mouse_pos) and Player.second_life and Player.gems >= 3 and Player.life == 1:
                     Player.second_life = False
                     upgrade_sound()
                     Player.gems -= 3
