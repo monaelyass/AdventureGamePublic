@@ -78,7 +78,7 @@ class Level:
     def character_cutscene(self):
         key = pygame.key.get_pressed()
         if self.level == 1 and self.scene_1 == True:
-            display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'ButtonsMenus', 'options menu.png')), (1024, 576)), (0, 0))
+            display.blit(pygame.transform.scale(pygame.image.load(os.path.join(current_directory, 'Graphics', 'Backgrounds', 'Cutscene', 'floor1.png')), (1024, 576)), (0, 0))
             self.display_p = True
             if key[pygame.K_p]:
                 self.scene_1 = False
