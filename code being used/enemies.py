@@ -10,9 +10,9 @@ which_enemies = {'starting_room': [],
                  'boss_room': ['boss_one'],
                  'testing_room': [],
                  'trophy_room': [],
-                 'dark_room': ['boss_one'],
-                 'dark_green_room': ['testing_bowman'],
-                 'dark_sandstone_room': ['testing_enemy', 'testing_bowman'],
+                 'dark_room': ['testing_enemy'],
+                 'dark_green_room': ['testing_bowman', 'testing_enemy'],
+                 'dark_sandstone_room': ['testing_enemy', 'testing_bowman', 'testing_enemy'],
                  'boss_two': ['testing_swordman'],
                  'boss_three': []
                  }
@@ -20,14 +20,16 @@ which_enemies = {'starting_room': [],
 which_weapon = {'testing_enemy': 'none',
                 'testing_bowman': 'gun',
                 'boss_one': 'none',
-                'testing_swordman': 'wooden_sword'}
+                'testing_swordman': 'wooden_sword',
+                'ghost': 'none'}
 
 # this will be based on enemy type and tell the enemy important information for how to behave
 # order of info: ideal_dist_from_player, weapon, dont need this anymore, when i think of another stat put it here, drops, chance per drop in same order, chance for double and triple drops, speed, health other stuff when i tink of it
 enemy_behaviour = {'testing_enemy': [[100, 150], 'weapon place holder', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100], [90, 100], 65, 2],
                    'boss_one': [[200, 300], 'weapon place holder', 300, ['heart', 'coin', 'gem'], [33, 66, 100], [20, 60], 90, 3],
                    'testing_bowman': [[50, 10000], 'gun', 300, ['none', 'heart', 'coin', 'gem'], [40, 74, 98, 100], [90, 100], 90, 2],
-                   'testing_swordman': [[160, 200], 'wooden_sword', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100], [90, 100], 90, 3]}
+                   'testing_swordman': [[160, 200], 'wooden_sword', 300, ['none', 'heart', 'coin', 'gem'], [50, 74, 98, 100], [90, 100], 90, 3],
+                   'ghost': [[200, 300], 'weapon place holder', 300, ['heart', 'coin', 'gem'], [33, 66, 100], [20, 60], 100, 4]}
 # which attack they use will be based on enemy type and weapon ig, but type and weapon are directly the same
 
 # I need to make the enemy attack once in ideal range.

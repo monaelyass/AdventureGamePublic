@@ -12,7 +12,7 @@ class Level:
     def __init__(self, level, player):
         self.player = player
         self.level = level
-        self.size = level + 5
+        self.size = 6
         # get the display surface
         self.display_surface = pygame.display.get_surface()
         self.labyrinth = Labyrinth(self.level, self.size, self.player)

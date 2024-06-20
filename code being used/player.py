@@ -232,7 +232,9 @@ class Player(pygame.sprite.Sprite):
     #             self.time_reload = 200
 
     def attack(self):
-        if self.attack_cooldown <= 0 < self.ammo:
+        if self.attack_cooldown <= 0 and (self.current_weapon.weapon_name == 'wooden_sword' or self.current_weapon.weapon_name == 'upgraded_sword'):
+            self.current_weapon.attack(pygame.mouse.get_pos())
+        elif self.attack_cooldown <= 0 < self.ammo:
             self.current_weapon.attack(pygame.mouse.get_pos())
 
     # def is_shooting(self):
